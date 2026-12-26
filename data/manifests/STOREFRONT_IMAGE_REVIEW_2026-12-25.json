@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-25",
+  "authority": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+  "authority_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+  "assessment": "Eight pictures owner-approved on 2026-12-25 for the local demonstration. Each picture is used once. Rights basis: owner statement; see the approval record.",
+  "subjects": [
+    {
+      "subject_id": "IMG-d5bdbd6e-5ec9-564d-aace-23fd09dbf60a",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "28ea57a4-ba78-599c-96b0-30c2a56b5827",
+      "product_name": "Desk notebook stand",
+      "variant_ids": [
+        "d5bdbd6e-5ec9-564d-aace-23fd09dbf60a"
+      ],
+      "intended_filename": "img-d5bdbd6e-5ec9-564d-aace-23fd09dbf60a-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-d5bdbd6e-5ec9-564d-aace-23fd09dbf60a-main.png",
+      "final_asset_sha256": "203234f9248fcec19092e895297ad36a253fd246e781143c7a08e43aca15e20b",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/juniper/images/IMG-d5bdbd6e-5ec9-564d-aace-23fd09dbf60a",
+      "alt_text": "AI-generated catalogue image of Desk notebook stand; fictional demo",
+      "generation_source": "ChatGPT, from docs/product/CHATGPT_PRODUCT_PICTURE_PROMPTS.md",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    },
+    {
+      "subject_id": "IMG-0d02a2e6-1eee-5161-b819-00fae825cf21",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "7137fcbf-ebd2-55b2-8ff4-26ed96e3f660",
+      "product_name": "Insulated travel mug",
+      "variant_ids": [
+        "0d02a2e6-1eee-5161-b819-00fae825cf21"
+      ],
+      "intended_filename": "img-0d02a2e6-1eee-5161-b819-00fae825cf21-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-0d02a2e6-1eee-5161-b819-00fae825cf21-main.png",
+      "final_asset_sha256": "2b8601addd3503a572a49eb85edfe12f83ade2603f8a59a5137505a7f627a2e0",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/juniper/images/IMG-0d02a2e6-1eee-5161-b819-00fae825cf21",
+      "alt_text": "AI-generated catalogue image of Insulated travel mug; fictional demo",
+      "generation_source": "ChatGPT, from docs/product/CHATGPT_PRODUCT_PICTURE_PROMPTS.md",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    },
+    {
+      "subject_id": "IMG-74bb57ef-c231-5e6c-92c4-ee7889d2ec09",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "58409b94-600e-5597-96ce-2afc34af5ff2",
+      "product_name": "Compact portable charger",
+      "variant_ids": [
+        "74bb57ef-c231-5e6c-92c4-ee7889d2ec09"
+      ],
+      "intended_filename": "img-74bb57ef-c231-5e6c-92c4-ee7889d2ec09-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-74bb57ef-c231-5e6c-92c4-ee7889d2ec09-main.png",
+      "final_asset_sha256": "5a082f98eb39f86a7e3334799f76fc0a7f0f0ba0353e56cc1f93084fc87e8df9",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/juniper/images/IMG-74bb57ef-c231-5e6c-92c4-ee7889d2ec09",
+      "alt_text": "AI-generated catalogue image of Compact portable charger; fictional demo",
+      "generation_source": "ChatGPT, from docs/product/CHATGPT_PRODUCT_PICTURE_PROMPTS.md",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    },
+    {
+      "subject_id": "IMG-e933b89c-fe22-576c-be66-ed552db5a777",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "72774a91-0a2e-5f0e-b61e-faf3684565d7",
+      "product_name": "Brushed aluminum laptop stand",
+      "variant_ids": [
+        "e933b89c-fe22-576c-be66-ed552db5a777"
+      ],
+      "intended_filename": "img-e933b89c-fe22-576c-be66-ed552db5a777-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-e933b89c-fe22-576c-be66-ed552db5a777-main.png",
+      "final_asset_sha256": "dfeb38013a61354a2fa5c272eb8e197a67056124b4184db4284f9186687bc1fd",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/juniper/images/IMG-e933b89c-fe22-576c-be66-ed552db5a777",
+      "alt_text": "AI-generated catalogue image of Brushed aluminum laptop stand; fictional demo",
+      "generation_source": "Not stated; owner to confirm",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    },
+    {
+      "subject_id": "IMG-5cb49353-dee2-5a43-933f-eab045ee7c8a",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "6af5ada3-cb9f-592b-be82-d0de8108a3db",
+      "product_name": "Minimalist silver laptop stand",
+      "variant_ids": [
+        "5cb49353-dee2-5a43-933f-eab045ee7c8a"
+      ],
+      "intended_filename": "img-5cb49353-dee2-5a43-933f-eab045ee7c8a-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-5cb49353-dee2-5a43-933f-eab045ee7c8a-main.png",
+      "final_asset_sha256": "f34035168a2c2e564eaf1ba552fb7beb73de0ad4b93a97447ecca882662edc08",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/juniper/images/IMG-5cb49353-dee2-5a43-933f-eab045ee7c8a",
+      "alt_text": "AI-generated catalogue image of Minimalist silver laptop stand; fictional demo",
+      "generation_source": "Not stated; owner to confirm",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    },
+    {
+      "subject_id": "IMG-ec69b9c7-3d07-58c5-afa9-6583808970ee",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "717acdb3-d7c8-57ef-86c1-f515bb988781",
+      "product_name": "Woven storage basket",
+      "variant_ids": [
+        "ec69b9c7-3d07-58c5-afa9-6583808970ee"
+      ],
+      "intended_filename": "img-ec69b9c7-3d07-58c5-afa9-6583808970ee-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-ec69b9c7-3d07-58c5-afa9-6583808970ee-main.png",
+      "final_asset_sha256": "924c1c4454e9ba56e0473bc871f351d0b45a1d02acebd54afe1c691dc477dc54",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/harbor/images/IMG-ec69b9c7-3d07-58c5-afa9-6583808970ee",
+      "alt_text": "AI-generated catalogue image of Woven storage basket; fictional demo",
+      "generation_source": "ChatGPT, from docs/product/CHATGPT_PRODUCT_PICTURE_PROMPTS.md",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    },
+    {
+      "subject_id": "IMG-bf8b3ef2-ab32-50aa-a298-d2c89e9f7400",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "d48aed26-eee2-5ec3-93cc-f124d7d807e3",
+      "product_name": "Ceramic pour-over coffee set",
+      "variant_ids": [
+        "bf8b3ef2-ab32-50aa-a298-d2c89e9f7400"
+      ],
+      "intended_filename": "img-bf8b3ef2-ab32-50aa-a298-d2c89e9f7400-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-bf8b3ef2-ab32-50aa-a298-d2c89e9f7400-main.png",
+      "final_asset_sha256": "6f31c1d1c92abd4ad1cbd6c580a2cb4ba81b1b354bb95ef9f186019592ad3d0f",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/harbor/images/IMG-bf8b3ef2-ab32-50aa-a298-d2c89e9f7400",
+      "alt_text": "AI-generated catalogue image of Ceramic pour-over coffee set; fictional demo",
+      "generation_source": "ChatGPT, from docs/product/CHATGPT_PRODUCT_PICTURE_PROMPTS.md",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    },
+    {
+      "subject_id": "IMG-45d27184-f19a-5ccf-900d-54ebdde814a0",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "2559644a-36ca-50f8-b8eb-6fbcf3637382",
+      "product_name": "Linen throw blanket",
+      "variant_ids": [
+        "45d27184-f19a-5ccf-900d-54ebdde814a0"
+      ],
+      "intended_filename": "img-45d27184-f19a-5ccf-900d-54ebdde814a0-main.png",
+      "final_asset_path": "data/product_images/catalogue_18/img-45d27184-f19a-5ccf-900d-54ebdde814a0-main.png",
+      "final_asset_sha256": "6f2b50fd6ae15feb2f0fa01fc9cca2a4bc9f9a6242b0007730136f16dff7475f",
+      "visual_review_status": "OWNER_APPROVED",
+      "visual_approval_source": "docs/product/OWNER_PICTURE_APPROVAL_2026-12-25.md",
+      "visual_approval_source_sha256": "0211cfee92e2ef400faf812133bdc45cca8f5327218259599ec86f93417c8435",
+      "rights_review_status": "VERIFIED",
+      "attribution_requirements": "AI-generated product image; fictional demo store",
+      "eligible_for_serving": true,
+      "image_url": "/api/v1/merchants/harbor/images/IMG-45d27184-f19a-5ccf-900d-54ebdde814a0",
+      "alt_text": "AI-generated catalogue image of Linen throw blanket; fictional demo",
+      "generation_source": "ChatGPT, from docs/product/CHATGPT_PRODUCT_PICTURE_PROMPTS.md",
+      "model": "NOT_VERIFIED",
+      "unresolved_visual_issues": []
+    }
+  ]
+}

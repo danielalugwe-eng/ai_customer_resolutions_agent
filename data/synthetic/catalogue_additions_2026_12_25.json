@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "name": "Catalogue additions 2026-12-25",
+    "purpose": "Eight owner-approved products with pictures, added beside the sealed 18.",
+    "source_kind": "synthetic"
+  },
+  "tables": {
+    "products": [
+      {
+        "id": "28ea57a4-ba78-599c-96b0-30c2a56b5827",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Desk notebook stand",
+        "category": "accessories",
+        "description": "Angled aluminium stand that lifts a laptop to eye level. Fictional demo product.",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "7137fcbf-ebd2-55b2-8ff4-26ed96e3f660",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Insulated travel mug",
+        "category": "home_goods",
+        "description": "Double-walled steel mug with a leak-resistant lid. Fictional demo product.",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "58409b94-600e-5597-96ce-2afc34af5ff2",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Compact portable charger",
+        "category": "electronics",
+        "description": "Pocket power bank with a braided USB-C cable. Fictional demo product.",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "72774a91-0a2e-5f0e-b61e-faf3684565d7",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Brushed aluminum laptop stand",
+        "category": "electronics",
+        "description": "Brushed aluminum stand with adjustable height. Fictional demo product.",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "6af5ada3-cb9f-592b-be82-d0de8108a3db",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Minimalist silver laptop stand",
+        "category": "electronics",
+        "description": "Slim silver stand with an open base for airflow. Fictional demo product.",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "717acdb3-d7c8-57ef-86c1-f515bb988781",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Woven storage basket",
+        "category": "home_goods",
+        "description": "Round natural woven basket for shelves and corners. Fictional demo product.",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "d48aed26-eee2-5ec3-93cc-f124d7d807e3",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Ceramic pour-over coffee set",
+        "category": "home_goods",
+        "description": "White glazed pour-over dripper and matching jug. Fictional demo product.",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "2559644a-36ca-50f8-b8eb-6fbcf3637382",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Linen throw blanket",
+        "category": "home_goods",
+        "description": "Soft oatmeal linen throw with fringed edges. Fictional demo product.",
+        "source_kind": "synthetic"
+      }
+    ],
+    "product_variants": [
+      {
+        "id": "d5bdbd6e-5ec9-564d-aace-23fd09dbf60a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "28ea57a4-ba78-599c-96b0-30c2a56b5827",
+        "sku": "ADD-JUN-01",
+        "attributes": {
+          "color": "silver",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 5900,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "0d02a2e6-1eee-5161-b819-00fae825cf21",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "7137fcbf-ebd2-55b2-8ff4-26ed96e3f660",
+        "sku": "ADD-JUN-02",
+        "attributes": {
+          "color": "charcoal",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 2400,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "74bb57ef-c231-5e6c-92c4-ee7889d2ec09",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "58409b94-600e-5597-96ce-2afc34af5ff2",
+        "sku": "ADD-JUN-03",
+        "attributes": {
+          "color": "white",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 3900,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "e933b89c-fe22-576c-be66-ed552db5a777",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "72774a91-0a2e-5f0e-b61e-faf3684565d7",
+        "sku": "ADD-JUN-04",
+        "attributes": {
+          "color": "silver",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 6400,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "5cb49353-dee2-5a43-933f-eab045ee7c8a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "6af5ada3-cb9f-592b-be82-d0de8108a3db",
+        "sku": "ADD-JUN-05",
+        "attributes": {
+          "color": "silver",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 5200,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "ec69b9c7-3d07-58c5-afa9-6583808970ee",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "717acdb3-d7c8-57ef-86c1-f515bb988781",
+        "sku": "ADD-HAR-01",
+        "attributes": {
+          "color": "natural",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 2800,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "bf8b3ef2-ab32-50aa-a298-d2c89e9f7400",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "d48aed26-eee2-5ec3-93cc-f124d7d807e3",
+        "sku": "ADD-HAR-02",
+        "attributes": {
+          "color": "white",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 4500,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "45d27184-f19a-5ccf-900d-54ebdde814a0",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "2559644a-36ca-50f8-b8eb-6fbcf3637382",
+        "sku": "ADD-HAR-03",
+        "attributes": {
+          "color": "oatmeal",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 5800,
+        "currency": "USD",
+        "image_status": "approved",
+        "source_kind": "synthetic"
+      }
+    ],
+    "inventory": [
+      {
+        "id": "7fdca0b4-3aff-5c8d-84ac-c3a3b58ef8cf",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "variant_id": "d5bdbd6e-5ec9-564d-aace-23fd09dbf60a",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "cbd16797-08fa-5402-ad62-7ae060f28402",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "variant_id": "0d02a2e6-1eee-5161-b819-00fae825cf21",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "d6640d85-463f-5c1b-901a-5e8aac61b721",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "variant_id": "74bb57ef-c231-5e6c-92c4-ee7889d2ec09",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "5a641180-79d4-504b-b348-0c285199c9fa",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "variant_id": "e933b89c-fe22-576c-be66-ed552db5a777",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "f74c7e09-034e-53b6-82af-55f6a7e3a2a5",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "variant_id": "5cb49353-dee2-5a43-933f-eab045ee7c8a",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "ccf51f01-e6cf-5f5f-bc23-ce5f24258437",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "variant_id": "ec69b9c7-3d07-58c5-afa9-6583808970ee",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "e98bd0e5-eaf7-5c6b-93de-cc34094ef80b",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "variant_id": "bf8b3ef2-ab32-50aa-a298-d2c89e9f7400",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "00f25a10-5f57-5dc6-8384-85ee13bf34a4",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "variant_id": "45d27184-f19a-5ccf-900d-54ebdde814a0",
+        "on_hand": 25,
+        "reserved": 0,
+        "source_kind": "synthetic"
+      }
+    ]
+  }
+}

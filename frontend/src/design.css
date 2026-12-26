@@ -1,0 +1,471 @@
+/* Session 025: the shared look on top of styles.css. Icons, people, surfaces, the shop
+   header, the chat identity, the profile and the staff desk. Colours come from the
+   variables in styles.css, so Juniper and Harbor each keep their own. */
+
+/* Icons */
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.text-link .icon,
+.product-card .icon {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: -0.15em;
+}
+.button .icon,
+.chat-jump .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.chat-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.brand-mark .icon,
+.empty-icon .icon,
+.merchant-symbol .icon,
+.editorial-symbol .icon {
+  width: 1em;
+  height: 1em;
+  stroke-width: 1.2;
+}
+.empty-icon .icon {
+  margin: 0 auto;
+}
+.values-strip > div > .icon {
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--green);
+}
+
+/* People */
+.avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+/* Surfaces and controls */
+.button {
+  gap: 0.7rem;
+}
+.surface,
+.auth-card,
+.staff-workspace > aside,
+.staff-workspace > section,
+.message-list > li,
+.staff-refund-list > li,
+.staff-refund-form {
+  border-radius: var(--radius-large);
+  background: #fffefa;
+  box-shadow: var(--shadow);
+}
+.surface > .surface,
+.surface .surface {
+  box-shadow: none;
+}
+.product-visual {
+  border-radius: var(--radius-large);
+}
+.notice {
+  border-left: 4px solid var(--green);
+}
+.notice.problem {
+  border-left-color: #a4432c;
+}
+.notice h2 {
+  font-size: 1.15rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--cream) 94%, transparent);
+  backdrop-filter: blur(10px);
+}
+html {
+  scroll-padding-top: 7rem;
+}
+.header-inner {
+  min-height: 80px;
+}
+.account-link,
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+}
+.account-link .avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* Home page: three of the shop's own products */
+.hero {
+  min-height: 0;
+}
+.hero-art {
+  border-radius: 28px;
+}
+.harbor .hero-art {
+  border-radius: 28px;
+}
+.hero-art > img {
+  position: absolute;
+  object-fit: cover;
+  border: 5px solid #fffefa;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px #1b2f2826;
+}
+.hero-art > img:nth-of-type(1) {
+  width: 52%;
+  height: 66%;
+  left: 7%;
+  top: 8%;
+}
+.hero-art > img:nth-of-type(2) {
+  width: 36%;
+  height: 40%;
+  right: 6%;
+  top: 14%;
+}
+.hero-art > img:nth-of-type(3) {
+  width: 40%;
+  height: 36%;
+  right: 9%;
+  bottom: 9%;
+}
+.hero-art > .image-disclosure {
+  position: absolute;
+  left: 7%;
+  bottom: 9%;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+}
+.hero-art > .icon {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  height: 45%;
+  margin: auto;
+  color: var(--green);
+  stroke-width: 0.7;
+}
+
+/* Catalogue and cart */
+.catalogue-toolbar {
+  flex-wrap: wrap;
+}
+.catalogue-toolbar .search-form {
+  margin-right: auto;
+}
+.cart-item-actions .quantity-label {
+  max-width: none;
+}
+.tracking-stages li > span[aria-hidden] {
+  color: var(--muted);
+}
+
+/* Profile */
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-bottom: 2.2rem;
+}
+.profile-heading .avatar {
+  width: 5.5rem;
+  height: 5.5rem;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+}
+.profile-heading .page-heading {
+  min-width: 0;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+.recent-orders {
+  margin-bottom: 1.3rem;
+}
+.recent-orders ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recent-orders li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 5.5rem;
+  align-items: center;
+  gap: 0.5rem 1.2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.recent-orders li a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.recent-orders li > strong {
+  text-align: right;
+}
+.account-links h2 {
+  margin: 0.8rem 0 0.3rem;
+  font-size: 1.25rem;
+}
+.account-links .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--green);
+}
+
+/* Chat: who is writing */
+.chat-avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.chat-avatar.customer {
+  background: var(--green);
+  color: white;
+}
+.chat-avatar.staff {
+  background: #fff;
+  color: var(--green);
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+.chat-heading {
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.chat-heading > .chat-avatar {
+  width: 3rem;
+  height: 3rem;
+}
+.chat-heading > .chat-avatar .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.chat-heading > div {
+  flex: 1;
+}
+.chat-heading p {
+  margin-bottom: 0.15rem;
+}
+.chat-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+}
+.support-panel .chat-heading h2 {
+  margin: 0.5rem 0 0;
+}
+.support-panel .chat-heading h2,
+.case-reference {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.case-reference {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.support-history button {
+  align-items: flex-start;
+}
+.support-history strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.support-history time {
+  order: -1;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.support-message {
+  line-height: 1.6;
+}
+
+/* Staff desk: its own workspace, without the shop's menu */
+.staff-shell .section-space {
+  padding-top: 2rem;
+}
+.staff-shell .page-heading {
+  margin-bottom: 0.6rem;
+}
+.staff-shell h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0;
+}
+.staff-shell .site-footer p {
+  margin: 0 auto;
+  padding: 1.2rem 0;
+}
+.staff-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  background: var(--green);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.staff-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.desk-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 0.4rem;
+}
+.desk-sections a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: #fffefa;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.desk-sections a:hover {
+  border-color: var(--green);
+  background: var(--soft);
+}
+.staff-sign-in {
+  margin: 2rem auto;
+}
+.staff-workspace {
+  align-items: start;
+}
+.staff-filter label {
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
+.staff-case-meta > span:first-child {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.staff-case-card.selected {
+  border-radius: var(--radius);
+}
+.case-handling {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.case-handling p {
+  margin: 0;
+}
+.staff-composer .button-row {
+  justify-content: flex-start;
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 1rem;
+  }
+  .values-strip > div > .icon {
+    position: static;
+    margin-bottom: 0.8rem;
+  }
+  .recent-orders li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 560px) {
+  .profile-heading {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .profile-heading .avatar {
+    width: 3.4rem;
+    height: 3.4rem;
+    font-size: 1.3rem;
+  }
+  .account-link .avatar,
+  .brand small {
+    display: none;
+  }
+}
+
+/* Movement, only for people who did not ask for less of it. */
+@media (prefers-reduced-motion: no-preference) {
+  .message-count {
+    animation: pop 240ms ease-out;
+  }
+  .button,
+  .desk-sections a,
+  .surface,
+  .product-visual {
+    transition:
+      transform 140ms ease-out,
+      background-color 140ms ease-out,
+      border-color 140ms ease-out;
+  }
+  .product-visual img {
+    transition: transform 260ms ease-out;
+  }
+  details[open] > :not(summary) {
+    animation: arrive 180ms ease-out;
+  }
+  @media (hover: hover) {
+    .product-card-link:hover .product-visual img {
+      transform: scale(1.03);
+    }
+    .desk-sections a:hover {
+      transform: translateY(-1px);
+    }
+  }
+}

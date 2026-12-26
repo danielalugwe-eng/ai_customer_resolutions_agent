@@ -1,0 +1,2141 @@
+{
+  "metadata": {
+    "clock": "2026-11-10T12:00:00Z",
+    "not_application_execution": true,
+    "policy_values": "unapproved_fixture_parameters",
+    "seed": 20261110,
+    "source_kind": "synthetic"
+  },
+  "tables": {
+    "action_approvals": [
+      {
+        "actor_id": null,
+        "bound_amount_cents": 6900,
+        "expires_at": "2026-11-11T12:00:00Z",
+        "id": "f3880913-a494-5927-8a0b-ff93608b7eee",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "refund_request_id": "441a8e3f-9ed2-5ae7-8f2b-92a03da5b65f",
+        "required_permission": "refund.issue",
+        "source_kind": "synthetic",
+        "status": "pending"
+      },
+      {
+        "actor_id": null,
+        "bound_amount_cents": 6900,
+        "expires_at": "2026-11-11T12:00:00Z",
+        "id": "54dc107d-69d4-5030-9217-4ec566fdd8a6",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "refund_request_id": "3ad3c7ba-927c-5ea7-9447-939688b15ae4",
+        "required_permission": "refund.issue",
+        "source_kind": "synthetic",
+        "status": "pending"
+      }
+    ],
+    "agent_actions": [
+      {
+        "action": "investigate_order",
+        "case_id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "id": "051c1461-fb4d-525e-bb59-7ea0054492f9",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "performed_at": "2026-11-05T12:01:00Z",
+        "source_kind": "synthetic",
+        "status": "fictional_record"
+      },
+      {
+        "action": "investigate_order",
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "id": "3ff921df-564b-58f9-be5d-a2447fa3b0a1",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "performed_at": "2026-11-05T12:01:00Z",
+        "source_kind": "synthetic",
+        "status": "fictional_record"
+      },
+      {
+        "action": "investigate_order",
+        "case_id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "id": "75f282b4-83e5-5f15-ad41-2c7826472413",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "performed_at": "2026-11-05T12:01:00Z",
+        "source_kind": "synthetic",
+        "status": "fictional_record"
+      },
+      {
+        "action": "investigate_order",
+        "case_id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "id": "8c8c61d0-baf4-5a4c-a533-8c878b63d254",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "performed_at": "2026-11-05T12:01:00Z",
+        "source_kind": "synthetic",
+        "status": "fictional_record"
+      },
+      {
+        "action": "investigate_order",
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "id": "a549da36-2902-5963-b90e-4774b8908206",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "performed_at": "2026-11-05T12:01:00Z",
+        "source_kind": "synthetic",
+        "status": "fictional_record"
+      },
+      {
+        "action": "investigate_order",
+        "case_id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "id": "eb184a58-eb62-587e-b80c-79326a9b5e0f",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "performed_at": "2026-11-05T12:01:00Z",
+        "source_kind": "synthetic",
+        "status": "fictional_record"
+      }
+    ],
+    "agent_findings": [
+      {
+        "agent": "order_agent",
+        "case_id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "created_at": "2026-11-05T12:01:00Z",
+        "finding": "Verified fixture order ownership and state",
+        "id": "a64d0550-3f2e-5c4b-8a8e-7b4cb2d2e291",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "record_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "source_kind": "synthetic"
+      },
+      {
+        "agent": "order_agent",
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "created_at": "2026-11-05T12:01:00Z",
+        "finding": "Verified fixture order ownership and state",
+        "id": "2b0cf3d0-7cd9-521b-b625-1e07528c2eda",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "record_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "source_kind": "synthetic"
+      },
+      {
+        "agent": "order_agent",
+        "case_id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "created_at": "2026-11-05T12:01:00Z",
+        "finding": "Verified fixture order ownership and state",
+        "id": "933c6e49-0cb1-51c9-baec-ab5cca4426c4",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "record_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "source_kind": "synthetic"
+      },
+      {
+        "agent": "order_agent",
+        "case_id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "created_at": "2026-11-05T12:01:00Z",
+        "finding": "Verified fixture order ownership and state",
+        "id": "b02146c8-1d81-5bd9-ab68-8eef2a14a37f",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "record_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "source_kind": "synthetic"
+      },
+      {
+        "agent": "order_agent",
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "created_at": "2026-11-05T12:01:00Z",
+        "finding": "Verified fixture order ownership and state",
+        "id": "8833d612-181f-584d-80b0-a309bbdfd487",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "record_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "source_kind": "synthetic"
+      },
+      {
+        "agent": "order_agent",
+        "case_id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "created_at": "2026-11-05T12:01:00Z",
+        "finding": "Verified fixture order ownership and state",
+        "id": "bf730ec4-767b-59d1-8970-5df8e00b2cef",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "record_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "source_kind": "synthetic"
+      }
+    ],
+    "agent_traces": [
+      {
+        "agent": "orchestrator",
+        "case_id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "cost_usd": null,
+        "id": "f7da1e52-cc09-5839-aa4d-ba76fe16059b",
+        "latency_ms": null,
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "message_id": "e98d8a02-182c-5487-90e9-6622a1031ddf",
+        "source_kind": "synthetic",
+        "status": "fictional_trace_not_execution",
+        "tokens": null,
+        "tool": "orders.read"
+      },
+      {
+        "agent": "orchestrator",
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "cost_usd": null,
+        "id": "821322e4-6eac-573b-a62c-8c2752e93946",
+        "latency_ms": null,
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "message_id": "a0603a90-31e0-56c1-ba73-3e83486ad664",
+        "source_kind": "synthetic",
+        "status": "fictional_trace_not_execution",
+        "tokens": null,
+        "tool": "orders.read"
+      },
+      {
+        "agent": "orchestrator",
+        "case_id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "cost_usd": null,
+        "id": "266be364-775c-507d-883a-77fe4656f5b8",
+        "latency_ms": null,
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "message_id": "2eb07f90-acbc-5e54-bed8-8ff399f81335",
+        "source_kind": "synthetic",
+        "status": "fictional_trace_not_execution",
+        "tokens": null,
+        "tool": "orders.read"
+      },
+      {
+        "agent": "orchestrator",
+        "case_id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "cost_usd": null,
+        "id": "3940f981-afe7-5ca6-88f2-5fd04225fbc2",
+        "latency_ms": null,
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "message_id": "11008279-1332-5734-af1a-420a34b3d3c9",
+        "source_kind": "synthetic",
+        "status": "fictional_trace_not_execution",
+        "tokens": null,
+        "tool": "orders.read"
+      },
+      {
+        "agent": "orchestrator",
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "cost_usd": null,
+        "id": "02f0aaac-72e8-5962-81ba-4e45ae2af3d7",
+        "latency_ms": null,
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "message_id": "918dec0d-fa8c-59cf-b949-28ae0db8e170",
+        "source_kind": "synthetic",
+        "status": "fictional_trace_not_execution",
+        "tokens": null,
+        "tool": "orders.read"
+      },
+      {
+        "agent": "orchestrator",
+        "case_id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "cost_usd": null,
+        "id": "0354e751-d580-545e-8d2e-2839cb62b1e6",
+        "latency_ms": null,
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "message_id": "de61e956-3d13-5b07-baa6-5cef18a72249",
+        "source_kind": "synthetic",
+        "status": "fictional_trace_not_execution",
+        "tokens": null,
+        "tool": "orders.read"
+      }
+    ],
+    "audit_events": [
+      {
+        "action": "fixture_case_created",
+        "actor_type": "fixture_generator",
+        "case_id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "id": "5ea018e9-1f56-58a2-828c-bcbf1b70293f",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-05T12:00:00Z",
+        "source_kind": "synthetic"
+      },
+      {
+        "action": "fixture_case_created",
+        "actor_type": "fixture_generator",
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "id": "ff726d5d-b034-5b87-8ac1-700af5771c06",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-05T12:00:00Z",
+        "source_kind": "synthetic"
+      },
+      {
+        "action": "fixture_case_created",
+        "actor_type": "fixture_generator",
+        "case_id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "id": "5dcedc4d-8474-5dc8-825a-1961815314e6",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-05T12:00:00Z",
+        "source_kind": "synthetic"
+      },
+      {
+        "action": "fixture_case_created",
+        "actor_type": "fixture_generator",
+        "case_id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "id": "02a40e1a-5675-5bac-b094-0a6302752b37",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-05T12:00:00Z",
+        "source_kind": "synthetic"
+      },
+      {
+        "action": "fixture_case_created",
+        "actor_type": "fixture_generator",
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "id": "193a50e2-2e58-5901-852b-affa0d75144b",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-05T12:00:00Z",
+        "source_kind": "synthetic"
+      },
+      {
+        "action": "fixture_case_created",
+        "actor_type": "fixture_generator",
+        "case_id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "id": "f360447b-5807-5798-9651-6d916271ea0f",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-05T12:00:00Z",
+        "source_kind": "synthetic"
+      }
+    ],
+    "cart_items": [
+      {
+        "cart_id": "ae86d035-15ec-5cec-a170-4848fc616a79",
+        "id": "430598a8-5e78-51b9-9a11-13c1b8e34bc7",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "variant_id": "01eec05b-c65a-51ec-8379-b6da8940d79a"
+      },
+      {
+        "cart_id": "95c3a923-39b9-54fd-bcc1-d1b01e7760f6",
+        "id": "7367d0e6-fcf4-50c3-9e2b-3d8637a2757e",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "variant_id": "0de1ab9c-525e-57f2-8a19-177c4eeafeed"
+      }
+    ],
+    "carts": [
+      {
+        "customer_id": "8cd6e082-447d-5e37-96f9-7f43e6efc658",
+        "id": "ae86d035-15ec-5cec-a170-4848fc616a79",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic",
+        "status": "active"
+      },
+      {
+        "customer_id": "3a084ec5-b04f-51f4-9eba-9e7223d0e959",
+        "id": "95c3a923-39b9-54fd-bcc1-d1b01e7760f6",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic",
+        "status": "active"
+      }
+    ],
+    "case_evidence": [
+      {
+        "case_id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "id": "321eb4fe-7783-5bf0-81e6-05d59ca80219",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "source_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "source_kind": "synthetic",
+        "source_type": "order",
+        "verification": "fixture_authoritative_record"
+      },
+      {
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "id": "90f8549b-f915-57e8-9cc4-386b9449dce6",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "source_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "source_kind": "synthetic",
+        "source_type": "order",
+        "verification": "fixture_authoritative_record"
+      },
+      {
+        "case_id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "id": "7ba954cb-62cf-5acb-b4ad-6fa47d404f7d",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "source_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "source_kind": "synthetic",
+        "source_type": "order",
+        "verification": "fixture_authoritative_record"
+      },
+      {
+        "case_id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "id": "e7fc4c9a-d7ba-5c93-8ea8-3759f46bfec5",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "source_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "source_kind": "synthetic",
+        "source_type": "order",
+        "verification": "fixture_authoritative_record"
+      },
+      {
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "id": "ca97c0a6-f84e-5353-9e33-6b6d0da14def",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "source_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "source_kind": "synthetic",
+        "source_type": "order",
+        "verification": "fixture_authoritative_record"
+      },
+      {
+        "case_id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "id": "af245306-9ff5-5093-88ee-c78e104c5236",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "source_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "source_kind": "synthetic",
+        "source_type": "order",
+        "verification": "fixture_authoritative_record"
+      }
+    ],
+    "conversations": [
+      {
+        "channel": "website_chat",
+        "created_at": "2026-11-05T12:00:00Z",
+        "customer_id": "8cd6e082-447d-5e37-96f9-7f43e6efc658",
+        "id": "74ff275c-ceef-5bb5-8919-87c4d0a855b8",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic"
+      },
+      {
+        "channel": "website_chat",
+        "created_at": "2026-11-05T12:00:00Z",
+        "customer_id": "045d9d44-ffe5-51bd-b0d5-25283ff54e6f",
+        "id": "5e6c7961-19b5-5a00-8896-b93486766780",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic"
+      },
+      {
+        "channel": "website_chat",
+        "created_at": "2026-11-05T12:00:00Z",
+        "customer_id": "92a78926-c6e5-5505-b725-20b0e7981bde",
+        "id": "afeaf8bb-303a-55ca-bbb4-cb83a8c0492a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic"
+      },
+      {
+        "channel": "website_chat",
+        "created_at": "2026-11-05T12:00:00Z",
+        "customer_id": "3a084ec5-b04f-51f4-9eba-9e7223d0e959",
+        "id": "cb23d746-b946-55bf-8bac-460e64fb562e",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic"
+      },
+      {
+        "channel": "website_chat",
+        "created_at": "2026-11-05T12:00:00Z",
+        "customer_id": "b5293c4f-44e8-52d1-9118-38cfb82a2702",
+        "id": "f7374501-ad76-542d-a8eb-b3d1bd303aac",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic"
+      },
+      {
+        "channel": "website_chat",
+        "created_at": "2026-11-05T12:00:00Z",
+        "customer_id": "1399f2a8-05e7-5ab3-9cf2-64661a571cbc",
+        "id": "5268bee6-c829-528d-8958-d0902a0db736",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic"
+      }
+    ],
+    "customers": [
+      {
+        "display_name": "Fictional Customer 0-0",
+        "email": "customer-0-0@example.invalid",
+        "id": "8cd6e082-447d-5e37-96f9-7f43e6efc658",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic"
+      },
+      {
+        "display_name": "Fictional Customer 0-1",
+        "email": "customer-0-1@example.invalid",
+        "id": "045d9d44-ffe5-51bd-b0d5-25283ff54e6f",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic"
+      },
+      {
+        "display_name": "Fictional Customer 0-2",
+        "email": "customer-0-2@example.invalid",
+        "id": "92a78926-c6e5-5505-b725-20b0e7981bde",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic"
+      },
+      {
+        "display_name": "Fictional Customer 1-0",
+        "email": "customer-1-0@example.invalid",
+        "id": "3a084ec5-b04f-51f4-9eba-9e7223d0e959",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic"
+      },
+      {
+        "display_name": "Fictional Customer 1-1",
+        "email": "customer-1-1@example.invalid",
+        "id": "b5293c4f-44e8-52d1-9118-38cfb82a2702",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic"
+      },
+      {
+        "display_name": "Fictional Customer 1-2",
+        "email": "customer-1-2@example.invalid",
+        "id": "1399f2a8-05e7-5ab3-9cf2-64661a571cbc",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic"
+      }
+    ],
+    "delivery_events": [
+      {
+        "event": "delivered",
+        "id": "80842c10-21eb-533c-b121-b5650cafd1e3",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-04T10:00:00Z",
+        "shipment_id": "fb5e5a7c-02a0-5a49-ab0d-0e38d0df366a",
+        "source_kind": "synthetic"
+      },
+      {
+        "event": "delivered",
+        "id": "3218ada9-3149-5b1f-b3b5-d87dc635469d",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-04T10:00:00Z",
+        "shipment_id": "d2466cb9-6c5c-57ef-a51c-a2445abdef76",
+        "source_kind": "synthetic"
+      }
+    ],
+    "email_outbox": [
+      {
+        "case_id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "customer_id": "8cd6e082-447d-5e37-96f9-7f43e6efc658",
+        "destination": "customer-0-0@example.invalid",
+        "id": "b4bd5e3a-b05d-5392-b211-193d3caec444",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "simulated_delivered"
+      },
+      {
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "customer_id": "045d9d44-ffe5-51bd-b0d5-25283ff54e6f",
+        "destination": "customer-0-1@example.invalid",
+        "id": "5fd00101-37d1-5470-b6f6-6d89580f5696",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "simulated_delivered"
+      },
+      {
+        "case_id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "customer_id": "92a78926-c6e5-5505-b725-20b0e7981bde",
+        "destination": "customer-0-2@example.invalid",
+        "id": "fa4243b3-06a5-582d-b05a-1911f21a0987",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "simulated_delivered"
+      },
+      {
+        "case_id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "customer_id": "3a084ec5-b04f-51f4-9eba-9e7223d0e959",
+        "destination": "customer-1-0@example.invalid",
+        "id": "bd826822-b2fa-5e2d-bcab-39e374d59710",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "simulated_delivered"
+      },
+      {
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "customer_id": "b5293c4f-44e8-52d1-9118-38cfb82a2702",
+        "destination": "customer-1-1@example.invalid",
+        "id": "309533e9-1fdb-579c-9379-6f9a0ec39198",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "simulated_delivered"
+      },
+      {
+        "case_id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "customer_id": "1399f2a8-05e7-5ab3-9cf2-64661a571cbc",
+        "destination": "customer-1-2@example.invalid",
+        "id": "dd15bfd9-19b6-55f8-a9c1-b9d6b4d0554d",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "simulated_delivered"
+      }
+    ],
+    "fulfilment_events": [
+      {
+        "from_state": null,
+        "id": "988cf989-6c59-5cb4-bb83-ac4bb341699a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-01T09:00:00Z",
+        "order_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "source_kind": "synthetic",
+        "to_state": "placed"
+      },
+      {
+        "from_state": "placed",
+        "id": "5c240d78-ff8a-5176-80db-80b4cd26ee83",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-01T09:02:00Z",
+        "order_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "source_kind": "synthetic",
+        "to_state": "processing"
+      },
+      {
+        "from_state": null,
+        "id": "74142cbd-c217-547e-b3d7-9a36986a2467",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-01T09:00:00Z",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "source_kind": "synthetic",
+        "to_state": "placed"
+      },
+      {
+        "from_state": "placed",
+        "id": "7cf01506-7652-5a11-90b3-49bb996e888e",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-01T09:02:00Z",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "source_kind": "synthetic",
+        "to_state": "processing"
+      },
+      {
+        "from_state": "processing",
+        "id": "b0600f88-742a-53dc-a649-db493e30075e",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-02T10:00:00Z",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "source_kind": "synthetic",
+        "to_state": "shipped"
+      },
+      {
+        "from_state": "shipped",
+        "id": "2ca52f82-c2c0-5a1a-a00b-d95f80930e6a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-04T10:00:00Z",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "source_kind": "synthetic",
+        "to_state": "delivered"
+      },
+      {
+        "from_state": null,
+        "id": "42555e5f-fb60-538e-aae5-7be27a71c3fb",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-01T09:00:00Z",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "source_kind": "synthetic",
+        "to_state": "placed"
+      },
+      {
+        "from_state": "placed",
+        "id": "45614f58-8d6a-5c87-9848-7b5489ffb945",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-01T09:02:00Z",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "source_kind": "synthetic",
+        "to_state": "processing"
+      },
+      {
+        "from_state": "processing",
+        "id": "6b193f0f-70ca-5aa4-a560-2c226813f9e5",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "occurred_at": "2026-11-02T10:00:00Z",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "source_kind": "synthetic",
+        "to_state": "shipped"
+      },
+      {
+        "from_state": null,
+        "id": "416dc530-bea1-58f9-b07e-08ed2f3db817",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-01T09:00:00Z",
+        "order_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "source_kind": "synthetic",
+        "to_state": "placed"
+      },
+      {
+        "from_state": "placed",
+        "id": "ef291ec1-be7d-56bb-a4e6-fde53339b0f5",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-01T09:02:00Z",
+        "order_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "source_kind": "synthetic",
+        "to_state": "processing"
+      },
+      {
+        "from_state": null,
+        "id": "ab249246-2374-5d8f-b233-a3fa62803589",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-01T09:00:00Z",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "source_kind": "synthetic",
+        "to_state": "placed"
+      },
+      {
+        "from_state": "placed",
+        "id": "f41457a6-c005-5bd4-98ed-4a1491cb1b14",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-01T09:02:00Z",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "source_kind": "synthetic",
+        "to_state": "processing"
+      },
+      {
+        "from_state": "processing",
+        "id": "52880848-4069-5886-8445-d93dc3708b6a",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-02T10:00:00Z",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "source_kind": "synthetic",
+        "to_state": "shipped"
+      },
+      {
+        "from_state": "shipped",
+        "id": "dc4b7659-3ac3-5bdb-b54d-c2dc37e29cd9",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-04T10:00:00Z",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "source_kind": "synthetic",
+        "to_state": "delivered"
+      },
+      {
+        "from_state": null,
+        "id": "2a1dd99d-fca1-5c89-82f4-f5cfc068a076",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-01T09:00:00Z",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "source_kind": "synthetic",
+        "to_state": "placed"
+      },
+      {
+        "from_state": "placed",
+        "id": "6ce46c2c-f7ce-5d73-83da-e3da73a778dd",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-01T09:02:00Z",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "source_kind": "synthetic",
+        "to_state": "processing"
+      },
+      {
+        "from_state": "processing",
+        "id": "9fa0d918-1fab-54f1-845f-0b7f7196f5ac",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "occurred_at": "2026-11-02T10:00:00Z",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "source_kind": "synthetic",
+        "to_state": "shipped"
+      }
+    ],
+    "inventory": [
+      {
+        "id": "8c7d0368-69d7-5f0c-bd4e-337d248f0082",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 54,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "065fc508-4330-56e6-9b8c-041239db3f3c"
+      },
+      {
+        "id": "b543a29b-b2cf-542f-9ec6-2e035fc40e87",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 60,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "63583809-6068-5623-89ef-7149c81cd981"
+      },
+      {
+        "id": "1f09b325-59f7-5ee6-b613-43caac8ed958",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 52,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "01eec05b-c65a-51ec-8379-b6da8940d79a"
+      },
+      {
+        "id": "097d9b74-458b-5b1b-81ea-0b964dcff743",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 59,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "27a2ba9f-096c-5e53-8771-3e0fba3ff805"
+      },
+      {
+        "id": "8d90964a-6ccb-5cd4-9f7e-d28f22ab4056",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 57,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "3769d7cc-3893-5181-bfb2-acd088163508"
+      },
+      {
+        "id": "14c54f36-d622-5961-ab55-5f3b394d2d68",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 60,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "1c802bdc-d907-5ea2-9ab6-05323a09a10d"
+      },
+      {
+        "id": "d875c997-9206-5083-9f20-575c135bad12",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 55,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "0de1ab9c-525e-57f2-8a19-177c4eeafeed"
+      },
+      {
+        "id": "a9fd4ea7-d4e1-57cc-b3c7-d474cae5b3a3",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 55,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "8c698542-577d-5696-a367-365657b4cc22"
+      },
+      {
+        "id": "675849f7-ecfd-59e5-8e88-9603a6bb5890",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 8,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "7f761223-91a3-5e58-9d1d-9b3458b777e7"
+      },
+      {
+        "id": "fc0d5382-a1a7-5216-9281-5f4d40c679ac",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 12,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "8b3ad32c-7834-5a92-b0a1-fe487762e05a"
+      },
+      {
+        "id": "b6832cb6-128a-5a52-a6e4-231a41b5a1d0",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 16,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "fa1e1d10-b8e7-55f3-a7bc-3fe0f56c4027"
+      },
+      {
+        "id": "bac07b98-3253-5ecd-a30f-2b84077a1ea5",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 16,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "a7768b01-1692-5ee8-99f3-20834224c4c6"
+      },
+      {
+        "id": "afceb1da-699e-5675-9d0f-cbc5ce827f58",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 12,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "ae2dda00-df62-5fcd-98d8-1f52554d4704"
+      },
+      {
+        "id": "efb25291-c612-5ab5-92f7-8857f72d0dbd",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 8,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "dcae0259-3f82-59bf-92a0-73aeaaff6d8e"
+      },
+      {
+        "id": "fcb23487-f181-5e90-ad59-f72b010da664",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 24,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "912e7a91-c03e-5b63-af52-dfe4c37d59aa"
+      },
+      {
+        "id": "4b346334-0ab4-5067-a025-0bcb824237c1",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 30,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "e593288c-5714-5f3b-a40e-85c1dcbf8e6f"
+      },
+      {
+        "id": "4bf2e35d-d3f7-51c2-b2db-a95d70f2fca9",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 40,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "ca80df2d-6930-5fe8-9be2-f7f71f453f12"
+      },
+      {
+        "id": "80a15d3a-154a-573e-ae7d-87f65fe65147",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "on_hand": 30,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "d38d2048-fbb0-56f6-8077-0bba97c2f29a"
+      },
+      {
+        "id": "e6d35901-41ed-5f11-88b9-852070741ce4",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 20,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "7ecf94ba-edb2-5ffe-8266-25ef8fbcd15f"
+      },
+      {
+        "id": "b4c2015b-9145-5bec-bd88-83322d130bcd",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 28,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "934ef247-974d-5eea-a3c8-58f8e51f764d"
+      },
+      {
+        "id": "9d1dea36-560a-59ff-8852-31d09eb9f8b2",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 26,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "d26d02a7-8ffd-5392-a051-2db6e00c88f4"
+      },
+      {
+        "id": "b6e5e2c4-57e6-559c-a2c1-15e1d3252d6d",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 36,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "25d58a45-c221-502b-a3aa-c10622e6d9d1"
+      },
+      {
+        "id": "bc30348a-ff81-5d1f-9efa-1324d5b1363a",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 12,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "b9e678ec-2b61-5736-85a9-0da706b75618"
+      },
+      {
+        "id": "668f27b5-5fc1-501f-bd3b-f4abd400b60d",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 18,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "af8c7d46-1eba-5e1b-95bb-85802a650a53"
+      },
+      {
+        "id": "fc238e05-4648-5388-8a25-c8d323addc0d",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 18,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "6a60692c-f721-5f28-a1cf-6c60937e2dcb"
+      },
+      {
+        "id": "9bb7daf6-dcfa-58f8-8f28-8274300a1cf0",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "on_hand": 12,
+        "reserved": 0,
+        "source_kind": "synthetic",
+        "variant_id": "a745bb4a-9b0e-5bbc-a640-bb09f43aab2c"
+      }
+    ],
+    "merchants": [
+      {
+        "id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Juniper General Demo",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Harbor Retail Demo",
+        "source_kind": "synthetic"
+      }
+    ],
+    "messages": [
+      {
+        "conversation_id": "74ff275c-ceef-5bb5-8919-87c4d0a855b8",
+        "created_at": "2026-11-05T12:00:00Z",
+        "id": "e98d8a02-182c-5487-90e9-6622a1031ddf",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "reference": "MSG-0-0",
+        "role": "customer",
+        "source_kind": "synthetic",
+        "text": "Please cancel only the headphones; keep the laptop."
+      },
+      {
+        "conversation_id": "5e6c7961-19b5-5a00-8896-b93486766780",
+        "created_at": "2026-11-05T12:00:00Z",
+        "id": "a0603a90-31e0-56c1-ba73-3e83486ad664",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "reference": "MSG-0-1",
+        "role": "customer",
+        "source_kind": "synthetic",
+        "text": "My blender arrived damaged. Please help."
+      },
+      {
+        "conversation_id": "afeaf8bb-303a-55ca-bbb4-cb83a8c0492a",
+        "created_at": "2026-11-05T12:00:00Z",
+        "id": "2eb07f90-acbc-5e54-bed8-8ff399f81335",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "reference": "MSG-0-2",
+        "role": "customer",
+        "source_kind": "synthetic",
+        "text": "Where is my order?"
+      },
+      {
+        "conversation_id": "cb23d746-b946-55bf-8bac-460e64fb562e",
+        "created_at": "2026-11-05T12:00:00Z",
+        "id": "11008279-1332-5734-af1a-420a34b3d3c9",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "reference": "MSG-1-0",
+        "role": "customer",
+        "source_kind": "synthetic",
+        "text": "Please cancel only the headphones; keep the laptop."
+      },
+      {
+        "conversation_id": "f7374501-ad76-542d-a8eb-b3d1bd303aac",
+        "created_at": "2026-11-05T12:00:00Z",
+        "id": "918dec0d-fa8c-59cf-b949-28ae0db8e170",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "reference": "MSG-1-1",
+        "role": "customer",
+        "source_kind": "synthetic",
+        "text": "My blender arrived damaged. Please help."
+      },
+      {
+        "conversation_id": "5268bee6-c829-528d-8958-d0902a0db736",
+        "created_at": "2026-11-05T12:00:00Z",
+        "id": "de61e956-3d13-5b07-baa6-5cef18a72249",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "reference": "MSG-1-2",
+        "role": "customer",
+        "source_kind": "synthetic",
+        "text": "Where is my order?"
+      }
+    ],
+    "notifications": [
+      {
+        "case_id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "created_at": "2026-11-05T12:03:00Z",
+        "customer_id": "8cd6e082-447d-5e37-96f9-7f43e6efc658",
+        "id": "13f8bdb3-5da7-5f31-8a29-2396475e315c",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic",
+        "type": "case_update"
+      },
+      {
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "created_at": "2026-11-05T12:03:00Z",
+        "customer_id": "045d9d44-ffe5-51bd-b0d5-25283ff54e6f",
+        "id": "8b284af7-64ac-5238-b77f-ccee0182b618",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic",
+        "type": "case_update"
+      },
+      {
+        "case_id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "created_at": "2026-11-05T12:03:00Z",
+        "customer_id": "92a78926-c6e5-5505-b725-20b0e7981bde",
+        "id": "ddb3e480-4fec-52cc-9c89-da5f71aeb503",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "source_kind": "synthetic",
+        "type": "case_update"
+      },
+      {
+        "case_id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "created_at": "2026-11-05T12:03:00Z",
+        "customer_id": "3a084ec5-b04f-51f4-9eba-9e7223d0e959",
+        "id": "01803d0a-e340-5cd5-820e-c57491a561a4",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic",
+        "type": "case_update"
+      },
+      {
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "created_at": "2026-11-05T12:03:00Z",
+        "customer_id": "b5293c4f-44e8-52d1-9118-38cfb82a2702",
+        "id": "f5ae482d-329f-53fc-a43a-f1ac347bb7e7",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic",
+        "type": "case_update"
+      },
+      {
+        "case_id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "created_at": "2026-11-05T12:03:00Z",
+        "customer_id": "1399f2a8-05e7-5ab3-9cf2-64661a571cbc",
+        "id": "d2f0fcd4-1341-54da-a028-aca7e8154780",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "source_kind": "synthetic",
+        "type": "case_update"
+      }
+    ],
+    "order_items": [
+      {
+        "cancelled_quantity": 0,
+        "id": "bab00f07-0e2c-57fb-ae71-d43de022de4a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "purchase_price_cents": 89900,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "processing",
+        "variant_id": "065fc508-4330-56e6-9b8c-041239db3f3c"
+      },
+      {
+        "cancelled_quantity": 0,
+        "id": "8d1ce233-fadd-54ef-a96f-5c2bbdb516a2",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "purchase_price_cents": 7900,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "processing",
+        "variant_id": "63583809-6068-5623-89ef-7149c81cd981"
+      },
+      {
+        "cancelled_quantity": 0,
+        "id": "3a21ee02-45b7-5421-a568-4907bec81cd4",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "purchase_price_cents": 6900,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "delivered",
+        "variant_id": "27a2ba9f-096c-5e53-8771-3e0fba3ff805"
+      },
+      {
+        "cancelled_quantity": 0,
+        "id": "f75166ff-1afd-5d8d-8726-5b9e04f82172",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "purchase_price_cents": 4200,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "shipped",
+        "variant_id": "01eec05b-c65a-51ec-8379-b6da8940d79a"
+      },
+      {
+        "cancelled_quantity": 0,
+        "id": "afeef7df-f82c-5c75-bf53-d99fe0013fab",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "purchase_price_cents": 89900,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "processing",
+        "variant_id": "3769d7cc-3893-5181-bfb2-acd088163508"
+      },
+      {
+        "cancelled_quantity": 0,
+        "id": "ccbc40ca-fb0e-58fe-b705-463d4afbb891",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "purchase_price_cents": 7900,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "processing",
+        "variant_id": "1c802bdc-d907-5ea2-9ab6-05323a09a10d"
+      },
+      {
+        "cancelled_quantity": 0,
+        "id": "73c4dad9-e5e6-5f95-854e-3fdf6769ed80",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "purchase_price_cents": 6900,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "delivered",
+        "variant_id": "8c698542-577d-5696-a367-365657b4cc22"
+      },
+      {
+        "cancelled_quantity": 0,
+        "id": "45c3110c-d092-5d14-a8a7-fec8eb65e71b",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "purchase_price_cents": 4200,
+        "quantity": 1,
+        "source_kind": "synthetic",
+        "status": "shipped",
+        "variant_id": "0de1ab9c-525e-57f2-8a19-177c4eeafeed"
+      }
+    ],
+    "orders": [
+      {
+        "currency": "USD",
+        "customer_id": "8cd6e082-447d-5e37-96f9-7f43e6efc658",
+        "id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "placed_at": "2026-11-01T09:00:00Z",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "reference": "DEMO-0-0",
+        "source_kind": "synthetic",
+        "status": "processing"
+      },
+      {
+        "currency": "USD",
+        "customer_id": "045d9d44-ffe5-51bd-b0d5-25283ff54e6f",
+        "id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "placed_at": "2026-11-01T09:00:00Z",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "reference": "DEMO-0-1",
+        "source_kind": "synthetic",
+        "status": "delivered"
+      },
+      {
+        "currency": "USD",
+        "customer_id": "92a78926-c6e5-5505-b725-20b0e7981bde",
+        "id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "placed_at": "2026-11-01T09:00:00Z",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "reference": "DEMO-0-2",
+        "source_kind": "synthetic",
+        "status": "shipped"
+      },
+      {
+        "currency": "USD",
+        "customer_id": "3a084ec5-b04f-51f4-9eba-9e7223d0e959",
+        "id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "placed_at": "2026-11-01T09:00:00Z",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "reference": "DEMO-1-0",
+        "source_kind": "synthetic",
+        "status": "processing"
+      },
+      {
+        "currency": "USD",
+        "customer_id": "b5293c4f-44e8-52d1-9118-38cfb82a2702",
+        "id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "placed_at": "2026-11-01T09:00:00Z",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "reference": "DEMO-1-1",
+        "source_kind": "synthetic",
+        "status": "delivered"
+      },
+      {
+        "currency": "USD",
+        "customer_id": "1399f2a8-05e7-5ab3-9cf2-64661a571cbc",
+        "id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "placed_at": "2026-11-01T09:00:00Z",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "reference": "DEMO-1-2",
+        "source_kind": "synthetic",
+        "status": "shipped"
+      }
+    ],
+    "payments": [
+      {
+        "amount_cents": 97800,
+        "captured_at": "2026-11-01T09:01:00Z",
+        "id": "2db68f1b-8be4-54a7-a6f0-24f1b14ccd05",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "captured"
+      },
+      {
+        "amount_cents": 6900,
+        "captured_at": "2026-11-01T09:01:00Z",
+        "id": "b30f51d2-6647-592a-9925-ec76785b539c",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "captured"
+      },
+      {
+        "amount_cents": 4200,
+        "captured_at": "2026-11-01T09:01:00Z",
+        "id": "a3e6e21c-a956-53dc-9d40-ebfa2d414766",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "captured"
+      },
+      {
+        "amount_cents": 97800,
+        "captured_at": "2026-11-01T09:01:00Z",
+        "id": "417ea2b8-3b6f-55f8-aaa1-ca66bfd003d6",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "captured"
+      },
+      {
+        "amount_cents": 6900,
+        "captured_at": "2026-11-01T09:01:00Z",
+        "id": "c1ed5218-0d83-58b8-a1f8-4833f94ed779",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "captured"
+      },
+      {
+        "amount_cents": 4200,
+        "captured_at": "2026-11-01T09:01:00Z",
+        "id": "8ac5bb65-577d-52e4-b24a-5a8ffc41bf72",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "provider": "simulation",
+        "source_kind": "synthetic",
+        "status": "captured"
+      }
+    ],
+    "policies": [
+      {
+        "id": "7592e64e-28d8-5aaa-9894-7f0abc256095",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Fixture-only returns and cancellations",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "3e119b27-1a7f-5b56-a6cb-a0057326ee18",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Fixture-only returns and cancellations",
+        "source_kind": "synthetic"
+      }
+    ],
+    "policy_approvals": [
+      {
+        "actor_id": "bb0ec263-96aa-5ef5-a8cb-cdcbe6fbafa3",
+        "approved_at": "2026-09-30T00:00:00Z",
+        "id": "834ca723-95ac-5410-8794-c0cf26ce8816",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "scope": "fictional_fixture_only",
+        "source_kind": "synthetic"
+      },
+      {
+        "actor_id": "bf260104-e27b-5266-b9fc-e834eff9b00f",
+        "approved_at": "2026-09-30T00:00:00Z",
+        "id": "4b67f93e-e741-5b79-8ec8-0fdfd02fb8fb",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "scope": "fictional_fixture_only",
+        "source_kind": "synthetic"
+      }
+    ],
+    "policy_versions": [
+      {
+        "effective_at": "2026-10-01T00:00:00Z",
+        "id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "owner_approved": false,
+        "policy_id": "7592e64e-28d8-5aaa-9894-7f0abc256095",
+        "rules": {
+          "cancel_until": "processing",
+          "refund_requires_human": true,
+          "return_window_days": 30
+        },
+        "source_kind": "synthetic",
+        "status": "published_in_fixture_only",
+        "version": 1,
+        "warning": "Scenario parameters only. Not adopted business rules."
+      },
+      {
+        "effective_at": "2026-10-01T00:00:00Z",
+        "id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "owner_approved": false,
+        "policy_id": "3e119b27-1a7f-5b56-a6cb-a0057326ee18",
+        "rules": {
+          "cancel_until": "processing",
+          "refund_requires_human": true,
+          "return_window_days": 30
+        },
+        "source_kind": "synthetic",
+        "status": "published_in_fixture_only",
+        "version": 1,
+        "warning": "Scenario parameters only. Not adopted business rules."
+      }
+    ],
+    "product_variants": [
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 90000,
+        "currency": "USD",
+        "id": "065fc508-4330-56e6-9b8c-041239db3f3c",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "46400727-e110-5f5d-8afb-90150a8ab97c",
+        "sku": "DEMO-0-0",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 8000,
+        "currency": "USD",
+        "id": "63583809-6068-5623-89ef-7149c81cd981",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "a76f20ba-c032-5dab-884a-8c5b17f08c40",
+        "sku": "DEMO-0-1",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "M"
+        },
+        "catalogue_price_cents": 4300,
+        "currency": "USD",
+        "id": "01eec05b-c65a-51ec-8379-b6da8940d79a",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "f164ca50-81f3-59f4-a231-7cee1abebc25",
+        "sku": "DEMO-0-2",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 7000,
+        "currency": "USD",
+        "id": "27a2ba9f-096c-5e53-8771-3e0fba3ff805",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "b7979041-3724-5fa6-985a-9163b5351324",
+        "sku": "DEMO-0-3",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 90000,
+        "currency": "USD",
+        "id": "3769d7cc-3893-5181-bfb2-acd088163508",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "e1d09785-406b-52f3-a079-64cd6945ecde",
+        "sku": "DEMO-1-0",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 8000,
+        "currency": "USD",
+        "id": "1c802bdc-d907-5ea2-9ab6-05323a09a10d",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "197d9918-17da-5a69-b225-e713d8735ee8",
+        "sku": "DEMO-1-1",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "M"
+        },
+        "catalogue_price_cents": 4300,
+        "currency": "USD",
+        "id": "0de1ab9c-525e-57f2-8a19-177c4eeafeed",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "022d9594-2ff7-5646-829b-3086a758a4ac",
+        "sku": "DEMO-1-2",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "slate",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 7000,
+        "currency": "USD",
+        "id": "8c698542-577d-5696-a367-365657b4cc22",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "3e41ea09-9eca-555c-8757-93535c2efcde",
+        "sku": "DEMO-1-3",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "cream-white",
+          "pieces_per_sale_unit": 2,
+          "sale_unit": "pair",
+          "size": "EU39"
+        },
+        "catalogue_price_cents": 5900,
+        "currency": "USD",
+        "id": "7f761223-91a3-5e58-9d1d-9b3458b777e7",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+        "sku": "DEMO-0-4-EU39",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "cream-white",
+          "pieces_per_sale_unit": 2,
+          "sale_unit": "pair",
+          "size": "EU40"
+        },
+        "catalogue_price_cents": 5900,
+        "currency": "USD",
+        "id": "8b3ad32c-7834-5a92-b0a1-fe487762e05a",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+        "sku": "DEMO-0-4-EU40",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "cream-white",
+          "pieces_per_sale_unit": 2,
+          "sale_unit": "pair",
+          "size": "EU41"
+        },
+        "catalogue_price_cents": 5900,
+        "currency": "USD",
+        "id": "fa1e1d10-b8e7-55f3-a7bc-3fe0f56c4027",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+        "sku": "DEMO-0-4-EU41",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "cream-white",
+          "pieces_per_sale_unit": 2,
+          "sale_unit": "pair",
+          "size": "EU42"
+        },
+        "catalogue_price_cents": 5900,
+        "currency": "USD",
+        "id": "a7768b01-1692-5ee8-99f3-20834224c4c6",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+        "sku": "DEMO-0-4-EU42",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "cream-white",
+          "pieces_per_sale_unit": 2,
+          "sale_unit": "pair",
+          "size": "EU43"
+        },
+        "catalogue_price_cents": 5900,
+        "currency": "USD",
+        "id": "ae2dda00-df62-5fcd-98d8-1f52554d4704",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+        "sku": "DEMO-0-4-EU43",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "cream-white",
+          "pieces_per_sale_unit": 2,
+          "sale_unit": "pair",
+          "size": "EU44"
+        },
+        "catalogue_price_cents": 5900,
+        "currency": "USD",
+        "id": "dcae0259-3f82-59bf-92a0-73aeaaff6d8e",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+        "sku": "DEMO-0-4-EU44",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "dark navy",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 7900,
+        "currency": "USD",
+        "id": "912e7a91-c03e-5b63-af52-dfe4c37d59aa",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "2f6972f5-a918-5664-a361-3c9d4999a647",
+        "sku": "DEMO-0-5",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "tan brown",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 3500,
+        "currency": "USD",
+        "id": "e593288c-5714-5f3b-a40e-85c1dcbf8e6f",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "e0841ad6-b524-5c5a-80be-36895aa545fc",
+        "sku": "DEMO-0-6",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "silver",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 2400,
+        "currency": "USD",
+        "id": "ca80df2d-6930-5fe8-9be2-f7f71f453f12",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "7f34eef3-563f-5168-9606-97dfcd04af30",
+        "sku": "DEMO-0-7",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "black",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 2900,
+        "currency": "USD",
+        "id": "d38d2048-fbb0-56f6-8077-0bba97c2f29a",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "product_id": "c353a62a-4013-5b19-8480-48f85889545a",
+        "sku": "DEMO-0-8",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "beige",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 4900,
+        "currency": "USD",
+        "id": "7ecf94ba-edb2-5ffe-8266-25ef8fbcd15f",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "8924cdf8-34c8-5f2b-b50f-207675a014cd",
+        "sku": "DEMO-1-4",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "black",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 4500,
+        "currency": "USD",
+        "id": "934ef247-974d-5eea-a3c8-58f8e51f764d",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "40fb4408-9b30-51f8-8755-78ea7ef89a24",
+        "sku": "DEMO-1-5",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "charcoal",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 3900,
+        "currency": "USD",
+        "id": "d26d02a7-8ffd-5392-a051-2db6e00c88f4",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "c6ef7f6b-3c5e-5fd9-81e9-1075d804dc11",
+        "sku": "DEMO-1-6",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "sage green",
+          "pieces_per_sale_unit": 2,
+          "sale_unit": "set",
+          "size": "standard"
+        },
+        "catalogue_price_cents": 3200,
+        "currency": "USD",
+        "id": "25d58a45-c221-502b-a3aa-c10622e6d9d1",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "fbfff62e-194d-5c81-bacd-9895effcb1b1",
+        "sku": "DEMO-1-7",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "dark navy",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "S"
+        },
+        "catalogue_price_cents": 4600,
+        "currency": "USD",
+        "id": "b9e678ec-2b61-5736-85a9-0da706b75618",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+        "sku": "DEMO-1-8-S",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "dark navy",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "M"
+        },
+        "catalogue_price_cents": 4600,
+        "currency": "USD",
+        "id": "af8c7d46-1eba-5e1b-95bb-85802a650a53",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+        "sku": "DEMO-1-8-M",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "dark navy",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "L"
+        },
+        "catalogue_price_cents": 4600,
+        "currency": "USD",
+        "id": "6a60692c-f721-5f28-a1cf-6c60937e2dcb",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+        "sku": "DEMO-1-8-L",
+        "source_kind": "synthetic"
+      },
+      {
+        "attributes": {
+          "color": "dark navy",
+          "pieces_per_sale_unit": 1,
+          "sale_unit": "item",
+          "size": "XL"
+        },
+        "catalogue_price_cents": 4600,
+        "currency": "USD",
+        "id": "a745bb4a-9b0e-5bbc-a640-bb09f43aab2c",
+        "image_status": "awaiting_asset_level_license_verification",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+        "sku": "DEMO-1-8-XL",
+        "source_kind": "synthetic"
+      }
+    ],
+    "products": [
+      {
+        "category": "electronics",
+        "id": "46400727-e110-5f5d-8afb-90150a8ab97c",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Juniper Laptop",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "accessories",
+        "id": "a76f20ba-c032-5dab-884a-8c5b17f08c40",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Harbor Headphones",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "clothing",
+        "id": "f164ca50-81f3-59f4-a231-7cee1abebc25",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Linen Shirt",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "home_goods",
+        "id": "b7979041-3724-5fa6-985a-9163b5351324",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Countertop Blender",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "electronics",
+        "id": "e1d09785-406b-52f3-a079-64cd6945ecde",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Juniper Laptop",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "accessories",
+        "id": "197d9918-17da-5a69-b225-e713d8735ee8",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Harbor Headphones",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "clothing",
+        "id": "022d9594-2ff7-5646-829b-3086a758a4ac",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Linen Shirt",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "home_goods",
+        "id": "3e41ea09-9eca-555c-8757-93535c2efcde",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Countertop Blender",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "clothing",
+        "description": "cream-white low-top synthetic-leather/mesh footwear with white rubber soles",
+        "id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Everyday sneakers",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "electronics",
+        "description": "dark navy silicone strap, rectangular black display and minimalist casing",
+        "id": "2f6972f5-a918-5664-a361-3c9d4999a647",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Smartwatch",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "accessories",
+        "description": "tan-brown synthetic leather, adjustable strap and one zippered main compartment",
+        "id": "e0841ad6-b524-5c5a-80be-36895aa545fc",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Crossbody bag",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "home_goods",
+        "description": "brushed silver stainless steel, screw-top lid and 750 mL capacity",
+        "id": "7f34eef3-563f-5168-9606-97dfcd04af30",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Reusable water bottle",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "electronics",
+        "description": "matte black curved shell, scroll wheel and two primary buttons",
+        "id": "c353a62a-4013-5b19-8480-48f85889545a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "name": "Wireless mouse",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "home_goods",
+        "description": "beige ceramic base, cream fabric shade and simple circular shape",
+        "id": "8924cdf8-34c8-5f2b-b50f-207675a014cd",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Table lamp",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "accessories",
+        "description": "black woven canvas, padded shoulder straps and front zipper pocket",
+        "id": "40fb4408-9b30-51f8-8755-78ea7ef89a24",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Everyday backpack",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "electronics",
+        "description": "charcoal-grey cylindrical body with a fabric grille",
+        "id": "c6ef7f6b-3c5e-5fd9-81e9-1075d804dc11",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Bluetooth speaker",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "home_goods",
+        "description": "two sage-green rectangular cotton bath towels with a soft woven texture",
+        "id": "fbfff62e-194d-5c81-bacd-9895effcb1b1",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Cotton towel set",
+        "source_kind": "synthetic"
+      },
+      {
+        "category": "clothing",
+        "description": "dark navy cotton-blend pullover with drawstrings and kangaroo pocket",
+        "id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "name": "Hooded sweatshirt",
+        "source_kind": "synthetic"
+      }
+    ],
+    "refund_requests": [
+      {
+        "amount_cents": 6900,
+        "id": "441a8e3f-9ed2-5ae7-8f2b-92a03da5b65f",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "payment_id": "b30f51d2-6647-592a-9925-ec76785b539c",
+        "return_request_id": "d731fc54-7aa6-52e5-b766-062fbad692ff",
+        "source_kind": "synthetic",
+        "status": "pending_approval"
+      },
+      {
+        "amount_cents": 6900,
+        "id": "3ad3c7ba-927c-5ea7-9447-939688b15ae4",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "payment_id": "c1ed5218-0d83-58b8-a1f8-4833f94ed779",
+        "return_request_id": "83f932f5-b9a9-5401-810a-c761ecc13128",
+        "source_kind": "synthetic",
+        "status": "pending_approval"
+      }
+    ],
+    "return_items": [
+      {
+        "id": "1f3f874e-4454-5e5e-a136-3fef0d0f6689",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_item_id": "3a21ee02-45b7-5421-a568-4907bec81cd4",
+        "quantity": 1,
+        "return_request_id": "d731fc54-7aa6-52e5-b766-062fbad692ff",
+        "source_kind": "synthetic"
+      },
+      {
+        "id": "7c08a4fa-2274-58c3-95da-589a6d94ad60",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_item_id": "73c4dad9-e5e6-5f95-854e-3fdf6769ed80",
+        "quantity": 1,
+        "return_request_id": "83f932f5-b9a9-5401-810a-c761ecc13128",
+        "source_kind": "synthetic"
+      }
+    ],
+    "return_requests": [
+      {
+        "approved_by": "returns_agent",
+        "case_id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "created_at": "2026-11-05T12:02:00Z",
+        "customer_id": "045d9d44-ffe5-51bd-b0d5-25283ff54e6f",
+        "id": "d731fc54-7aa6-52e5-b766-062fbad692ff",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "policy_version_id": "2ef5b44a-1c84-536e-a2b7-cb187402c70b",
+        "reason": "damaged",
+        "source_kind": "synthetic",
+        "status": "approved"
+      },
+      {
+        "approved_by": "returns_agent",
+        "case_id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "created_at": "2026-11-05T12:02:00Z",
+        "customer_id": "b5293c4f-44e8-52d1-9118-38cfb82a2702",
+        "id": "83f932f5-b9a9-5401-810a-c761ecc13128",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "policy_version_id": "8d7523ec-d80c-5aab-afa8-287c380cfdc1",
+        "reason": "damaged",
+        "source_kind": "synthetic",
+        "status": "approved"
+      }
+    ],
+    "shipments": [
+      {
+        "delivered_at": "2026-11-04T10:00:00Z",
+        "id": "fb5e5a7c-02a0-5a49-ab0d-0e38d0df366a",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "shipped_at": "2026-11-02T10:00:00Z",
+        "source_kind": "synthetic",
+        "status": "delivered",
+        "tracking_reference": "SIM-0-1"
+      },
+      {
+        "delivered_at": null,
+        "id": "82e0ae29-0077-5a7f-b885-ba82bb1f2aaa",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "shipped_at": "2026-11-02T10:00:00Z",
+        "source_kind": "synthetic",
+        "status": "shipped",
+        "tracking_reference": "SIM-0-2"
+      },
+      {
+        "delivered_at": "2026-11-04T10:00:00Z",
+        "id": "d2466cb9-6c5c-57ef-a51c-a2445abdef76",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "shipped_at": "2026-11-02T10:00:00Z",
+        "source_kind": "synthetic",
+        "status": "delivered",
+        "tracking_reference": "SIM-1-1"
+      },
+      {
+        "delivered_at": null,
+        "id": "7c085685-dc03-5968-acd2-88dc480e15dd",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "shipped_at": "2026-11-02T10:00:00Z",
+        "source_kind": "synthetic",
+        "status": "shipped",
+        "tracking_reference": "SIM-1-2"
+      }
+    ],
+    "simulation_events": [
+      {
+        "clock": "2026-11-10T12:00:00Z",
+        "id": "1b363be2-90a6-5f59-97b4-0e547d8168b0",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "seed": 20261110,
+        "source_kind": "synthetic",
+        "status": "preparation_fixture"
+      },
+      {
+        "clock": "2026-11-10T12:00:00Z",
+        "id": "85e27c15-f327-5a7b-bd69-5798484a75a5",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "seed": 20261110,
+        "source_kind": "synthetic",
+        "status": "preparation_fixture"
+      },
+      {
+        "clock": "2026-11-10T12:00:00Z",
+        "id": "3d0681c9-c8a0-52dd-8120-e10aa5e1bd84",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "seed": 20261110,
+        "source_kind": "synthetic",
+        "status": "preparation_fixture"
+      },
+      {
+        "clock": "2026-11-10T12:00:00Z",
+        "id": "3f25cbda-96c6-5f01-a929-73d25def3dce",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "seed": 20261110,
+        "source_kind": "synthetic",
+        "status": "preparation_fixture"
+      },
+      {
+        "clock": "2026-11-10T12:00:00Z",
+        "id": "56557761-2c3d-5836-a20b-df116155b9a4",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "seed": 20261110,
+        "source_kind": "synthetic",
+        "status": "preparation_fixture"
+      },
+      {
+        "clock": "2026-11-10T12:00:00Z",
+        "id": "b0a77894-eb69-5303-ac1c-33a086ebb34e",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "seed": 20261110,
+        "source_kind": "synthetic",
+        "status": "preparation_fixture"
+      }
+    ],
+    "staff": [
+      {
+        "email": "staff-0@example.invalid",
+        "id": "bb0ec263-96aa-5ef5-a8cb-cdcbe6fbafa3",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "role": "refund_approver",
+        "source_kind": "synthetic"
+      },
+      {
+        "email": "staff-1@example.invalid",
+        "id": "bf260104-e27b-5266-b9fc-e834eff9b00f",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "role": "refund_approver",
+        "source_kind": "synthetic"
+      }
+    ],
+    "support_cases": [
+      {
+        "conversation_id": "74ff275c-ceef-5bb5-8919-87c4d0a855b8",
+        "customer_id": "8cd6e082-447d-5e37-96f9-7f43e6efc658",
+        "id": "52e0ac10-4053-5940-9317-4250a5b51626",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "ba28618e-e1bb-52a3-a2ef-40317b76daf4",
+        "reference": "CASE-0-0",
+        "source_kind": "synthetic",
+        "state": "open",
+        "workflow_checkpoint": "investigate"
+      },
+      {
+        "conversation_id": "5e6c7961-19b5-5a00-8896-b93486766780",
+        "customer_id": "045d9d44-ffe5-51bd-b0d5-25283ff54e6f",
+        "id": "b104338e-2996-5e33-9dd4-807670acd879",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "df2a01a3-49da-55f5-98fa-85909fcac603",
+        "reference": "CASE-0-1",
+        "source_kind": "synthetic",
+        "state": "awaiting_human",
+        "workflow_checkpoint": "refund_approval_pending"
+      },
+      {
+        "conversation_id": "afeaf8bb-303a-55ca-bbb4-cb83a8c0492a",
+        "customer_id": "92a78926-c6e5-5505-b725-20b0e7981bde",
+        "id": "14cbf75b-caa6-57f6-988c-b94493d65648",
+        "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "order_id": "d0bb6bfb-d3a3-5edb-a20a-ca8621cb0608",
+        "reference": "CASE-0-2",
+        "source_kind": "synthetic",
+        "state": "open",
+        "workflow_checkpoint": "investigate"
+      },
+      {
+        "conversation_id": "cb23d746-b946-55bf-8bac-460e64fb562e",
+        "customer_id": "3a084ec5-b04f-51f4-9eba-9e7223d0e959",
+        "id": "63e0aaec-3b51-51c6-b30d-899108d039e3",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b3bfd2d2-62eb-53bf-91cf-7b99b878b163",
+        "reference": "CASE-1-0",
+        "source_kind": "synthetic",
+        "state": "open",
+        "workflow_checkpoint": "investigate"
+      },
+      {
+        "conversation_id": "f7374501-ad76-542d-a8eb-b3d1bd303aac",
+        "customer_id": "b5293c4f-44e8-52d1-9118-38cfb82a2702",
+        "id": "47a23ff5-4acf-587c-a1db-863e3be1710f",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "ae54bd7e-d339-5f4e-a443-57928ea342f2",
+        "reference": "CASE-1-1",
+        "source_kind": "synthetic",
+        "state": "awaiting_human",
+        "workflow_checkpoint": "refund_approval_pending"
+      },
+      {
+        "conversation_id": "5268bee6-c829-528d-8958-d0902a0db736",
+        "customer_id": "1399f2a8-05e7-5ab3-9cf2-64661a571cbc",
+        "id": "778638f8-1f42-50ff-ac1e-3e7b024874eb",
+        "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "order_id": "b7de4162-7bed-59ba-84ac-ab3af07a8dea",
+        "reference": "CASE-1-2",
+        "source_kind": "synthetic",
+        "state": "open",
+        "workflow_checkpoint": "investigate"
+      }
+    ]
+  }
+}

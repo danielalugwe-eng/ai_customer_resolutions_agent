@@ -1,0 +1,43 @@
+{
+  "code": {
+    "data/export_product_images.py": "e344733428d565e8e6a00a1cd80b5deea1c49fade1fddeca94db9410a6b1ff5a",
+    "qa/verify_catalogue_18_image_exports.py": "59c611f136169d43bace08d1e5ba6043b2d17a2c69eccc17da486e9eefc86d4d"
+  },
+  "counts": {
+    "image_subjects": 18,
+    "merchants": 2,
+    "new_image_subjects": 10,
+    "products": 18,
+    "variants": 26
+  },
+  "generation_authorized": false,
+  "inputs": {
+    "collaboration/handoffs/incoming/OWNER_APPROVAL_CATALOGUE_G1_G3_2026-11-12.md": "ffcef0ab81de99ce86cfcc83a47b7e214787497023edcaa5e5cac8255370ccef",
+    "collaboration/snapshots/2026-11-12-before-g1-g3-approval/PRODUCT_CATALOGUE_EXPANSION_PROPOSAL.md": "2699975d11c27b5fd741ce12075a501785996bfa6e80adedd9bc5a918422effa",
+    "data/exports/APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+    "data/exports/PRODUCT_IMAGE_MANIFEST.csv": "cc266b9ade6606a9fc89482ec203b9f19212bc267646818c09c46c72217a2313",
+    "data/generate_catalogue_expansion.py": "c1b4977fbb60ee426f06bc10e198f6092fd315a991eafc88e3e69a49e4166501",
+    "data/generate_synthetic.py": "1f349031d699b39482ed7f7e447ffb08bdb7a904472c42bfdc3b51deb453c9da",
+    "data/manifests/catalogue_18_image_subject_mapping.json": "eee4de3d77f47cce49f214c4d2a75000d0c172799fef3a118ce006f798aeff5d",
+    "data/manifests/catalogue_18_preparation.json": "910178c5f23a732fe17c4d4f2cbb5b6b37d454da1cebdeefcc40e443497239de",
+    "data/synthetic/catalogue_expansion_preview.json": "dfb39b53e0245a7bac8cedc58000bf8a363980cf98b8ac8c1ee9c255cde728db",
+    "data/synthetic/retail_catalogue_18.json": "153a2949b85c205d046f8d896992aaab995df4eccf87f8d70f99929e410bb8bf",
+    "data/synthetic/retail_seed.json": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+    "docs/engineering/CATALOGUE_G2_DATA_PREPARATION_AUTHORIZATION.md": "eda10fb9e4e178d952bd15042a38948f0090c4b3bece3410de432fcc940580e4",
+    "docs/engineering/CATALOGUE_G3_EXPORTER_CHANGE_PLAN.md": "486372b31f8ce6d96f2b1801d1eb1af1d65391f4a1c80d9b1b395bcff74a7bcf",
+    "docs/product/CATALOGUE_DESIGN_DECISION_2026-11-11.md": "9eb214f2543e7c6fa9cf2f03918d62ae9e894b5230e4be9d5ea4998689410737",
+    "docs/product/CATALOGUE_G1_G3_APPROVAL_2026-11-12.md": "deb59991ab9ca27d4dd653de16c43140d890d34bae2b630386876d577d98da28",
+    "qa/verify_catalogue_expansion.py": "692d5687c83e3ccbb5f474036941b07a9a999caea1f9979d14a7a0b614f4ccac"
+  },
+  "outputs": {
+    "data/exports/catalogue_18/CHATGPT_IMAGES_HANDOFF.md": "3e4d753691cecddb3f63d5dd7798a9ce1e6f2153768262d1b2b77cd4c22d524d",
+    "data/exports/catalogue_18/CHATGPT_PRODUCT_IMAGE_INVENTORY.csv": "62115159974d85d5c6b10624f2763208cabfd014efad5e16c94558fac4f272dc",
+    "data/exports/catalogue_18/CHATGPT_PRODUCT_IMAGE_INVENTORY.md": "2c357cf0333b5a7c18aea646ef38d136f363fe0cbfca82fefceff6143d9ab438",
+    "data/exports/catalogue_18/CHATGPT_PRODUCT_IMAGE_PROMPTS.md": "d6d06c78fe2e8afef5f0af81e3ae7f421a8b9cba64bcbab0953fed8be98e5a9e",
+    "data/exports/catalogue_18/PRODUCT_IMAGE_MANIFEST.csv": "f2422f80d531b883645e6203c78042d5b03620320c74472352d5d141e166f469",
+    "data/exports/catalogue_18/PRODUCT_VARIANT_IMAGE_MAP.csv": "8d003ad4a4f776cabbe4138fab7efb04e9ea5b8c4fda56e63177aaeb54ec24a5"
+  },
+  "progress_baseline_sha256": "cc266b9ade6606a9fc89482ec203b9f19212bc267646818c09c46c72217a2313",
+  "schema_version": 1,
+  "scope": "CAT-G3 staged exports; owner review pending"
+}

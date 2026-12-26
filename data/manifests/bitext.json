@@ -1,0 +1,14 @@
+{
+  "provider": "Bitext Innovations",
+  "source_kind": "public_language_dataset",
+  "access_date": "2026-11-10",
+  "github_commit": "72ea2203180d14a416b579c657033ecd21e59a11",
+  "source_url": "https://raw.githubusercontent.com/bitext/customer-support-llm-chatbot-training-dataset/72ea2203180d14a416b579c657033ecd21e59a11/data/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+  "license_url": "https://raw.githubusercontent.com/bitext/customer-support-llm-chatbot-training-dataset/72ea2203180d14a416b579c657033ecd21e59a11/LICENSE.txt",
+  "license": "CDLA-Sharing-1.0",
+  "hf_sha": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+  "sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "bytes": 19202474,
+  "local_file": "data/external/bitext/Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+  "permitted_use": "Study, analysis, evaluation and computational use under license. If publishing received/enhanced data preserve attribution, license and change notices; Results are treated separately by section 3.5. No application training performed."
+}

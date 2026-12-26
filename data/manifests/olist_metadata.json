@@ -1,0 +1,16 @@
+{
+  "source_url": "https://www.kaggle.com/api/v1/datasets/list?search=brazilian-ecommerce",
+  "access_date": "2026-11-10",
+  "metadata": {
+    "ref": "olistbr/brazilian-ecommerce",
+    "title": "Brazilian E-Commerce Public Dataset by Olist",
+    "licenseName": "CC BY-NC-SA 4.0",
+    "lastUpdated": "2021-10-01T19:08:27.97Z",
+    "currentVersionNumber": 2,
+    "totalBytes": 44717580,
+    "isPrivate": false,
+    "url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "subtitle": "100,000 Orders with product, customer and reviews info"
+  },
+  "data_downloaded": false
+}

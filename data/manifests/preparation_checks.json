@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "sha256_run_one": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+  "sha256_run_two": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+  "byte_equal_to_saved_fixture": true,
+  "invalid_fixtures_rejected": [
+    "cross_merchant_reference",
+    "payment_total_mismatch",
+    "invalid_transition",
+    "unapproved_refund_issuance",
+    "same_merchant_wrong_customer",
+    "broken_foreign_key",
+    "wrong_same_tenant_foreign_key_type",
+    "aggregate_return_quantity_exceeded",
+    "wrong_same_tenant_refund_payment",
+    "refund_exceeds_payment",
+    "wrong_policy_approval_actor_type",
+    "refund_currency_mismatch"
+  ],
+  "environment": "Python standard library; preparation checks only, no application tests",
+  "date": "2026-11-10"
+}

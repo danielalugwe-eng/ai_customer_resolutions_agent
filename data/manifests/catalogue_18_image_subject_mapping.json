@@ -1,0 +1,887 @@
+{
+  "approval_sha256": "ffcef0ab81de99ce86cfcc83a47b7e214787497023edcaa5e5cac8255370ccef",
+  "baseline_sha256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+  "combined_sha256": "153a2949b85c205d046f8d896992aaab995df4eccf87f8d70f99929e410bb8bf",
+  "image_manifest_sha256": "cc266b9ade6606a9fc89482ec203b9f19212bc267646818c09c46c72217a2313",
+  "schema_version": 1,
+  "subjects": [
+    {
+      "intended_filename": "img-065fc508-4330-56e6-9b8c-041239db3f3c-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "HUMAN_DETAIL_REVIEW_REQUIRED: Viewed actual pixels: slate-like metal appearance, dark inactive screen, blank keys, broad trackpad and left-edge openings; fully framed, warm neutral studio background, no obvious logo/text. USB-A-shaped opening appears near front-right rim: confirm approved right-edge location. Exact materials, dimensions, calibrated shade and 75\u201385% occupancy not verified.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Smooth satin slate aluminium clamshell with rounded corners, approximately 32 x 22 cm closed footprint and 2 cm closed thickness. These are fictional appearance guides, not measured manufacturer specifications; source size remains standard. Lid open approximately 105 degrees; one continuous recessed central hinge; slim uniform bezel; dark inactive screen; compact unlettered dark slate keyboard without a number pad; broad centred rectangular trackpad. Two USB-C-shaped openings on the left edge, one USB-A-shaped opening on the right, no other visible ports. Port shapes do not assert connectivity, charging or technical standards. Front three-quarter main view, entire assembled laptop visible. One laptop only; no charger, mouse, bag, stickers, operating-system interface or packaging. No processor, storage, resolution or battery-performance claims. Any separately requested rear view must preserve the same hinge, edge openings and casing.\", \"material\": \"Satin slate aluminium outer casing; dark slate keycaps; unlit glass screen\", \"model\": \"Generic compact rounded rectangular clamshell laptop; no manufacturer model number\", \"source_size\": \"standard\"}",
+        "Associated product IDs/SKUs": "46400727-e110-5f5d-8afb-90150a8ab97c / DEMO-0-0",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_14 AM-5.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_09 AM-1.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_19 AM-1.png",
+        "Candidate source hashes": "6fdb3a3dc3786adfd136f9ae7af623d25e3e374476214149b7e7ee9846a8031d; d91d39d2adc1ce30e1191d69cea439f090df769c5adb528e2782b8baed2e9ed0",
+        "Category": "electronics",
+        "Expected source SHA256": "d91d39d2adc1ce30e1191d69cea439f090df769c5adb528e2782b8baed2e9ed0",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_PENDING_MAPPING_APPROVAL",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-065fc508-4330-56e6-9b8c-041239db3f3c",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-065fc508-4330-56e6-9b8c-041239db3f3c-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-065fc508-4330-56e6-9b8c-041239db3f3c\nMerchant ID: 291b4e27-a340-52de-9ae9-c70fe5213928\nMerchant name: Juniper General Demo\nProduct ID: 46400727-e110-5f5d-8afb-90150a8ab97c\nVariant ID: 065fc508-4330-56e6-9b8c-041239db3f3c\nSKU: DEMO-0-0\nProduct name: Juniper Laptop\nCategory: electronics\nIntended filename: img-065fc508-4330-56e6-9b8c-041239db3f3c-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V01; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label standard. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Satin slate aluminium outer casing; dark slate keycaps; unlit glass screen\nModel/design descriptor: Generic compact rounded rectangular clamshell laptop; no manufacturer model number\nFull approved appearance and main view: Smooth satin slate aluminium clamshell with rounded corners, approximately 32 x 22 cm closed footprint and 2 cm closed thickness. These are fictional appearance guides, not measured manufacturer specifications; source size remains standard. Lid open approximately 105 degrees; one continuous recessed central hinge; slim uniform bezel; dark inactive screen; compact unlettered dark slate keyboard without a number pad; broad centred rectangular trackpad. Two USB-C-shaped openings on the left edge, one USB-A-shaped opening on the right, no other visible ports. Port shapes do not assert connectivity, charging or technical standards. Front three-quarter main view, entire assembled laptop visible. One laptop only; no charger, mouse, bag, stickers, operating-system interface or packaging. No processor, storage, resolution or battery-performance claims. Any separately requested rear view must preserve the same hinge, edge openings and casing.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "Merchant name": "Juniper General Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "46400727-e110-5f5d-8afb-90150a8ab97c",
+        "Product name": "Juniper Laptop",
+        "Prompt SHA256": "b02b47648a2a57e3e873130e75de058aa5d125ca15d2f84afca329cefd80d1c0",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/291b4e27-a340-52de-9ae9-c70fe5213928/img-065fc508-4330-56e6-9b8c-041239db3f3c-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "d91d39d2adc1ce30e1191d69cea439f090df769c5adb528e2782b8baed2e9ed0",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-0-0",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "065fc508-4330-56e6-9b8c-041239db3f3c",
+        "Verified source attributes": "{\"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"merchant_name\": \"Juniper General Demo\", \"product_record\": {\"category\": \"electronics\", \"id\": \"46400727-e110-5f5d-8afb-90150a8ab97c\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"name\": \"Juniper Laptop\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"standard\"}, \"catalogue_price_cents\": 90000, \"currency\": \"USD\", \"id\": \"065fc508-4330-56e6-9b8c-041239db3f3c\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"product_id\": \"46400727-e110-5f5d-8afb-90150a8ab97c\", \"sku\": \"DEMO-0-0\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V01",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "46400727-e110-5f5d-8afb-90150a8ab97c",
+      "skus": [
+        "DEMO-0-0"
+      ],
+      "subject_id": "IMG-065fc508-4330-56e6-9b8c-041239db3f3c",
+      "variant_ids": [
+        "065fc508-4330-56e6-9b8c-041239db3f3c"
+      ]
+    },
+    {
+      "intended_filename": "img-63583809-6068-5623-89ef-7149c81cd981-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "HUMAN_REVIEW_REQUIRED: Viewed actual pixels: slate-like oval padded over-ear cups, woven-looking headband underside, metal-looking sliders, attached cord and plug, complete assembly, warm neutral studio presentation and no obvious logo/text. Material identity, cable length, exact shade and frame occupancy not certified.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Two smooth oval slate polymer earcups with slate synthetic-leather cushions, connected by a curved adjustable padded headband with a slate woven fabric underside and two narrow brushed-metal adjustment sliders. One integrated dark slate cord exits the lower left cup, approximately 1.2 m long, ending in one plain metal 3.5 mm-shaped plug with slate strain relief. Cord length is an approved fictional appearance guide, not a measured specification. No microphone boom, external control module, additional sockets or visible buttons. Relaxed three-quarter top view with both cushions and continuous headband visible; loosely loop the attached cord so the whole assembly fits in frame. Cord and plug belong to this single product; no detached cable, case, phone, adapter or spare parts. Source size remains standard. No wireless, noise-cancellation, impedance, compatibility or sound-quality claims.\", \"material\": \"Matte slate moulded polymer shells; slate synthetic-leather cushions; slate woven fabric headband underside; brushed-metal adjustment sliders\", \"model\": \"Generic wired over-ear headphones; no manufacturer model number\", \"source_size\": \"standard\"}",
+        "Associated product IDs/SKUs": "a76f20ba-c032-5dab-884a-8c5b17f08c40 / DEMO-0-1",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_10 AM-2.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_20 AM-2.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_16 AM-6.png",
+        "Candidate source hashes": "401bf370f6bb863f9c43d716e9bbf2f113c1d35a1098268972656bf19cbd33c0; 785eb53ffcceaaab4378e2345d785aa7851fe456732e37b5dfa41b4ced8abb60",
+        "Category": "accessories",
+        "Expected source SHA256": "401bf370f6bb863f9c43d716e9bbf2f113c1d35a1098268972656bf19cbd33c0",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_PENDING_MAPPING_APPROVAL",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-63583809-6068-5623-89ef-7149c81cd981",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-63583809-6068-5623-89ef-7149c81cd981-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-63583809-6068-5623-89ef-7149c81cd981\nMerchant ID: 291b4e27-a340-52de-9ae9-c70fe5213928\nMerchant name: Juniper General Demo\nProduct ID: a76f20ba-c032-5dab-884a-8c5b17f08c40\nVariant ID: 63583809-6068-5623-89ef-7149c81cd981\nSKU: DEMO-0-1\nProduct name: Harbor Headphones\nCategory: accessories\nIntended filename: img-63583809-6068-5623-89ef-7149c81cd981-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V02; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label standard. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Matte slate moulded polymer shells; slate synthetic-leather cushions; slate woven fabric headband underside; brushed-metal adjustment sliders\nModel/design descriptor: Generic wired over-ear headphones; no manufacturer model number\nFull approved appearance and main view: Two smooth oval slate polymer earcups with slate synthetic-leather cushions, connected by a curved adjustable padded headband with a slate woven fabric underside and two narrow brushed-metal adjustment sliders. One integrated dark slate cord exits the lower left cup, approximately 1.2 m long, ending in one plain metal 3.5 mm-shaped plug with slate strain relief. Cord length is an approved fictional appearance guide, not a measured specification. No microphone boom, external control module, additional sockets or visible buttons. Relaxed three-quarter top view with both cushions and continuous headband visible; loosely loop the attached cord so the whole assembly fits in frame. Cord and plug belong to this single product; no detached cable, case, phone, adapter or spare parts. Source size remains standard. No wireless, noise-cancellation, impedance, compatibility or sound-quality claims.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "Merchant name": "Juniper General Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "a76f20ba-c032-5dab-884a-8c5b17f08c40",
+        "Product name": "Harbor Headphones",
+        "Prompt SHA256": "21843a9292b1d03250a20bc00dfada8a1d6361a6b8bbdc528e23b18246cfae95",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/291b4e27-a340-52de-9ae9-c70fe5213928/img-63583809-6068-5623-89ef-7149c81cd981-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "401bf370f6bb863f9c43d716e9bbf2f113c1d35a1098268972656bf19cbd33c0",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-0-1",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "63583809-6068-5623-89ef-7149c81cd981",
+        "Verified source attributes": "{\"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"merchant_name\": \"Juniper General Demo\", \"product_record\": {\"category\": \"accessories\", \"id\": \"a76f20ba-c032-5dab-884a-8c5b17f08c40\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"name\": \"Harbor Headphones\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"standard\"}, \"catalogue_price_cents\": 8000, \"currency\": \"USD\", \"id\": \"63583809-6068-5623-89ef-7149c81cd981\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"product_id\": \"a76f20ba-c032-5dab-884a-8c5b17f08c40\", \"sku\": \"DEMO-0-1\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V02",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "a76f20ba-c032-5dab-884a-8c5b17f08c40",
+      "skus": [
+        "DEMO-0-1"
+      ],
+      "subject_id": "IMG-63583809-6068-5623-89ef-7149c81cd981",
+      "variant_ids": [
+        "63583809-6068-5623-89ef-7149c81cd981"
+      ]
+    },
+    {
+      "intended_filename": "img-01eec05b-c65a-51ec-8379-b6da8940d79a-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "CORRECTION_OR_OWNER_EXCEPTION_REQUIRED: Viewed actual pixels: slate-like long-sleeve shirt, collar, matching buttons, cuff buttons, wearer-left chest pocket, curved hem, woven/slub-like appearance and no obvious branding/text. Button-count concern: six body/placket buttons plus a collar fastening (seven front fastenings) versus six front buttons in approved design. Requires correction or explicit owner exception. Actual fabric composition and garment size cannot be proven from pixels.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Slate plain-weave linen shirt with subtle visible slub, regular straight cut, long sleeves and a point collar. Preserve source size M exactly; no numeric sizing chart or body measurements. Six small matching matte front buttons, one matching button on each cuff, one plain patch pocket on the wearer's left chest and a gently curved hem. No embroidery, printed pattern, contrasting trim or visible label. Front flat lay, shirt buttoned, sleeves slightly angled and unfolded, entire garment visible. Wearer's left pocket appears on the viewer's right in the front image; preserve the pocket side in any separately requested view. No hanger, mannequin, person or props. No fabric-composition percentage, organic certification, care-instruction or performance claims. Linen is an owner-approved fictional material, not an inferred original source fact.\", \"material\": \"Slate plain-weave linen with subtle visible slub and matching matte buttons\", \"model\": \"Generic regular straight-cut long-sleeve button-front shirt; source size M\", \"source_size\": \"M\"}",
+        "Associated product IDs/SKUs": "f164ca50-81f3-59f4-a231-7cee1abebc25 / DEMO-0-2",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_12 AM-3.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_22 AM-3.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_18 AM-7.png",
+        "Candidate source hashes": "46ce7c4eacbd66c04bb899a56d5b9beea86e6b5d76ce68a6d497c7cda7f57412; 7607dc6ec6174d9afac0abcf92ccf92548d5b5cbd4a5c7aaa64ac95aecfa3160",
+        "Category": "clothing",
+        "Expected source SHA256": "46ce7c4eacbd66c04bb899a56d5b9beea86e6b5d76ce68a6d497c7cda7f57412",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_NEEDS_CORRECTION",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-01eec05b-c65a-51ec-8379-b6da8940d79a",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-01eec05b-c65a-51ec-8379-b6da8940d79a-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-01eec05b-c65a-51ec-8379-b6da8940d79a\nMerchant ID: 291b4e27-a340-52de-9ae9-c70fe5213928\nMerchant name: Juniper General Demo\nProduct ID: f164ca50-81f3-59f4-a231-7cee1abebc25\nVariant ID: 01eec05b-c65a-51ec-8379-b6da8940d79a\nSKU: DEMO-0-2\nProduct name: Linen Shirt\nCategory: clothing\nIntended filename: img-01eec05b-c65a-51ec-8379-b6da8940d79a-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V03; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label M. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Slate plain-weave linen with subtle visible slub and matching matte buttons\nModel/design descriptor: Generic regular straight-cut long-sleeve button-front shirt; source size M\nFull approved appearance and main view: Slate plain-weave linen shirt with subtle visible slub, regular straight cut, long sleeves and a point collar. Preserve source size M exactly; no numeric sizing chart or body measurements. Six small matching matte front buttons, one matching button on each cuff, one plain patch pocket on the wearer's left chest and a gently curved hem. No embroidery, printed pattern, contrasting trim or visible label. Front flat lay, shirt buttoned, sleeves slightly angled and unfolded, entire garment visible. Wearer's left pocket appears on the viewer's right in the front image; preserve the pocket side in any separately requested view. No hanger, mannequin, person or props. No fabric-composition percentage, organic certification, care-instruction or performance claims. Linen is an owner-approved fictional material, not an inferred original source fact.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "Merchant name": "Juniper General Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "f164ca50-81f3-59f4-a231-7cee1abebc25",
+        "Product name": "Linen Shirt",
+        "Prompt SHA256": "66db9473f551c81a9fe4064511f412e213c07a16844a4432fd997711ba16035e",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/291b4e27-a340-52de-9ae9-c70fe5213928/img-01eec05b-c65a-51ec-8379-b6da8940d79a-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "46ce7c4eacbd66c04bb899a56d5b9beea86e6b5d76ce68a6d497c7cda7f57412",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-0-2",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "01eec05b-c65a-51ec-8379-b6da8940d79a",
+        "Verified source attributes": "{\"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"merchant_name\": \"Juniper General Demo\", \"product_record\": {\"category\": \"clothing\", \"id\": \"f164ca50-81f3-59f4-a231-7cee1abebc25\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"name\": \"Linen Shirt\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"M\"}, \"catalogue_price_cents\": 4300, \"currency\": \"USD\", \"id\": \"01eec05b-c65a-51ec-8379-b6da8940d79a\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"product_id\": \"f164ca50-81f3-59f4-a231-7cee1abebc25\", \"sku\": \"DEMO-0-2\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V03",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "f164ca50-81f3-59f4-a231-7cee1abebc25",
+      "skus": [
+        "DEMO-0-2"
+      ],
+      "subject_id": "IMG-01eec05b-c65a-51ec-8379-b6da8940d79a",
+      "variant_ids": [
+        "01eec05b-c65a-51ec-8379-b6da8940d79a"
+      ]
+    },
+    {
+      "intended_filename": "img-27a2ba9f-096c-5e53-8771-3e0fba3ff805-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "HUMAN_REVIEW_REQUIRED: Viewed actual pixels: slate-like base/lid, transparent jug and handle, one round front dial, four-blade-like assembly, empty undamaged appliance and attached rear cord; no visible electrical prongs, text or logos. Material identity, measurements, exact shade and occupancy not certified.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Matte slate polymer base with rounded square footprint, approximately 15 x 15 cm, supporting one clear glass jug that tapers slightly toward the base; approximately 38 cm assembled height. Dimensions are approved fictional appearance guides, not measurements or capacity/power claims. One clear handle on the viewer's right in the main view; fitted matte slate lid without a separate measuring cap; one plain round slate front dial; four stainless-steel blades at the bottom of the empty jug. No scale markings, numbers, labels, illuminated display or branding. Integral power cord exits the rear and is loosely looped within the frame, with a plain unmarked plug. Regional plug/contact geometry, mains voltage and certifications remain unspecified; no electrical compatibility is asserted. Front three-quarter main view of one fully assembled empty undamaged blender, jug/lid/handle visible. Jug, lid, blades and cord are components, not additional catalogue products or accessories. No fruit, liquid, cups, spare jug or packaging. Preserve source size standard. Historical damaged-blender support records remain unchanged.\", \"material\": \"Matte slate moulded polymer base and lid; clear glass jug and handle; stainless-steel blade assembly\", \"model\": \"Generic single-jug countertop blender; source size standard\", \"source_size\": \"standard\"}",
+        "Associated product IDs/SKUs": "b7979041-3724-5fa6-985a-9163b5351324 / DEMO-0-3",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_13 AM-4.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_23 AM-4.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_19 AM-8.png",
+        "Candidate source hashes": "9ee9ffe87510de1e775435ac24e16aac39de065b3e415d15059d93bc2988184f; cc639e64aa9260b1b36ba2f54503829dd3fb2ec518aaeb904c9f974724929e36",
+        "Category": "home_goods",
+        "Expected source SHA256": "9ee9ffe87510de1e775435ac24e16aac39de065b3e415d15059d93bc2988184f",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_PENDING_MAPPING_APPROVAL",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-27a2ba9f-096c-5e53-8771-3e0fba3ff805",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-27a2ba9f-096c-5e53-8771-3e0fba3ff805-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-27a2ba9f-096c-5e53-8771-3e0fba3ff805\nMerchant ID: 291b4e27-a340-52de-9ae9-c70fe5213928\nMerchant name: Juniper General Demo\nProduct ID: b7979041-3724-5fa6-985a-9163b5351324\nVariant ID: 27a2ba9f-096c-5e53-8771-3e0fba3ff805\nSKU: DEMO-0-3\nProduct name: Countertop Blender\nCategory: home_goods\nIntended filename: img-27a2ba9f-096c-5e53-8771-3e0fba3ff805-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V04; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label standard. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Matte slate moulded polymer base and lid; clear glass jug and handle; stainless-steel blade assembly\nModel/design descriptor: Generic single-jug countertop blender; source size standard\nFull approved appearance and main view: Matte slate polymer base with rounded square footprint, approximately 15 x 15 cm, supporting one clear glass jug that tapers slightly toward the base; approximately 38 cm assembled height. Dimensions are approved fictional appearance guides, not measurements or capacity/power claims. One clear handle on the viewer's right in the main view; fitted matte slate lid without a separate measuring cap; one plain round slate front dial; four stainless-steel blades at the bottom of the empty jug. No scale markings, numbers, labels, illuminated display or branding. Integral power cord exits the rear and is loosely looped within the frame, with a plain unmarked plug. Regional plug/contact geometry, mains voltage and certifications remain unspecified; no electrical compatibility is asserted. Front three-quarter main view of one fully assembled empty undamaged blender, jug/lid/handle visible. Jug, lid, blades and cord are components, not additional catalogue products or accessories. No fruit, liquid, cups, spare jug or packaging. Preserve source size standard. Historical damaged-blender support records remain unchanged.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\nMAIN-VIEW FRAMING CONSTRAINT: keep the complete appliance and integral cord within frame; orient the unmarked plug from the cable-entry side or behind the rear base so electrical contacts/prongs are not visible. Do not invent regional plug geometry or voltage. This only selects which surfaces are visible; it does not change the approved appliance.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "291b4e27-a340-52de-9ae9-c70fe5213928",
+        "Merchant name": "Juniper General Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "b7979041-3724-5fa6-985a-9163b5351324",
+        "Product name": "Countertop Blender",
+        "Prompt SHA256": "81d26278b0feb7c1d4504b6d7cdf530e6da212377e44e5e4f395fa8ad8e960c9",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/291b4e27-a340-52de-9ae9-c70fe5213928/img-27a2ba9f-096c-5e53-8771-3e0fba3ff805-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "9ee9ffe87510de1e775435ac24e16aac39de065b3e415d15059d93bc2988184f",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-0-3",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "27a2ba9f-096c-5e53-8771-3e0fba3ff805",
+        "Verified source attributes": "{\"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"merchant_name\": \"Juniper General Demo\", \"product_record\": {\"category\": \"home_goods\", \"id\": \"b7979041-3724-5fa6-985a-9163b5351324\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"name\": \"Countertop Blender\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"standard\"}, \"catalogue_price_cents\": 7000, \"currency\": \"USD\", \"id\": \"27a2ba9f-096c-5e53-8771-3e0fba3ff805\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"291b4e27-a340-52de-9ae9-c70fe5213928\", \"product_id\": \"b7979041-3724-5fa6-985a-9163b5351324\", \"sku\": \"DEMO-0-3\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V04",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "b7979041-3724-5fa6-985a-9163b5351324",
+      "skus": [
+        "DEMO-0-3"
+      ],
+      "subject_id": "IMG-27a2ba9f-096c-5e53-8771-3e0fba3ff805",
+      "variant_ids": [
+        "27a2ba9f-096c-5e53-8771-3e0fba3ff805"
+      ]
+    },
+    {
+      "intended_filename": "img-3769d7cc-3893-5181-bfb2-acd088163508-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "HUMAN_DETAIL_REVIEW_REQUIRED: Viewed actual pixels: slate-like laptop, dark inactive screen, unlettered keyboard, centred trackpad and left-edge openings, complete frame and no obvious logos/text. Right-edge USB-A placement is occluded/unverifiable from this angle; do not certify complete port layout. Physical materials/dimensions, shade and occupancy unverified.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Smooth satin slate aluminium clamshell with rounded corners, approximately 32 x 22 cm closed footprint and 2 cm closed thickness. These are fictional appearance guides, not measured manufacturer specifications; source size remains standard. Lid open approximately 105 degrees; one continuous recessed central hinge; slim uniform bezel; dark inactive screen; compact unlettered dark slate keyboard without a number pad; broad centred rectangular trackpad. Two USB-C-shaped openings on the left edge, one USB-A-shaped opening on the right, no other visible ports. Port shapes do not assert connectivity, charging or technical standards. Front three-quarter main view, entire assembled laptop visible. One laptop only; no charger, mouse, bag, stickers, operating-system interface or packaging. No processor, storage, resolution or battery-performance claims. Any separately requested rear view must preserve the same hinge, edge openings and casing.\", \"material\": \"Satin slate aluminium outer casing; dark slate keycaps; unlit glass screen\", \"model\": \"Generic compact rounded rectangular clamshell laptop; no manufacturer model number\", \"source_size\": \"standard\"}",
+        "Associated product IDs/SKUs": "e1d09785-406b-52f3-a079-64cd6945ecde / DEMO-1-0",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_14 AM-5.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_09 AM-1.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_19 AM-1.png",
+        "Candidate source hashes": "6fdb3a3dc3786adfd136f9ae7af623d25e3e374476214149b7e7ee9846a8031d; d91d39d2adc1ce30e1191d69cea439f090df769c5adb528e2782b8baed2e9ed0",
+        "Category": "electronics",
+        "Expected source SHA256": "6fdb3a3dc3786adfd136f9ae7af623d25e3e374476214149b7e7ee9846a8031d",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_PENDING_MAPPING_APPROVAL",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-3769d7cc-3893-5181-bfb2-acd088163508",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-3769d7cc-3893-5181-bfb2-acd088163508-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-3769d7cc-3893-5181-bfb2-acd088163508\nMerchant ID: 8e8b01e0-745d-5968-be27-97166650ea7d\nMerchant name: Harbor Retail Demo\nProduct ID: e1d09785-406b-52f3-a079-64cd6945ecde\nVariant ID: 3769d7cc-3893-5181-bfb2-acd088163508\nSKU: DEMO-1-0\nProduct name: Juniper Laptop\nCategory: electronics\nIntended filename: img-3769d7cc-3893-5181-bfb2-acd088163508-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V05; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label standard. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Satin slate aluminium outer casing; dark slate keycaps; unlit glass screen\nModel/design descriptor: Generic compact rounded rectangular clamshell laptop; no manufacturer model number\nFull approved appearance and main view: Smooth satin slate aluminium clamshell with rounded corners, approximately 32 x 22 cm closed footprint and 2 cm closed thickness. These are fictional appearance guides, not measured manufacturer specifications; source size remains standard. Lid open approximately 105 degrees; one continuous recessed central hinge; slim uniform bezel; dark inactive screen; compact unlettered dark slate keyboard without a number pad; broad centred rectangular trackpad. Two USB-C-shaped openings on the left edge, one USB-A-shaped opening on the right, no other visible ports. Port shapes do not assert connectivity, charging or technical standards. Front three-quarter main view, entire assembled laptop visible. One laptop only; no charger, mouse, bag, stickers, operating-system interface or packaging. No processor, storage, resolution or battery-performance claims. Any separately requested rear view must preserve the same hinge, edge openings and casing.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "Merchant name": "Harbor Retail Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "e1d09785-406b-52f3-a079-64cd6945ecde",
+        "Product name": "Juniper Laptop",
+        "Prompt SHA256": "66a1d3dc01e6eb5a4689b0b4a6c1209a8488b115b7a9c830a73e3c0a456eb297",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/8e8b01e0-745d-5968-be27-97166650ea7d/img-3769d7cc-3893-5181-bfb2-acd088163508-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "6fdb3a3dc3786adfd136f9ae7af623d25e3e374476214149b7e7ee9846a8031d",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-1-0",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "3769d7cc-3893-5181-bfb2-acd088163508",
+        "Verified source attributes": "{\"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"merchant_name\": \"Harbor Retail Demo\", \"product_record\": {\"category\": \"electronics\", \"id\": \"e1d09785-406b-52f3-a079-64cd6945ecde\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"name\": \"Juniper Laptop\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"standard\"}, \"catalogue_price_cents\": 90000, \"currency\": \"USD\", \"id\": \"3769d7cc-3893-5181-bfb2-acd088163508\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"product_id\": \"e1d09785-406b-52f3-a079-64cd6945ecde\", \"sku\": \"DEMO-1-0\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V05",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "e1d09785-406b-52f3-a079-64cd6945ecde",
+      "skus": [
+        "DEMO-1-0"
+      ],
+      "subject_id": "IMG-3769d7cc-3893-5181-bfb2-acd088163508",
+      "variant_ids": [
+        "3769d7cc-3893-5181-bfb2-acd088163508"
+      ]
+    },
+    {
+      "intended_filename": "img-1c802bdc-d907-5ea2-9ab6-05323a09a10d-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "HUMAN_REVIEW_REQUIRED: Viewed actual pixels: slate-like padded oval cups/headband, metal-looking sliders, integrated cord and plug; full assembly in warm neutral studio presentation with no obvious logo/text. Actual materials, length, exact shade and occupancy unverified.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Two smooth oval slate polymer earcups with slate synthetic-leather cushions, connected by a curved adjustable padded headband with a slate woven fabric underside and two narrow brushed-metal adjustment sliders. One integrated dark slate cord exits the lower left cup, approximately 1.2 m long, ending in one plain metal 3.5 mm-shaped plug with slate strain relief. Cord length is an approved fictional appearance guide, not a measured specification. No microphone boom, external control module, additional sockets or visible buttons. Relaxed three-quarter top view with both cushions and continuous headband visible; loosely loop the attached cord so the whole assembly fits in frame. Cord and plug belong to this single product; no detached cable, case, phone, adapter or spare parts. Source size remains standard. No wireless, noise-cancellation, impedance, compatibility or sound-quality claims.\", \"material\": \"Matte slate moulded polymer shells; slate synthetic-leather cushions; slate woven fabric headband underside; brushed-metal adjustment sliders\", \"model\": \"Generic wired over-ear headphones; no manufacturer model number\", \"source_size\": \"standard\"}",
+        "Associated product IDs/SKUs": "197d9918-17da-5a69-b225-e713d8735ee8 / DEMO-1-1",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_10 AM-2.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_20 AM-2.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_16 AM-6.png",
+        "Candidate source hashes": "401bf370f6bb863f9c43d716e9bbf2f113c1d35a1098268972656bf19cbd33c0; 785eb53ffcceaaab4378e2345d785aa7851fe456732e37b5dfa41b4ced8abb60",
+        "Category": "accessories",
+        "Expected source SHA256": "785eb53ffcceaaab4378e2345d785aa7851fe456732e37b5dfa41b4ced8abb60",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_PENDING_MAPPING_APPROVAL",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-1c802bdc-d907-5ea2-9ab6-05323a09a10d",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-1c802bdc-d907-5ea2-9ab6-05323a09a10d-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-1c802bdc-d907-5ea2-9ab6-05323a09a10d\nMerchant ID: 8e8b01e0-745d-5968-be27-97166650ea7d\nMerchant name: Harbor Retail Demo\nProduct ID: 197d9918-17da-5a69-b225-e713d8735ee8\nVariant ID: 1c802bdc-d907-5ea2-9ab6-05323a09a10d\nSKU: DEMO-1-1\nProduct name: Harbor Headphones\nCategory: accessories\nIntended filename: img-1c802bdc-d907-5ea2-9ab6-05323a09a10d-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V06; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label standard. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Matte slate moulded polymer shells; slate synthetic-leather cushions; slate woven fabric headband underside; brushed-metal adjustment sliders\nModel/design descriptor: Generic wired over-ear headphones; no manufacturer model number\nFull approved appearance and main view: Two smooth oval slate polymer earcups with slate synthetic-leather cushions, connected by a curved adjustable padded headband with a slate woven fabric underside and two narrow brushed-metal adjustment sliders. One integrated dark slate cord exits the lower left cup, approximately 1.2 m long, ending in one plain metal 3.5 mm-shaped plug with slate strain relief. Cord length is an approved fictional appearance guide, not a measured specification. No microphone boom, external control module, additional sockets or visible buttons. Relaxed three-quarter top view with both cushions and continuous headband visible; loosely loop the attached cord so the whole assembly fits in frame. Cord and plug belong to this single product; no detached cable, case, phone, adapter or spare parts. Source size remains standard. No wireless, noise-cancellation, impedance, compatibility or sound-quality claims.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "Merchant name": "Harbor Retail Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "197d9918-17da-5a69-b225-e713d8735ee8",
+        "Product name": "Harbor Headphones",
+        "Prompt SHA256": "4e08eef529e32d5bc8ef1b050c628de90669f6a8f96a1e2c3d83a3198b0c7e8a",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/8e8b01e0-745d-5968-be27-97166650ea7d/img-1c802bdc-d907-5ea2-9ab6-05323a09a10d-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "785eb53ffcceaaab4378e2345d785aa7851fe456732e37b5dfa41b4ced8abb60",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-1-1",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "1c802bdc-d907-5ea2-9ab6-05323a09a10d",
+        "Verified source attributes": "{\"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"merchant_name\": \"Harbor Retail Demo\", \"product_record\": {\"category\": \"accessories\", \"id\": \"197d9918-17da-5a69-b225-e713d8735ee8\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"name\": \"Harbor Headphones\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"standard\"}, \"catalogue_price_cents\": 8000, \"currency\": \"USD\", \"id\": \"1c802bdc-d907-5ea2-9ab6-05323a09a10d\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"product_id\": \"197d9918-17da-5a69-b225-e713d8735ee8\", \"sku\": \"DEMO-1-1\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V06",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "197d9918-17da-5a69-b225-e713d8735ee8",
+      "skus": [
+        "DEMO-1-1"
+      ],
+      "subject_id": "IMG-1c802bdc-d907-5ea2-9ab6-05323a09a10d",
+      "variant_ids": [
+        "1c802bdc-d907-5ea2-9ab6-05323a09a10d"
+      ]
+    },
+    {
+      "intended_filename": "img-0de1ab9c-525e-57f2-8a19-177c4eeafeed-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "CORRECTION_OR_OWNER_EXCEPTION_REQUIRED: Viewed actual pixels; independent QA observed six body/placket buttons plus a collar fastening, requiring button-count review against the six-front-button approved specification. Slate-like long sleeves, matching cuffs/buttons, wearer-left chest pocket, curved hem and woven/slub appearance are visible; no obvious text/logo. Requires correction or explicit owner exception. Composition/size/shade/occupancy not certified.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Slate plain-weave linen shirt with subtle visible slub, regular straight cut, long sleeves and a point collar. Preserve source size M exactly; no numeric sizing chart or body measurements. Six small matching matte front buttons, one matching button on each cuff, one plain patch pocket on the wearer's left chest and a gently curved hem. No embroidery, printed pattern, contrasting trim or visible label. Front flat lay, shirt buttoned, sleeves slightly angled and unfolded, entire garment visible. Wearer's left pocket appears on the viewer's right in the front image; preserve the pocket side in any separately requested view. No hanger, mannequin, person or props. No fabric-composition percentage, organic certification, care-instruction or performance claims. Linen is an owner-approved fictional material, not an inferred original source fact.\", \"material\": \"Slate plain-weave linen with subtle visible slub and matching matte buttons\", \"model\": \"Generic regular straight-cut long-sleeve button-front shirt; source size M\", \"source_size\": \"M\"}",
+        "Associated product IDs/SKUs": "022d9594-2ff7-5646-829b-3086a758a4ac / DEMO-1-2",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_12 AM-3.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_22 AM-3.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_18 AM-7.png",
+        "Candidate source hashes": "46ce7c4eacbd66c04bb899a56d5b9beea86e6b5d76ce68a6d497c7cda7f57412; 7607dc6ec6174d9afac0abcf92ccf92548d5b5cbd4a5c7aaa64ac95aecfa3160",
+        "Category": "clothing",
+        "Expected source SHA256": "7607dc6ec6174d9afac0abcf92ccf92548d5b5cbd4a5c7aaa64ac95aecfa3160",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_NEEDS_CORRECTION",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-0de1ab9c-525e-57f2-8a19-177c4eeafeed",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-0de1ab9c-525e-57f2-8a19-177c4eeafeed-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-0de1ab9c-525e-57f2-8a19-177c4eeafeed\nMerchant ID: 8e8b01e0-745d-5968-be27-97166650ea7d\nMerchant name: Harbor Retail Demo\nProduct ID: 022d9594-2ff7-5646-829b-3086a758a4ac\nVariant ID: 0de1ab9c-525e-57f2-8a19-177c4eeafeed\nSKU: DEMO-1-2\nProduct name: Linen Shirt\nCategory: clothing\nIntended filename: img-0de1ab9c-525e-57f2-8a19-177c4eeafeed-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V07; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label M. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Slate plain-weave linen with subtle visible slub and matching matte buttons\nModel/design descriptor: Generic regular straight-cut long-sleeve button-front shirt; source size M\nFull approved appearance and main view: Slate plain-weave linen shirt with subtle visible slub, regular straight cut, long sleeves and a point collar. Preserve source size M exactly; no numeric sizing chart or body measurements. Six small matching matte front buttons, one matching button on each cuff, one plain patch pocket on the wearer's left chest and a gently curved hem. No embroidery, printed pattern, contrasting trim or visible label. Front flat lay, shirt buttoned, sleeves slightly angled and unfolded, entire garment visible. Wearer's left pocket appears on the viewer's right in the front image; preserve the pocket side in any separately requested view. No hanger, mannequin, person or props. No fabric-composition percentage, organic certification, care-instruction or performance claims. Linen is an owner-approved fictional material, not an inferred original source fact.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "Merchant name": "Harbor Retail Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "022d9594-2ff7-5646-829b-3086a758a4ac",
+        "Product name": "Linen Shirt",
+        "Prompt SHA256": "4c647d7277a90e6e4598d3fb2f5f928ccdba5f01cfa1af8cd01bccb4a3d1759e",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/8e8b01e0-745d-5968-be27-97166650ea7d/img-0de1ab9c-525e-57f2-8a19-177c4eeafeed-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "7607dc6ec6174d9afac0abcf92ccf92548d5b5cbd4a5c7aaa64ac95aecfa3160",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-1-2",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "0de1ab9c-525e-57f2-8a19-177c4eeafeed",
+        "Verified source attributes": "{\"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"merchant_name\": \"Harbor Retail Demo\", \"product_record\": {\"category\": \"clothing\", \"id\": \"022d9594-2ff7-5646-829b-3086a758a4ac\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"name\": \"Linen Shirt\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"M\"}, \"catalogue_price_cents\": 4300, \"currency\": \"USD\", \"id\": \"0de1ab9c-525e-57f2-8a19-177c4eeafeed\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"product_id\": \"022d9594-2ff7-5646-829b-3086a758a4ac\", \"sku\": \"DEMO-1-2\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V07",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "022d9594-2ff7-5646-829b-3086a758a4ac",
+      "skus": [
+        "DEMO-1-2"
+      ],
+      "subject_id": "IMG-0de1ab9c-525e-57f2-8a19-177c4eeafeed",
+      "variant_ids": [
+        "0de1ab9c-525e-57f2-8a19-177c4eeafeed"
+      ]
+    },
+    {
+      "intended_filename": "img-8c698542-577d-5696-a367-365657b4cc22-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "preserved_manifest_row": {
+        "AI visual inspection": "HUMAN_REVIEW_REQUIRED: Viewed actual pixels: slate-like rounded base/lid, transparent jug/handle, one round dial, four-blade-like assembly, rear cord and no visible electrical contacts; empty undamaged appliance without obvious logo/text. Actual materials, measurements, calibrated shade and occupancy unverified.",
+        "Actual MIME/dimensions": "NOT SPECIFIED",
+        "Approval record SHA256": "cf0ec24898fa88759fd979edcf6733ce9d5726e54aae4538d8526b69189b1e3f",
+        "Approved visual attributes": "{\"colour\": \"slate\", \"colour_rendering\": \"Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\", \"description\": \"Matte slate polymer base with rounded square footprint, approximately 15 x 15 cm, supporting one clear glass jug that tapers slightly toward the base; approximately 38 cm assembled height. Dimensions are approved fictional appearance guides, not measurements or capacity/power claims. One clear handle on the viewer's right in the main view; fitted matte slate lid without a separate measuring cap; one plain round slate front dial; four stainless-steel blades at the bottom of the empty jug. No scale markings, numbers, labels, illuminated display or branding. Integral power cord exits the rear and is loosely looped within the frame, with a plain unmarked plug. Regional plug/contact geometry, mains voltage and certifications remain unspecified; no electrical compatibility is asserted. Front three-quarter main view of one fully assembled empty undamaged blender, jug/lid/handle visible. Jug, lid, blades and cord are components, not additional catalogue products or accessories. No fruit, liquid, cups, spare jug or packaging. Preserve source size standard. Historical damaged-blender support records remain unchanged.\", \"material\": \"Matte slate moulded polymer base and lid; clear glass jug and handle; stainless-steel blade assembly\", \"model\": \"Generic single-jug countertop blender; source size standard\", \"source_size\": \"standard\"}",
+        "Associated product IDs/SKUs": "3e41ea09-9eca-555c-8757-93535c2efcde / DEMO-1-3",
+        "Attribution requirements": "NOT SPECIFIED",
+        "Candidate source files": "ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_13 AM-4.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_43_23 AM-4.png; ChatGPT Image/ChatGPT Image Nov 10, 2026, 11_42_19 AM-8.png",
+        "Candidate source hashes": "9ee9ffe87510de1e775435ac24e16aac39de065b3e415d15059d93bc2988184f; cc639e64aa9260b1b36ba2f54503829dd3fb2ec518aaeb904c9f974724929e36",
+        "Category": "home_goods",
+        "Expected source SHA256": "cc639e64aa9260b1b36ba2f54503829dd3fb2ec518aaeb904c9f974724929e36",
+        "File location": "NOT SPECIFIED",
+        "Generation date": "NOT SPECIFIED",
+        "Generation status": "GENERATED_PENDING_MAPPING_APPROVAL",
+        "Image sharing": "SEPARATE",
+        "Image source": "NOT SPECIFIED",
+        "Image subject ID": "IMG-8c698542-577d-5696-a367-365657b4cc22",
+        "Import provenance index": "data/manifests/chatgpt_image_import.json",
+        "Import status": "PROPOSED_MAPPING_PENDING_OWNER",
+        "Intended filename": "img-8c698542-577d-5696-a367-365657b4cc22-main.png",
+        "Main image prompt": "Generate ONE new, independent main catalogue image for IMAGE_SUBJECT_ID: IMG-8c698542-577d-5696-a367-365657b4cc22\nMerchant ID: 8e8b01e0-745d-5968-be27-97166650ea7d\nMerchant name: Harbor Retail Demo\nProduct ID: 3e41ea09-9eca-555c-8757-93535c2efcde\nVariant ID: 8c698542-577d-5696-a367-365657b4cc22\nSKU: DEMO-1-3\nProduct name: Countertop Blender\nCategory: home_goods\nIntended filename: img-8c698542-577d-5696-a367-365657b4cc22-main.png\nApproval: owner-visual-2026-11-10-v1; proposal V08; image sharing SEPARATE.\n\nVERIFIED SOURCE FACTS: colour slate; size label standard. Original description/material/model/visible-feature fields remain NOT SPECIFIED in the source. Those legacy gaps are resolved for image preparation by the following owner-approved fictional design, not by changing the original source records. Do not ask to reconfirm these approved design choices.\n\nOWNER-APPROVED VISUAL ATTRIBUTES:\nColour rendering: Muted blue-grey interpretation of slate; no exact colour code asserted; original color=slate remains unchanged\nMaterial: Matte slate moulded polymer base and lid; clear glass jug and handle; stainless-steel blade assembly\nModel/design descriptor: Generic single-jug countertop blender; source size standard\nFull approved appearance and main view: Matte slate polymer base with rounded square footprint, approximately 15 x 15 cm, supporting one clear glass jug that tapers slightly toward the base; approximately 38 cm assembled height. Dimensions are approved fictional appearance guides, not measurements or capacity/power claims. One clear handle on the viewer's right in the main view; fitted matte slate lid without a separate measuring cap; one plain round slate front dial; four stainless-steel blades at the bottom of the empty jug. No scale markings, numbers, labels, illuminated display or branding. Integral power cord exits the rear and is loosely looped within the frame, with a plain unmarked plug. Regional plug/contact geometry, mains voltage and certifications remain unspecified; no electrical compatibility is asserted. Front three-quarter main view of one fully assembled empty undamaged blender, jug/lid/handle visible. Jug, lid, blades and cord are components, not additional catalogue products or accessories. No fruit, liquid, cups, spare jug or packaging. Preserve source size standard. Historical damaged-blender support records remain unchanged.\n\nPhotorealistic e-commerce studio photography. Square 1:1 composition. Warm off-white background. Soft realistic lighting. Product centred, fully visible, approximately 75\u201385% frame occupancy. Accurate materials, colours and construction as explicitly confirmed in the product specification. No invented logos. No text, watermarks or pricing. No additional products or accessories unless specified.\nNo logos of any kind; no visible lettering or certification marks. Merchant/product names, IDs and SKU are metadata only, never printed on the product or image. One assembled product only, with its explicitly specified integral components. Do not add detached accessories, extra products, invented functional features or performance claims. Use the specified main view only, not a collage, contact sheet or alternate view.\nGenerate this subject independently even if another merchant has an identical approved design. Do not merge jobs, reuse another subject image or alias its output filename. Return subject ID and intended filename as chat text outside the image. Do not claim a downloaded file or human approval until the owner records that evidence.\nMAIN-VIEW FRAMING CONSTRAINT: keep the complete appliance and integral cord within frame; orient the unmarked plug from the cable-entry side or behind the rear base so electrical contacts/prongs are not visible. Do not invent regional plug geometry or voltage. This only selects which surfaces are visible; it does not change the approved appliance.\n",
+        "Mapping evidence": "Owner explicitly supplied the EXPECTED file-to-product mapping during this import task, requiring visual checks and proposed mapping for final approval; no final mapping or image approval given",
+        "Mapping status": "EXPECTED_BY_OWNER_NOT_FINAL_APPROVAL",
+        "Merchant ID": "8e8b01e0-745d-5968-be27-97166650ea7d",
+        "Merchant name": "Harbor Retail Demo",
+        "Notes": "Owner EXPECTED mapping visually checked for product type; proposed copy exists, but final mapping/visual approval withheld. Primary accepted file/hash/date fields remain unknown. Review correction/detail findings before approval; rights unreviewed.",
+        "Original SHA256": "NOT SPECIFIED",
+        "Planned image source": "ChatGPT Images (owner-operated; not executed)",
+        "Product ID": "3e41ea09-9eca-555c-8757-93535c2efcde",
+        "Product name": "Countertop Blender",
+        "Prompt SHA256": "169cf45d629bc4060083ac8569a3e7765954de695ad6d0005608e203f185f6e9",
+        "Prompt version": "owner-visual-2026-11-10-v1",
+        "Proposed actual MIME/dimensions": "image/png; 1254x1254",
+        "Proposed file location": "data/product_images/quarantine/proposed/8e8b01e0-745d-5968-be27-97166650ea7d/img-8c698542-577d-5696-a367-365657b4cc22-main.png",
+        "Proposed generation source": "ChatGPT Images (owner assertion)",
+        "Proposed original SHA256": "cc639e64aa9260b1b36ba2f54503829dd3fb2ec518aaeb904c9f974724929e36",
+        "Provenance/source notes": "Unchanged data/synthetic/retail_seed.json SHA256 6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27; separate owner-approved overlay APPROVED_PRODUCT_VISUAL_ATTRIBUTES.md; proposal SHA256 64435ef24ead16dfea1da3d1a719e6565000eaca14d725ff0ab134b00879af29; prior exports retained in archive ZIP. Images supplied, exact subject mapping requires evidence.",
+        "SKU": "DEMO-1-3",
+        "Source SHA256": "6c69a67a738f35e045d34c8c25327fa767724ebe55b690d1ea0d8ba7582fff27",
+        "Terms URL/access date": "NOT SPECIFIED",
+        "Usage-rights review": "NOT_REVIEWED",
+        "Variant IDs": "8c698542-577d-5696-a367-365657b4cc22",
+        "Verified source attributes": "{\"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"merchant_name\": \"Harbor Retail Demo\", \"product_record\": {\"category\": \"home_goods\", \"id\": \"3e41ea09-9eca-555c-8757-93535c2efcde\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"name\": \"Countertop Blender\", \"source_kind\": \"synthetic\"}, \"variant_record\": {\"attributes\": {\"color\": \"slate\", \"size\": \"standard\"}, \"catalogue_price_cents\": 7000, \"currency\": \"USD\", \"id\": \"8c698542-577d-5696-a367-365657b4cc22\", \"image_status\": \"awaiting_asset_level_license_verification\", \"merchant_id\": \"8e8b01e0-745d-5968-be27-97166650ea7d\", \"product_id\": \"3e41ea09-9eca-555c-8757-93535c2efcde\", \"sku\": \"DEMO-1-3\", \"source_kind\": \"synthetic\"}}",
+        "Visual approval ID": "owner-visual-2026-11-10-v1",
+        "Visual design approval": "APPROVED",
+        "Visual proposal ID": "V08",
+        "Visual review status": "NOT_REVIEWED"
+      },
+      "product_id": "3e41ea09-9eca-555c-8757-93535c2efcde",
+      "skus": [
+        "DEMO-1-3"
+      ],
+      "subject_id": "IMG-8c698542-577d-5696-a367-365657b4cc22",
+      "variant_ids": [
+        "8c698542-577d-5696-a367-365657b4cc22"
+      ]
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "juniper-j01-everyday-sneakers-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-0-4-EU39",
+        "DEMO-0-4-EU40",
+        "DEMO-0-4-EU41",
+        "DEMO-0-4-EU42",
+        "DEMO-0-4-EU43",
+        "DEMO-0-4-EU44"
+      ],
+      "subject_id": "CATIMG-J01",
+      "variant_ids": [
+        "7f761223-91a3-5e58-9d1d-9b3458b777e7",
+        "8b3ad32c-7834-5a92-b0a1-fe487762e05a",
+        "fa1e1d10-b8e7-55f3-a7bc-3fe0f56c4027",
+        "a7768b01-1692-5ee8-99f3-20834224c4c6",
+        "ae2dda00-df62-5fcd-98d8-1f52554d4704",
+        "dcae0259-3f82-59bf-92a0-73aeaaff6d8e"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "juniper-j02-smartwatch-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "product_id": "2f6972f5-a918-5664-a361-3c9d4999a647",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-0-5"
+      ],
+      "subject_id": "CATIMG-J02",
+      "variant_ids": [
+        "912e7a91-c03e-5b63-af52-dfe4c37d59aa"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "juniper-j03-crossbody-bag-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "product_id": "e0841ad6-b524-5c5a-80be-36895aa545fc",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-0-6"
+      ],
+      "subject_id": "CATIMG-J03",
+      "variant_ids": [
+        "e593288c-5714-5f3b-a40e-85c1dcbf8e6f"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "juniper-j04-reusable-water-bottle-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "product_id": "7f34eef3-563f-5168-9606-97dfcd04af30",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-0-7"
+      ],
+      "subject_id": "CATIMG-J04",
+      "variant_ids": [
+        "ca80df2d-6930-5fe8-9be2-f7f71f453f12"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "juniper-j05-wireless-mouse-main.png",
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "merchant_name": "Juniper General Demo",
+      "product_id": "c353a62a-4013-5b19-8480-48f85889545a",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-0-8"
+      ],
+      "subject_id": "CATIMG-J05",
+      "variant_ids": [
+        "d38d2048-fbb0-56f6-8077-0bba97c2f29a"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "harbor-h01-table-lamp-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "product_id": "8924cdf8-34c8-5f2b-b50f-207675a014cd",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-1-4"
+      ],
+      "subject_id": "CATIMG-H01",
+      "variant_ids": [
+        "7ecf94ba-edb2-5ffe-8266-25ef8fbcd15f"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "harbor-h02-everyday-backpack-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "product_id": "40fb4408-9b30-51f8-8755-78ea7ef89a24",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-1-5"
+      ],
+      "subject_id": "CATIMG-H02",
+      "variant_ids": [
+        "934ef247-974d-5eea-a3c8-58f8e51f764d"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "harbor-h03-bluetooth-speaker-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "product_id": "c6ef7f6b-3c5e-5fd9-81e9-1075d804dc11",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-1-6"
+      ],
+      "subject_id": "CATIMG-H03",
+      "variant_ids": [
+        "d26d02a7-8ffd-5392-a051-2db6e00c88f4"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "harbor-h04-cotton-towel-set-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "product_id": "fbfff62e-194d-5c81-bacd-9895effcb1b1",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-1-7"
+      ],
+      "subject_id": "CATIMG-H04",
+      "variant_ids": [
+        "25d58a45-c221-502b-a3aa-c10622e6d9d1"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    },
+    {
+      "actual_date": "NOT SPECIFIED",
+      "actual_file": "NOT SPECIFIED",
+      "actual_hash": "NOT SPECIFIED",
+      "generation_status": "NOT_GENERATED",
+      "intended_filename": "harbor-h05-hooded-sweatshirt-main.png",
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "merchant_name": "Harbor Retail Demo",
+      "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+      "rights_review_status": "NOT_REVIEWED",
+      "skus": [
+        "DEMO-1-8-S",
+        "DEMO-1-8-M",
+        "DEMO-1-8-L",
+        "DEMO-1-8-XL"
+      ],
+      "subject_id": "CATIMG-H05",
+      "variant_ids": [
+        "b9e678ec-2b61-5736-85a9-0da706b75618",
+        "af8c7d46-1eba-5e1b-95bb-85802a650a53",
+        "6a60692c-f721-5f28-a1cf-6c60937e2dcb",
+        "a745bb4a-9b0e-5bbc-a640-bb09f43aab2c"
+      ],
+      "visual_review_status": "NOT_REVIEWED"
+    }
+  ],
+  "variant_mappings": [
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "46400727-e110-5f5d-8afb-90150a8ab97c",
+      "sku": "DEMO-0-0",
+      "subject_id": "IMG-065fc508-4330-56e6-9b8c-041239db3f3c",
+      "variant_id": "065fc508-4330-56e6-9b8c-041239db3f3c"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "a76f20ba-c032-5dab-884a-8c5b17f08c40",
+      "sku": "DEMO-0-1",
+      "subject_id": "IMG-63583809-6068-5623-89ef-7149c81cd981",
+      "variant_id": "63583809-6068-5623-89ef-7149c81cd981"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "f164ca50-81f3-59f4-a231-7cee1abebc25",
+      "sku": "DEMO-0-2",
+      "subject_id": "IMG-01eec05b-c65a-51ec-8379-b6da8940d79a",
+      "variant_id": "01eec05b-c65a-51ec-8379-b6da8940d79a"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "b7979041-3724-5fa6-985a-9163b5351324",
+      "sku": "DEMO-0-3",
+      "subject_id": "IMG-27a2ba9f-096c-5e53-8771-3e0fba3ff805",
+      "variant_id": "27a2ba9f-096c-5e53-8771-3e0fba3ff805"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "e1d09785-406b-52f3-a079-64cd6945ecde",
+      "sku": "DEMO-1-0",
+      "subject_id": "IMG-3769d7cc-3893-5181-bfb2-acd088163508",
+      "variant_id": "3769d7cc-3893-5181-bfb2-acd088163508"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "197d9918-17da-5a69-b225-e713d8735ee8",
+      "sku": "DEMO-1-1",
+      "subject_id": "IMG-1c802bdc-d907-5ea2-9ab6-05323a09a10d",
+      "variant_id": "1c802bdc-d907-5ea2-9ab6-05323a09a10d"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "022d9594-2ff7-5646-829b-3086a758a4ac",
+      "sku": "DEMO-1-2",
+      "subject_id": "IMG-0de1ab9c-525e-57f2-8a19-177c4eeafeed",
+      "variant_id": "0de1ab9c-525e-57f2-8a19-177c4eeafeed"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "3e41ea09-9eca-555c-8757-93535c2efcde",
+      "sku": "DEMO-1-3",
+      "subject_id": "IMG-8c698542-577d-5696-a367-365657b4cc22",
+      "variant_id": "8c698542-577d-5696-a367-365657b4cc22"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+      "sku": "DEMO-0-4-EU39",
+      "subject_id": "CATIMG-J01",
+      "variant_id": "7f761223-91a3-5e58-9d1d-9b3458b777e7"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+      "sku": "DEMO-0-4-EU40",
+      "subject_id": "CATIMG-J01",
+      "variant_id": "8b3ad32c-7834-5a92-b0a1-fe487762e05a"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+      "sku": "DEMO-0-4-EU41",
+      "subject_id": "CATIMG-J01",
+      "variant_id": "fa1e1d10-b8e7-55f3-a7bc-3fe0f56c4027"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+      "sku": "DEMO-0-4-EU42",
+      "subject_id": "CATIMG-J01",
+      "variant_id": "a7768b01-1692-5ee8-99f3-20834224c4c6"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+      "sku": "DEMO-0-4-EU43",
+      "subject_id": "CATIMG-J01",
+      "variant_id": "ae2dda00-df62-5fcd-98d8-1f52554d4704"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "71c0604e-96a4-552f-9b48-520e0cfa02d4",
+      "sku": "DEMO-0-4-EU44",
+      "subject_id": "CATIMG-J01",
+      "variant_id": "dcae0259-3f82-59bf-92a0-73aeaaff6d8e"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "2f6972f5-a918-5664-a361-3c9d4999a647",
+      "sku": "DEMO-0-5",
+      "subject_id": "CATIMG-J02",
+      "variant_id": "912e7a91-c03e-5b63-af52-dfe4c37d59aa"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "e0841ad6-b524-5c5a-80be-36895aa545fc",
+      "sku": "DEMO-0-6",
+      "subject_id": "CATIMG-J03",
+      "variant_id": "e593288c-5714-5f3b-a40e-85c1dcbf8e6f"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "7f34eef3-563f-5168-9606-97dfcd04af30",
+      "sku": "DEMO-0-7",
+      "subject_id": "CATIMG-J04",
+      "variant_id": "ca80df2d-6930-5fe8-9be2-f7f71f453f12"
+    },
+    {
+      "merchant_id": "291b4e27-a340-52de-9ae9-c70fe5213928",
+      "product_id": "c353a62a-4013-5b19-8480-48f85889545a",
+      "sku": "DEMO-0-8",
+      "subject_id": "CATIMG-J05",
+      "variant_id": "d38d2048-fbb0-56f6-8077-0bba97c2f29a"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "8924cdf8-34c8-5f2b-b50f-207675a014cd",
+      "sku": "DEMO-1-4",
+      "subject_id": "CATIMG-H01",
+      "variant_id": "7ecf94ba-edb2-5ffe-8266-25ef8fbcd15f"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "40fb4408-9b30-51f8-8755-78ea7ef89a24",
+      "sku": "DEMO-1-5",
+      "subject_id": "CATIMG-H02",
+      "variant_id": "934ef247-974d-5eea-a3c8-58f8e51f764d"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "c6ef7f6b-3c5e-5fd9-81e9-1075d804dc11",
+      "sku": "DEMO-1-6",
+      "subject_id": "CATIMG-H03",
+      "variant_id": "d26d02a7-8ffd-5392-a051-2db6e00c88f4"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "fbfff62e-194d-5c81-bacd-9895effcb1b1",
+      "sku": "DEMO-1-7",
+      "subject_id": "CATIMG-H04",
+      "variant_id": "25d58a45-c221-502b-a3aa-c10622e6d9d1"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+      "sku": "DEMO-1-8-S",
+      "subject_id": "CATIMG-H05",
+      "variant_id": "b9e678ec-2b61-5736-85a9-0da706b75618"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+      "sku": "DEMO-1-8-M",
+      "subject_id": "CATIMG-H05",
+      "variant_id": "af8c7d46-1eba-5e1b-95bb-85802a650a53"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+      "sku": "DEMO-1-8-L",
+      "subject_id": "CATIMG-H05",
+      "variant_id": "6a60692c-f721-5f28-a1cf-6c60937e2dcb"
+    },
+    {
+      "merchant_id": "8e8b01e0-745d-5968-be27-97166650ea7d",
+      "product_id": "ccd93490-41de-532d-9947-16c1cfbcf17b",
+      "sku": "DEMO-1-8-XL",
+      "subject_id": "CATIMG-H05",
+      "variant_id": "a745bb4a-9b0e-5bbc-a640-bb09f43aab2c"
+    }
+  ]
+}

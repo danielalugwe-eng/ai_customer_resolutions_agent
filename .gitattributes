@@ -1,0 +1,10 @@
+# These files are checked by fingerprint, so Git must not change their line endings.
+/data/** text=auto eol=lf
+/data/manifests/STOREFRONT_IMAGE_REVIEW_*.json -text
+/docs/product/OWNER_PICTURE_REQUEST_2026-12-15.md -text
+/backend/migrations/versions/0006_order_policy_context.py -text
+/backend/migrations/versions/0007_staff_case_workflow.* -text
+/backend/migrations/versions/0008_escalation_reason_permission.* -text
+/backend/migrations/versions/0009_message_role_length.py -text
+/backend/migrations/versions/0010_manager_role.* -text
+/backend/migrations/versions/0011_refund_flow.* -text
