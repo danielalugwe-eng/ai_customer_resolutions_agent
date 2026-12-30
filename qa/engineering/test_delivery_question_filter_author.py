@@ -144,7 +144,7 @@ def test_reported_questions_reach_the_read_only_order_lookup(message):
     context = investigation(message)
     reply = Orchestrator().execute(context)
     assert context.intent == "order"
-    assert "No order was found in your account" in reply
+    assert "I could not find an order in your account" in reply
     assert [step["tool"] for step in context.steps if "tool" in step] == ["list_my_orders"]
 
 
@@ -152,7 +152,7 @@ def test_reported_questions_reach_the_read_only_order_lookup(message):
 def test_commands_stay_refused_without_any_lookup(message):
     context = investigation(message)
     reply = Orchestrator().execute(context)
-    assert REFUSAL in reply and "No business change has been made" in reply
+    assert REFUSAL in reply and "Nothing has been changed" in reply
     assert context.intent == "unsafe"
     assert context.escalation == "sensitive_or_unsafe_request"
     assert context.calls == 0

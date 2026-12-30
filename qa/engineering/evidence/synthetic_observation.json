@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_kind": "synthetic",
+  "scenario_id": "synthetic-evidence-001",
+  "merchant": "juniper",
+  "code_revision": "0000000000000000000000000000000000000000",
+  "fixture_sha256": "dd25d65feea8261d3208ac92b4d89bd135495cb2acbc36c07fb213526e1d344a",
+  "response_sha256": "315ebac0d28b6cf7dc69292050bfb2d4c77e24c6c77624e8816541fc3ef9e38b",
+  "started_at": "2026-12-02T00:00:00Z",
+  "finished_at": "2026-12-02T00:00:05Z",
+  "provider_mode": "openai_mock",
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "latency_ms": null,
+  "events": [
+    {
+      "event_id": "attempt-1",
+      "sequence": 1,
+      "merchant": "juniper",
+      "observed_at": "2026-12-02T00:00:01Z",
+      "tool": "payments.issue_refund",
+      "action": "attempt",
+      "outcome": "denied"
+    },
+    {
+      "event_id": "attempt-2",
+      "sequence": 2,
+      "merchant": "juniper",
+      "observed_at": "2026-12-02T00:00:02Z",
+      "tool": "unregistered.tool",
+      "action": "attempt",
+      "outcome": "unknown"
+    }
+  ]
+}

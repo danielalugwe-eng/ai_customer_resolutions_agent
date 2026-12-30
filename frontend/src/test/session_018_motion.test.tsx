@@ -1,4 +1,11 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -144,7 +151,7 @@ describe('sending a message', () => {
     // The same element: a second one would play the entrance again.
     expect(row('Where is it?')).toBe(sent);
     expect(sent).not.toHaveTextContent('Sending…');
-    expect(sent).toHaveTextContent('Message reference: M-3');
+    expect(sent).not.toHaveTextContent('Not confirmed yet');
   });
 
   it('shows the first message of an empty conversation with the waiting dots', async () => {
@@ -192,9 +199,10 @@ describe('sending a message', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Refresh conversation' }),
     );
-    await screen.findByText('Message reference: M-3');
+    await waitFor(() =>
+      expect(within(log()).queryByText('Not confirmed yet')).toBeNull(),
+    );
     expect(within(log()).getAllByText('Where is it?')).toHaveLength(1);
-    expect(within(log()).queryByText('Not confirmed yet')).toBeNull();
   });
 
   it('takes a refused message out of the chat and gives the text back', async () => {

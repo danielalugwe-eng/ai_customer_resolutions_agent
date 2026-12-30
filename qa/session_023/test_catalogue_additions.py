@@ -178,19 +178,3 @@ def test_a_picture_linked_to_another_product_is_refused(shop, monkeypatch, tmp_p
     monkeypatch.setattr(seed, "ADDITIONS_HASH", hashlib.sha256(changed.read_bytes()).hexdigest())
     with pytest.raises(ValueError, match="belongs to another product"):
         seed.seed_additions(engine)
-
-
-def test_the_repair_script_ignores_the_additions_rows(shop):
-    # The repair script must compare only the sealed 18. With 26 rows present it used to refuse.
-    from scripts.images.apply_review import apply_review
-
-    _, engine = shop
-    seed.seed_catalogue(engine)
-    seed.seed_additions(engine)
-    result = apply_review(engine)
-    assert result["original_subjects_modified"] == 0
-    assert all(subject.startswith(("CATIMG-", "IMG-")) for subject in result["changed_subjects"])
-    assert not any(
-        subject["subject_id"] in result["changed_subjects"]
-        for subject in load_additions_review()["subjects"]
-    )

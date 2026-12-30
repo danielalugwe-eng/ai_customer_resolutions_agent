@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import { attributesLabel } from '../components';
+import { Avatar } from '../icons';
 
 const at = '2026-12-25T09:00:00Z';
 let user: { id: string; email: string; display_name: string } | null;
@@ -62,6 +64,38 @@ const order = (number: number) => ({
   total_minor: 1000 * number,
   created_at: at,
   items: [],
+});
+
+describe('the options of a product', () => {
+  it.each([
+    [
+      { color: 'slate', sale_unit: 'item', pieces_per_sale_unit: 1 },
+      'Color: slate',
+    ],
+    [
+      { size: 'M', sale_unit: 'pack', pieces_per_sale_unit: 6 },
+      'Size: M · Pieces Per Sale Unit: 6',
+    ],
+    [
+      { size: 'EU42', sale_unit: 'pair', pieces_per_sale_unit: 2 },
+      'Size: EU42',
+    ],
+    [{ sale_unit: 'item', pieces_per_sale_unit: 1 }, ''],
+  ])('%j reads "%s"', (attributes, label) => {
+    expect(attributesLabel(attributes)).toBe(label);
+  });
+});
+
+describe('the initials beside a name', () => {
+  it.each([
+    ['Simulation staff (ana)', 'SA'],
+    ['Élodie', 'É'],
+    ['Sam Lee Invented', 'SI'],
+    ['Sam (  )', 'S'],
+  ])('%s shows %s', (name, letters) => {
+    render(<Avatar name={name} />);
+    expect(screen.getByText(letters)).toBeInTheDocument();
+  });
 });
 
 describe('the shop header', () => {

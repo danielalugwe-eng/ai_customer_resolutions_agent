@@ -1,6 +1,6 @@
 # CAT-G4 owner approval and execution authority — November 15, 2026
 
-**APPROVED: F01–F08, all ten main-image presentations and CAT-G4 generation/asset preparation.** Source: [complete owner directive](../../collaboration/handoffs/incoming/OWNER_CAT_G4_EXECUTION_DIRECTIVE_2026-11-15.md), SHA-256 `10ac5329cc62decf41b96adea5dde4d4115f58cb457ba32c1b07bdc7b9b5e9be`. No further product-choice questionnaire or approval cycle is needed for this authorized scope.
+**APPROVED: F01–F08, all ten main-image presentations and CAT-G4 generation/asset preparation.** Source: complete owner directive, SHA-256 `10ac5329cc62decf41b96adea5dde4d4115f58cb457ba32c1b07bdc7b9b5e9be`. No further product-choice questionnaire or approval cycle is needed for this authorized scope.
 
 Like five: the owner chose the missing shapes and camera poses and said to make the ten pictures. We keep the old pictures safe. A machine-made picture still needs a person to check its appearance and rights before final acceptance.
 
@@ -21,5 +21,5 @@ The owner explicitly authorizes end-to-end asset-only preparation, necessary cod
 
 Original eight images, progress/provenance, authoritative catalogue records, accepted seven G3 exports, original importer, PROJECT_MASTER.md and D01–D24 remain protected. No live database/source switch, unrelated app feature, deployment or publication. O07/O18 and all other outstanding O decisions remain open. CAT-G3 remains accepted; no M1 implementation/acceptance is granted.
 
-The prior November14 unsigned/pending documents are retained as historical evidence. This dated owner record supersedes their presentation/generation pending status for the ten named subjects only. Executable prompts and mappings: [new CAT-G4 packet](../../data/exports/catalogue_18_cat_g4/CAT_G4_EXECUTABLE_PROMPTS.md). Final human visual approval and rights decisions remain ungranted.
+The prior November14 unsigned/pending documents are retained as historical evidence. This dated owner record supersedes their presentation/generation pending status for the ten named subjects only. Executable prompts and mappings: new CAT-G4 packet. Final human visual approval and rights decisions remain ungranted.
 

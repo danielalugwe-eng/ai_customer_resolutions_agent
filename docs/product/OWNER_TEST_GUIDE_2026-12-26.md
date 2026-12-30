@@ -6,14 +6,13 @@ You test in a **practice copy** of the shop. It has its own small database, whic
 
 ## Start the practice copy
 
-Open **two** PowerShell windows. Leave both open while you test.
+Set the project up first, as the [main README](../../README.md) shows. Then open **two** PowerShell windows in the project folder. Leave both open while you test.
 
 **Window 1, the shop's engine.** The password below is invented, for this practice copy only. Paste all lines:
 
 ```powershell
-cd E:\ai_customer_resolutions
 $env:PRACTICE_PASSWORD = 'Practice-shop-123'
-backend\.venv\Scripts\python.exe -B -m qa.session_005.serve_standin --port 8124 --origin http://127.0.0.1:4173 --staff-password-env PRACTICE_PASSWORD --staff juniper:ana@example.com --staff juniper:maria@example.com --staff juniper:omar@example.com
+backend\.venv\Scripts\python.exe -B -m qa.session_005.serve_standin --all-products --port 8124 --origin http://127.0.0.1:4173 --staff-password-env PRACTICE_PASSWORD --staff juniper:ana@example.com --staff juniper:maria@example.com --staff juniper:omar@example.com
 ```
 
 Wait for a line that contains `"ready"`. Then type these two lines in the same window, each followed by Enter:
@@ -26,7 +25,7 @@ manager juniper omar@example.com
 **Window 2, the website:**
 
 ```powershell
-cd E:\ai_customer_resolutions\frontend
+cd frontend
 $env:M1_API_PROXY_TARGET = 'http://127.0.0.1:8124'
 npm.cmd run preview -- --strictPort
 ```

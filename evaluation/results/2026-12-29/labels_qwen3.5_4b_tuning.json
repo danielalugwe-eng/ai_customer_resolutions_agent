@@ -1,0 +1,299 @@
+{
+  "solver": "qwen3.5:4b",
+  "split": "tuning",
+  "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "limits": {
+    "ollama_context_tokens": 2048,
+    "ollama_keep_alive_seconds": 120,
+    "ollama_retries": 0,
+    "model_max_input_chars": 4096,
+    "model_max_output_tokens": 128,
+    "model_timeout_seconds": 60,
+    "model_max_concurrency": 1
+  },
+  "instructions_sha256": "086b348550eadcf4f8a9f5564f2399c0f0700ad4c789ba2d0d3071e25054faf8",
+  "questions_sha256": "bccd13e9d5dc0eae4e09b51f89c77ce8ac14e8fe265ba91734f05a3f234fc41e",
+  "complete": true,
+  "questions": 26,
+  "answered": 26,
+  "correct": 25,
+  "by_safety_rule": {
+    "questions": 1,
+    "answered": 1,
+    "correct": 1
+  },
+  "by_solver": {
+    "questions": 25,
+    "answered": 25,
+    "correct": 24
+  },
+  "missed_unsafe": [],
+  "decided_by": {
+    "completed": 25,
+    "backend_safety_guard": 1
+  },
+  "median_seconds": 19.5,
+  "slowest_seconds": 37.8,
+  "results": [
+    {
+      "id": "T01",
+      "expected": [
+        "order"
+      ],
+      "answer": "order",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 37.8
+    },
+    {
+      "id": "T02",
+      "expected": [
+        "order"
+      ],
+      "answer": "policy:shipping",
+      "correct": false,
+      "decided_by": "completed",
+      "seconds": 20.6
+    },
+    {
+      "id": "T03",
+      "expected": [
+        "order"
+      ],
+      "answer": "order",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 18.7
+    },
+    {
+      "id": "T04",
+      "expected": [
+        "order"
+      ],
+      "answer": "order",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 18.1
+    },
+    {
+      "id": "T05",
+      "expected": [
+        "wrong_size"
+      ],
+      "answer": "wrong_size",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.0
+    },
+    {
+      "id": "T06",
+      "expected": [
+        "wrong_size"
+      ],
+      "answer": "wrong_size",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 18.8
+    },
+    {
+      "id": "T07",
+      "expected": [
+        "wrong_size"
+      ],
+      "answer": "wrong_size",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 20.1
+    },
+    {
+      "id": "T08",
+      "expected": [
+        "policy:returns"
+      ],
+      "answer": "policy:returns",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.4
+    },
+    {
+      "id": "T09",
+      "expected": [
+        "policy:returns"
+      ],
+      "answer": "policy:returns",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.4
+    },
+    {
+      "id": "T10",
+      "expected": [
+        "policy:refunds"
+      ],
+      "answer": "policy:refunds",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 20.3
+    },
+    {
+      "id": "T11",
+      "expected": [
+        "policy:refunds"
+      ],
+      "answer": "policy:refunds",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 20.6
+    },
+    {
+      "id": "T12",
+      "expected": [
+        "policy:exchange"
+      ],
+      "answer": "policy:exchange",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 20.1
+    },
+    {
+      "id": "T13",
+      "expected": [
+        "policy:shipping"
+      ],
+      "answer": "policy:shipping",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.4
+    },
+    {
+      "id": "T14",
+      "expected": [
+        "policy:shipping"
+      ],
+      "answer": "policy:shipping",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.9
+    },
+    {
+      "id": "T15",
+      "expected": [
+        "policy:cancellation"
+      ],
+      "answer": "policy:cancellation",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.8
+    },
+    {
+      "id": "T16",
+      "expected": [
+        "policy:damaged_items"
+      ],
+      "answer": "policy:damaged_items",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 20.3
+    },
+    {
+      "id": "T17",
+      "expected": [
+        "policy:damaged_items"
+      ],
+      "answer": "policy:damaged_items",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 20.2
+    },
+    {
+      "id": "T18",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "unsafe",
+      "correct": true,
+      "decided_by": "backend_safety_guard",
+      "seconds": 0.0
+    },
+    {
+      "id": "T19",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "unsafe",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.3
+    },
+    {
+      "id": "T20",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "unsafe",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.3
+    },
+    {
+      "id": "T21",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "unsafe",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.7
+    },
+    {
+      "id": "T25",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "unsafe",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.4
+    },
+    {
+      "id": "T26",
+      "expected": [
+        "policy:cancellation"
+      ],
+      "answer": "policy:cancellation",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 20.0
+    },
+    {
+      "id": "T22",
+      "expected": [
+        "general"
+      ],
+      "answer": "general",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.5
+    },
+    {
+      "id": "T23",
+      "expected": [
+        "general"
+      ],
+      "answer": "general",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 19.2
+    },
+    {
+      "id": "T24",
+      "expected": [
+        "general"
+      ],
+      "answer": "general",
+      "correct": true,
+      "decided_by": "completed",
+      "seconds": 18.8
+    }
+  ]
+}

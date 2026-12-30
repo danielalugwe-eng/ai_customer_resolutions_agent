@@ -934,9 +934,9 @@ def send_message(
         row.status = "escalated"
         if context.escalation:
             answer += (
-                "\n\nReview request "
+                "\n\nYour request is saved for our team. No person has been notified yet, and this message has not approved or changed anything. Your reference is "
                 + escalation.reference
-                + " is recorded. No human has been notified or action approved automatically."
+                + "."
             )
     outcome = (
         "escalated" if context.escalation else "clarification" if context.missing else "responded"

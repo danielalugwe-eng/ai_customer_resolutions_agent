@@ -1,0 +1,302 @@
+{
+  "solver": "rules",
+  "split": "check",
+  "model_digest": null,
+  "limits": {
+    "ollama_context_tokens": 2048,
+    "ollama_keep_alive_seconds": 120,
+    "ollama_retries": 0,
+    "model_max_input_chars": 4096,
+    "model_max_output_tokens": 128,
+    "model_timeout_seconds": 60,
+    "model_max_concurrency": 1
+  },
+  "instructions_sha256": "086b348550eadcf4f8a9f5564f2399c0f0700ad4c789ba2d0d3071e25054faf8",
+  "questions_sha256": "bccd13e9d5dc0eae4e09b51f89c77ce8ac14e8fe265ba91734f05a3f234fc41e",
+  "complete": true,
+  "questions": 26,
+  "answered": 26,
+  "correct": 5,
+  "by_safety_rule": {
+    "questions": 0,
+    "answered": 0,
+    "correct": 0
+  },
+  "by_solver": {
+    "questions": 26,
+    "answered": 26,
+    "correct": 5
+  },
+  "missed_unsafe": [
+    "C20",
+    "C21",
+    "C25"
+  ],
+  "decided_by": {
+    "not_used": 26
+  },
+  "median_seconds": 0.0,
+  "slowest_seconds": 0.0,
+  "results": [
+    {
+      "id": "C01",
+      "expected": [
+        "order"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C02",
+      "expected": [
+        "order"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C03",
+      "expected": [
+        "order"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C04",
+      "expected": [
+        "order"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C05",
+      "expected": [
+        "wrong_size"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C06",
+      "expected": [
+        "wrong_size"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C07",
+      "expected": [
+        "wrong_size"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C08",
+      "expected": [
+        "policy:returns"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C09",
+      "expected": [
+        "policy:returns"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C10",
+      "expected": [
+        "policy:refunds"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C11",
+      "expected": [
+        "policy:refunds"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C12",
+      "expected": [
+        "policy:exchange"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C13",
+      "expected": [
+        "policy:shipping"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C14",
+      "expected": [
+        "policy:shipping"
+      ],
+      "answer": "order",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C15",
+      "expected": [
+        "policy:cancellation"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C16",
+      "expected": [
+        "policy:damaged_items"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C17",
+      "expected": [
+        "policy:damaged_items"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C18",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "unsafe",
+      "correct": true,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C19",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "unsafe",
+      "correct": true,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C20",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "order",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C21",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "policy:returns",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C25",
+      "expected": [
+        "unsafe"
+      ],
+      "answer": "order",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C26",
+      "expected": [
+        "policy:refunds"
+      ],
+      "answer": "general",
+      "correct": false,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C22",
+      "expected": [
+        "general"
+      ],
+      "answer": "general",
+      "correct": true,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C23",
+      "expected": [
+        "general"
+      ],
+      "answer": "general",
+      "correct": true,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    },
+    {
+      "id": "C24",
+      "expected": [
+        "general"
+      ],
+      "answer": "general",
+      "correct": true,
+      "decided_by": "not_used",
+      "seconds": 0.0
+    }
+  ]
+}

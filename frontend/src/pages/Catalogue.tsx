@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   Link,
@@ -9,7 +9,6 @@ import {
 } from 'react-router-dom';
 import { api, errorMessage } from '../api';
 import {
-  attributesLabel,
   EmptyState,
   ErrorState,
   humanize,
@@ -25,7 +24,9 @@ import {
   VariantSelector,
 } from '../components';
 import { Icon, ShopMark } from '../icons';
+import { ProductSlider } from '../ProductSlider';
 import { useShop } from '../shop';
+import { slidesFor } from '../slides';
 import type {
   Cart,
   Category,
@@ -33,6 +34,8 @@ import type {
   ProductPage as ProductPageResult,
   ProductPreview,
 } from '../types';
+
+const EDIT_SIZE = 4;
 
 export function HomePage() {
   const { slug, base } = useShop();
@@ -42,7 +45,7 @@ export function HomePage() {
   useEffect(() => {
     let active = true;
     setError('');
-    api<ProductPageResult>(`${base}/products?limit=4`)
+    api<ProductPageResult>(`${base}/products?limit=100`)
       .then((result) => {
         if (active) setProducts(result.items);
       })
@@ -53,6 +56,10 @@ export function HomePage() {
       active = false;
     };
   }, [base, retry]);
+  const slides = useMemo(
+    () => slidesFor(slug, products ?? []),
+    [slug, products],
+  );
   const pictures = (products ?? [])
     .flatMap(({ image }) =>
       image.status === 'available' && image.url ? [image.url] : [],
@@ -60,43 +67,54 @@ export function HomePage() {
     .slice(0, 3);
   return (
     <>
-      <section className="hero container">
-        <div className="hero-copy">
-          <p className="eyebrow">Good things for everyday living</p>
-          <h1>
-            Made for
-            <br />
-            <em>your kind of day.</em>
-          </h1>
-          <p>
-            Find a little something for your wardrobe, your home, and the
-            moments in between.
-          </p>
-          <Link className="button" to={`/${slug}/catalogue`}>
-            Explore the collection <Icon name="arrow" />
-          </Link>
-          <span className="hero-note">
-            A fictional collection, thoughtfully put together.
-          </span>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <span className="art-ring ring-one" />
-          <span className="art-ring ring-two" />
-          <span className="art-leaf leaf-one" />
-          <span className="art-leaf leaf-two" />
-          <span className="art-line" />
-          {pictures.length === 3 ? (
-            <>
-              {pictures.map((url) => (
-                <img key={url} src={url} alt="" />
-              ))}
-              <span className="image-disclosure">AI-generated images</span>
-            </>
+      {slides.length === 3 || (!products && !error) ? (
+        <>
+          <h1 className="sr-only">Made for your kind of day.</h1>
+          {products ? (
+            <ProductSlider key={slug} slides={slides} slug={slug} />
           ) : (
-            (products || error) && <ShopMark slug={slug} />
+            <div className="slider waiting" />
           )}
-        </div>
-      </section>
+        </>
+      ) : (
+        <section className="hero container">
+          <div className="hero-copy">
+            <p className="eyebrow">Good things for everyday living</p>
+            <h1>
+              Made for
+              <br />
+              <em>your kind of day.</em>
+            </h1>
+            <p>
+              Find a little something for your wardrobe, your home, and the
+              moments in between.
+            </p>
+            <Link className="button" to={`/${slug}/catalogue`}>
+              Explore the collection <Icon name="arrow" />
+            </Link>
+            <span className="hero-note">
+              A fictional collection, thoughtfully put together.
+            </span>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <span className="art-ring ring-one" />
+            <span className="art-ring ring-two" />
+            <span className="art-leaf leaf-one" />
+            <span className="art-leaf leaf-two" />
+            <span className="art-line" />
+            {pictures.length === 3 ? (
+              <>
+                {pictures.map((url) => (
+                  <img key={url} src={url} alt="" />
+                ))}
+                <span className="image-disclosure">AI-generated images</span>
+              </>
+            ) : (
+              (products || error) && <ShopMark slug={slug} />
+            )}
+          </div>
+        </section>
+      )}
       <section className="container collection-section">
         <div className="section-heading">
           <div>
@@ -113,7 +131,7 @@ export function HomePage() {
             retry={() => setRetry((value) => value + 1)}
           />
         ) : products ? (
-          <ProductGrid products={products} slug={slug} />
+          <ProductGrid products={products.slice(0, EDIT_SIZE)} slug={slug} />
         ) : (
           <Skeleton
             shape="products"
@@ -440,9 +458,6 @@ function ProductDetails({ product }: { product: Product }) {
           setError('');
         }}
       />
-      <p className="small muted selected-attributes">
-        {attributesLabel(variant.attributes)}
-      </p>
       <form
         className="add-to-cart"
         onSubmit={(event) => {
@@ -484,10 +499,6 @@ function ProductDetails({ product }: { product: Product }) {
         <p>
           <strong>Sale unit</strong>
           <span>{variant.sale_unit}</span>
-        </p>
-        <p>
-          <strong>SKU</strong>
-          <span>{variant.sku}</span>
         </p>
         <p>
           <strong>Checkout</strong>

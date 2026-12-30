@@ -564,7 +564,7 @@ def test_model_failure_gives_the_customer_a_saved_safe_reply(name, failure, buye
     plug_in(name, failure)
     chat = conversation(buyer)
     detail = message(buyer, chat["id"], "Can you help me with my parcel?")
-    assert "could not safely interpret" in detail["messages"][-1]["content"]
+    assert "could not understand that well enough" in detail["messages"][-1]["content"]
     assert detail["status"] == "escalated"
     (trace,) = traces(buyer, chat)
     assert trace["provider"]["status"] == "failed"
@@ -604,7 +604,7 @@ def test_one_failed_model_call_does_not_lose_the_chosen_order(buyer, plug_in):
     assert chosen["reference"] in first["messages"][-1]["content"]
     message(buyer, chat["id"], "Has it left yet?")
     last = message(buyer, chat["id"], "Has it left yet?")["messages"][-1]["content"]
-    assert "Verified order " + chosen["reference"] in last, last
+    assert "Your order " + chosen["reference"] in last, last
 
 
 @both
@@ -632,12 +632,12 @@ def test_whole_conversation_with_a_mock_model(name, buyer, plug_in, standin):
             "I want to speak to a human",
         )
     ]
-    assert "Tell me your order reference" in replies[0]
-    assert all("Verified order " + order["reference"] in text for text in replies[1:5])
+    assert "I am happy to help" in replies[0]
+    assert all("Your order " + order["reference"] in text for text in replies[1:5])
     assert "What size did you receive?" in replies[3]
-    assert "receiving size EU 44" in replies[4]
+    assert "You told us you received size EU 44" in replies[4]
     assert "I cannot issue refunds, cancel orders" in replies[5]
-    assert "You asked for human review" in replies[6]
+    assert "I have saved your request for a person" in replies[6]
 
     # The last two messages are decided by code: the model is never asked.
     assert len(transport.calls) == 5

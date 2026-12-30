@@ -15,8 +15,12 @@ const DRAWINGS = {
   juniper:
     'M12 21.5V3.5M12 9L7.5 5M12 9l4.5-4M12 14.5L6 10M12 14.5l6-4.5M12 19l-5-3.5M12 19l5-3.5',
   mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  next: 'M9.5 5.5L16 12l-6.5 6.5',
+  pause: 'M9 6v12M15 6v12',
   person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0',
+  play: 'M9 6.5v11l9-5.5z',
   plus: 'M12 5v14M5 12h14',
+  previous: 'M14.5 5.5L8 12l6.5 6.5',
   refund: 'M4.5 3.5V8H9M4.8 8A8.5 8.5 0 1 1 3.5 13',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.2 16.2l4.3 4.3',
   settings: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',
@@ -25,6 +29,7 @@ const DRAWINGS = {
   shop: 'M4.5 10.5V20h15v-9.5M3 10.5L5 4h14l2 6.5zM9.5 20v-5.5h5V20',
   staff:
     'M4.5 14v-2a7.5 7.5 0 0 1 15 0v2M4.5 13.5H7v5H5.5a1 1 0 0 1-1-1zM19.5 13.5H17v5h1.5a1 1 0 0 0 1-1zM18 18.5c0 1.7-2 2.5-4.5 2.5',
+  up: 'M12 19V5M6 11l6-6 6 6',
 } as const;
 
 export type IconName = keyof typeof DRAWINGS;
@@ -43,9 +48,8 @@ export function ShopMark({ slug }: { slug: string }) {
 
 /** The first letters of a name. The name itself is always written beside it. */
 export function Avatar({ name }: { name: string }) {
-  const words = name.trim().split(/\s+/);
-  const last = words.length > 1 ? words[words.length - 1] : '';
-  const letters = [words[0], last].map((word) => [...word][0] ?? '').join('');
+  const initials = name.match(/(?<![\p{L}\p{N}'’-])[\p{L}\p{N}]/gu) ?? [];
+  const letters = [initials[0], ...initials.slice(1).slice(-1)].join('');
   return (
     <span className="avatar" aria-hidden="true">
       {letters.toUpperCase()}

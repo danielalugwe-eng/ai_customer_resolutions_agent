@@ -101,7 +101,7 @@ def view(
         "rules": (
             f"Items up to ${RETURN_LIMIT_MINOR // 100:,} can be returned here within"
             f" {refund_flow.RETURN_DAYS} days of delivery. The shop team checks the item and"
-            " approves the refund."
+            " decides on the refund."
         ),
         "items": rows,
     }

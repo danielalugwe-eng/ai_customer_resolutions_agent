@@ -27,7 +27,7 @@ from qa.session_005.standin import provision_staff, standin_app
 
 ROOT = Path(__file__).resolve().parents[2]
 PASSWORD = "Fictional-standin-staff-9"
-RECORDED = "No human has been notified or action approved automatically"
+RECORDED = "No person has been notified yet, and this message has not approved or changed anything"
 
 
 @pytest.fixture
@@ -67,12 +67,15 @@ def sign_in(client, email):
 
 
 def test_order_reply_shows_options_and_time_in_plain_words(buyer):
-    purchase(buyer)
+    order = purchase(buyer)
     reply = ask(buyer, conversation(buyer), "Where is my order?")
 
-    assert "Verified order JUNIPER-" in reply
+    assert "Your order JUNIPER-" in reply
     assert "quantity 1" in reply
     assert "size: " in reply.casefold()
+    skus = {item["sku"] for item in order["items"]}
+    assert skus and not any(sku in reply for sku in skus)
+    assert "sale unit" not in reply
     assert not re.search(r"[{}\[\]]|\d{4}-\d{2}-\d{2}T", reply), reply
     today = datetime.now(UTC)
     assert f"{today.day} {today:%B %Y}" in reply

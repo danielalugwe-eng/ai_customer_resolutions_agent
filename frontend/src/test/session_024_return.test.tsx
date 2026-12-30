@@ -93,8 +93,10 @@ describe('Return one item', () => {
       { confirmed: true, reason: 'The lid arrived cracked.' },
     );
     expect(
-      await screen.findByText(/Your return of Glass Jar was approved/),
+      await screen.findByText(/Your return of Glass Jar was approved.*the decision/),
     ).toBeTruthy();
+    // A Manager can still refuse, so the page must not promise the money.
+    expect(screen.queryByText(/will be refunded/)).toBeNull();
   });
 
   it('shows why an item cannot be returned instead of a button', async () => {

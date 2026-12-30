@@ -119,6 +119,23 @@ def test_a_refused_item_refund_can_be_asked_for_again(case, asker):
     assert [row["can_ask_again"] for row in asker.refunds()["refunds"]] == [False, False]
 
 
+@pytest.mark.parametrize("gives_back", [False, True], ids=["cancelled", "returned"])
+def test_no_message_promises_a_refund_that_a_manager_can_still_refuse(case, asker, gives_back):
+    if gives_back:
+        mark_delivered(case.engine, case.order_id, datetime.now(UTC))
+        assert case.give_back(case.first).status_code == 200
+    else:
+        assert case.cancel(case.first).status_code == 200
+    refund = case.refund_item(asker, case.first).json()["refund_id"]
+    assert Staff(case.app, "manager").check(refund, approve=False).status_code == 200
+    inbox = case.shopper.client.get(case.shopper.base + "/messages").json()["messages"]
+    told = {message["kind"]: message["body"] for message in inbox}
+    first = told["return_approved" if gives_back else "item_cancelled"]
+    assert "will be refunded" not in first
+    assert "the decision" in first
+    assert "refund_refused" in told
+
+
 def test_a_refused_item_refund_no_longer_keeps_money_back(case, asker):
     case.cancel(case.first)
     refund = case.refund_item(asker, case.first).json()["refund_id"]

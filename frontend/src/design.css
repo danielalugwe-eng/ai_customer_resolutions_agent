@@ -87,6 +87,10 @@
 .product-visual {
   border-radius: var(--radius-large);
 }
+/* Product cards carry no label, so their picture box is as square as the pictures. */
+.product-card .product-visual {
+  aspect-ratio: 1;
+}
 .notice {
   border-left: 4px solid var(--green);
 }
@@ -121,6 +125,38 @@ html {
 .account-link .avatar {
   width: 1.75rem;
   height: 1.75rem;
+}
+
+/* Each shop's header has the deep colour of its slideshow. The staff desk stays plain. */
+.storefront:not(.staff-shell) {
+  --header: #00382a;
+  --header-light: #008a62;
+}
+.storefront.harbor:not(.staff-shell) {
+  --header: #6f2e0f;
+  --header-light: #c4481a;
+}
+.storefront:not(.staff-shell) > .announcement {
+  background: color-mix(in srgb, var(--header) 72%, black);
+  color: white;
+}
+.storefront:not(.staff-shell) > .site-header {
+  border-bottom-color: transparent;
+  background: color-mix(in srgb, var(--header) 96%, transparent);
+  color: white;
+  --muted: #ffffffd9;
+  --line: #ffffff40;
+}
+.storefront:not(.staff-shell) > .site-header :focus-visible {
+  outline-color: white;
+}
+.storefront:not(.staff-shell) .header-inner nav a::after {
+  border-color: white;
+}
+.storefront:not(.staff-shell) .header-inner .avatar,
+.storefront:not(.staff-shell) .header-inner .message-count {
+  background: white;
+  color: var(--header);
 }
 
 /* Home page: three of the shop's own products */
@@ -183,7 +219,20 @@ html {
   margin-right: auto;
 }
 .cart-item-actions .quantity-label {
+  flex: 0 1 auto;
+  min-width: 0;
   max-width: none;
+}
+.cart-item-actions .quantity-label input {
+  max-width: 7rem;
+}
+[role='group'].surface {
+  margin-top: 0.9rem;
+}
+[role='group'].surface .checkbox-label {
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.9rem;
 }
 .tracking-stages li > span[aria-hidden] {
   color: var(--muted);
@@ -316,6 +365,440 @@ html {
 }
 .support-message {
   line-height: 1.6;
+}
+
+/* The customer's chat: one window with the list of conversations on the left. Replies are
+   plain text beside the assistant's picture, and only the customer's words have a bubble.
+   The staff desk keeps its own look. */
+.storefront:not(.staff-shell) .support-page {
+  padding-top: 2rem;
+}
+.storefront:not(.staff-shell) .support-page .page-heading {
+  margin-bottom: 1.25rem;
+}
+.storefront:not(.staff-shell) .support-page .page-heading h1 {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+}
+.storefront:not(.staff-shell) .support-page .page-heading .eyebrow {
+  display: none;
+}
+.storefront:not(.staff-shell) .support-layout {
+  grid-template-columns: 17rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+  height: clamp(34rem, calc(100vh - 15rem), 50rem);
+  min-height: 0;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--header) 14%, transparent);
+  border-radius: 28px;
+  background: white;
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--header) 6%, transparent),
+    0 40px 80px -40px color-mix(in srgb, var(--header) 45%, transparent);
+}
+.storefront:not(.staff-shell) .support-sidebar,
+.storefront:not(.staff-shell) .support-panel {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.storefront:not(.staff-shell) .support-sidebar {
+  overflow-y: auto;
+  padding: 1.25rem 1rem;
+  background: color-mix(in srgb, var(--header) 5%, white);
+}
+.storefront:not(.staff-shell) .support-sidebar h2 {
+  margin: 0 0.5rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.storefront:not(.staff-shell) .support-sidebar > .button {
+  justify-content: flex-start;
+  min-height: 2.9rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--header);
+  font-size: 0.9rem;
+}
+.storefront:not(.staff-shell) .support-history {
+  display: block;
+}
+.storefront:not(.staff-shell) .support-history li + li {
+  margin-top: 0.2rem;
+}
+.storefront:not(.staff-shell) .support-history button {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.8rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+.storefront:not(.staff-shell) .support-history button:hover:not(:disabled),
+.storefront:not(.staff-shell) .support-history button.selected {
+  background: color-mix(in srgb, var(--header) 10%, white);
+}
+.storefront:not(.staff-shell) .support-history time {
+  font-size: 0.82rem;
+  font-weight: 550;
+}
+.storefront:not(.staff-shell) .support-history .case-badge {
+  padding: 0.1rem 0.5rem;
+  border: 0;
+  background: white;
+  font-size: 0.75rem;
+}
+.storefront:not(.staff-shell) .support-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  background: white;
+}
+.storefront:not(.staff-shell) .support-panel > .skeleton,
+.storefront:not(.staff-shell) .support-panel > .error-panel {
+  margin: 1.5rem;
+}
+.storefront:not(.staff-shell) .support-layout > .empty-panel {
+  align-self: center;
+}
+
+.storefront:not(.staff-shell) .chat-heading {
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--header) 10%, transparent);
+}
+.storefront:not(.staff-shell) .chat-heading > .chat-avatar {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.storefront:not(.staff-shell) .chat-heading p {
+  margin: 0;
+}
+.storefront:not(.staff-shell) .chat-heading .copy-action {
+  font-size: 0.82rem;
+}
+.storefront:not(.staff-shell) .chat-icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--header);
+  cursor: pointer;
+}
+.storefront:not(.staff-shell) .chat-icon-button:hover {
+  background: color-mix(in srgb, var(--header) 9%, white);
+}
+.storefront:not(.staff-shell) .support-panel .chat-avatar.assistant,
+.storefront:not(.staff-shell) .support-panel .chat-avatar.staff {
+  background: linear-gradient(135deg, var(--header-light), var(--header));
+  color: white;
+  box-shadow: none;
+}
+.storefront:not(.staff-shell) .support-panel > .quiet-button {
+  align-self: center;
+  margin: 0.8rem 0 0;
+}
+
+.storefront:not(.staff-shell) .support-conversation {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.storefront:not(.staff-shell) .support-conversation .notice {
+  margin: 0.9rem 1.5rem 0;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--header) 6%, white);
+  font-size: 0.82rem;
+}
+.storefront:not(.staff-shell) .support-conversation .chat-log {
+  max-height: none;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0;
+}
+.storefront:not(.staff-shell) .support-conversation .chat-log:focus-visible {
+  outline-offset: -4px;
+}
+.storefront:not(.staff-shell) .support-messages {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.storefront:not(.staff-shell) .chat-row {
+  margin-bottom: 1.6rem;
+}
+.storefront:not(.staff-shell) .chat-day::before,
+.storefront:not(.staff-shell) .chat-day::after {
+  border: 0;
+}
+.storefront:not(.staff-shell) .chat-bubble-line {
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.storefront:not(.staff-shell) .chat-row .support-message {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.storefront:not(.staff-shell) .support-message-meta {
+  justify-content: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.storefront:not(.staff-shell) .support-message-meta strong {
+  color: #22302a;
+}
+.storefront:not(.staff-shell) .support-message-content {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.storefront:not(.staff-shell) .chat-row.customer .chat-avatar {
+  display: none;
+}
+.storefront:not(.staff-shell) .chat-row.customer .support-message {
+  display: grid;
+  justify-items: end;
+  max-width: 80%;
+}
+.storefront:not(.staff-shell) .chat-row.customer .support-message-content {
+  padding: 0.7rem 1.15rem;
+  border-radius: 22px 22px 6px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--header-light) 75%, var(--header)),
+    var(--header) 75%
+  );
+  color: white;
+}
+.storefront:not(.staff-shell) .chat-bubble-line .chat-typing {
+  padding: 0.85rem 0;
+}
+.storefront:not(.staff-shell) .support-evidence {
+  margin: 0.8rem 0 0;
+  font-size: 0.82rem;
+}
+.storefront:not(.staff-shell) .support-evidence summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--header) 7%, white);
+  color: var(--header);
+  font-weight: 600;
+  cursor: pointer;
+}
+.storefront:not(.staff-shell) .support-evidence summary .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.storefront:not(.staff-shell) .chat-welcome {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 42rem;
+  margin: auto;
+  text-align: center;
+}
+.storefront:not(.staff-shell) .chat-welcome > .chat-avatar {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1.1rem;
+  border-radius: 22px;
+}
+.storefront:not(.staff-shell) .chat-welcome > .chat-avatar .icon {
+  width: 2rem;
+  height: 2rem;
+}
+.storefront:not(.staff-shell) .chat-greeting {
+  margin: 0 0 0.2rem;
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.storefront:not(.staff-shell) .chat-suggestions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  margin: 1.4rem 0 0;
+}
+.storefront:not(.staff-shell) .chat-suggestions button {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--header) 14%, transparent);
+  border-radius: 18px;
+  background: white;
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 550;
+  line-height: 1.35;
+  text-align: left;
+}
+.storefront:not(.staff-shell) .chat-suggestions button .icon {
+  color: var(--header-light);
+}
+.storefront:not(.staff-shell) .chat-suggestions button:hover:not(:disabled) {
+  border-color: var(--header-light);
+  background: color-mix(in srgb, var(--header) 4%, white);
+}
+
+.storefront:not(.staff-shell) .support-composer {
+  width: 100%;
+  max-width: 51rem;
+  margin: 0 auto;
+  padding: 0.4rem 1.5rem 1rem;
+  border: 0;
+}
+.storefront:not(.staff-shell) .chat-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--header) 45%, white);
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 10px 30px -14px
+    color-mix(in srgb, var(--header) 45%, transparent);
+}
+.storefront:not(.staff-shell) .chat-box:focus-within {
+  border-color: var(--header);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--header-light) 45%, white);
+}
+.storefront:not(.staff-shell) .chat-box textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  max-height: 10rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  resize: none;
+}
+/* The whole box shows the focus. */
+.storefront:not(.staff-shell) .chat-box textarea:focus-visible {
+  outline: 2px solid transparent;
+}
+.storefront:not(.staff-shell) .chat-send {
+  flex: none;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--header);
+}
+.storefront:not(.staff-shell) .chat-send .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 2;
+}
+.storefront:not(.staff-shell) .support-composer > p {
+  margin: 0.55rem 0.5rem 0;
+  font-size: 0.78rem;
+  text-align: center;
+}
+.storefront:not(.staff-shell) .support-closed {
+  margin: 0;
+  padding: 1.3rem 1.5rem;
+  text-align: center;
+}
+.storefront:not(.staff-shell) .support-mode {
+  max-width: 62rem;
+  min-height: 0;
+  margin: 1.2rem auto 0;
+  text-align: center;
+}
+.storefront:not(.staff-shell) .support-mode .notice {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 800px) {
+  .storefront:not(.staff-shell) .support-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: auto;
+  }
+  .storefront:not(.staff-shell) .support-sidebar {
+    padding: 0.9rem 1rem;
+  }
+  .storefront:not(.staff-shell) .support-history {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.4rem;
+  }
+  .storefront:not(.staff-shell) .support-history li {
+    flex: none;
+  }
+  .storefront:not(.staff-shell) .support-history button {
+    gap: 0.6rem;
+    width: auto;
+  }
+  .storefront:not(.staff-shell) .support-panel {
+    height: clamp(30rem, calc(100vh - 6rem), 46rem);
+  }
+}
+@media (max-width: 560px) {
+  .storefront:not(.staff-shell) .support-layout {
+    border-radius: 22px;
+  }
+  .storefront:not(.staff-shell) .chat-heading,
+  .storefront:not(.staff-shell) .support-conversation .chat-log,
+  .storefront:not(.staff-shell) .support-composer {
+    padding-inline: 1rem;
+  }
+  .storefront:not(.staff-shell) .chat-heading {
+    flex-wrap: wrap;
+  }
+  .storefront:not(.staff-shell) .chat-heading > div {
+    flex: 1 0 12rem;
+  }
+  .storefront:not(.staff-shell) .chat-heading > .case-badge,
+  .storefront:not(.staff-shell) .chat-row .chat-avatar {
+    display: none;
+  }
+  .storefront:not(.staff-shell) .chat-row.customer .support-message {
+    max-width: 90%;
+  }
+  .storefront:not(.staff-shell) .chat-suggestions {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .storefront:not(.staff-shell) .chat-suggestions button {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding: 0.85rem 1rem;
+  }
 }
 
 /* Staff desk: its own workspace, without the shop's menu */

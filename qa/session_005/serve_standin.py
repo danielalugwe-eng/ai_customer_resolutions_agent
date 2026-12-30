@@ -28,8 +28,17 @@ import uvicorn  # noqa: E402
 from retail.cli import set_manager_access  # noqa: E402
 from retail.errors import BusinessError  # noqa: E402
 from retail.schemas import LoginInput  # noqa: E402
+from retail.seed import seed_additions  # noqa: E402
 
 from qa.session_005.standin import move_order, provision_staff, standin_app  # noqa: E402
+
+
+def practice_shop(path: Path, inspector: bool, origins: list[str], *, all_products: bool):
+    """The stand-in shop with its first 18 products, or with all 26."""
+    app, engine = standin_app(path, inspector, origins)
+    if all_products:
+        seed_additions(engine)
+    return app, engine
 
 
 def add_staff(engine, slug: str, email: str, password: str | None) -> None:
@@ -84,6 +93,11 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--origin", action="append", default=[])
     parser.add_argument("--no-inspector", action="store_true")
+    parser.add_argument(
+        "--all-products",
+        action="store_true",
+        help="Show all 26 products. Without it, the 18 that the older browser tests expect.",
+    )
     parser.add_argument("--staff", action="append", default=[], metavar="SHOP:EMAIL")
     parser.add_argument(
         "--staff-password-env",
@@ -93,7 +107,12 @@ def main() -> None:
     args = parser.parse_args()
     origins = args.origin or ["http://127.0.0.1:5173", "http://localhost:5173"]
     with tempfile.TemporaryDirectory(prefix="standin-") as folder:
-        app, engine = standin_app(Path(folder) / "standin.db", not args.no_inspector, origins)
+        app, engine = practice_shop(
+            Path(folder) / "standin.db",
+            not args.no_inspector,
+            origins,
+            all_products=args.all_products,
+        )
         for item in args.staff:
             slug, email = item.split(":", 1)
             password = os.environ[args.staff_password_env] if args.staff_password_env else None

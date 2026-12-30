@@ -103,7 +103,7 @@ def view(
         "status": order.status,
         "policy_version": policy.version if policy else None,
         "rules": (
-            "Only this item is cancelled. Its price is refunded after the shop team checks it. "
+            "Only this item is cancelled. The shop team then checks the refund of its price. "
             "The rest of the order is not changed."
         ),
         "items": rows,

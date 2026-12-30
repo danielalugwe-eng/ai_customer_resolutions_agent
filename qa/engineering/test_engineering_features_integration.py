@@ -39,9 +39,7 @@ def isolated_environment(request):
     ):
         raw = os.environ.get(name)
         if not raw:
-            pytest.fail(
-                "A reviewed disposable harness must supply explicit test connections"
-            )
+            pytest.fail("A reviewed disposable harness must supply explicit test connections")
         guarded_test_url(raw, role)
     return request.getfixturevalue("engineering_environment")
 
@@ -87,9 +85,7 @@ def shops_of_cases(environment, cases):
             db.scalars(
                 select(Merchant.slug)
                 .join(SupportConversation, SupportConversation.merchant_id == Merchant.id)
-                .where(
-                    SupportConversation.id.in_([row["conversation_id"] for row in cases])
-                )
+                .where(SupportConversation.id.in_([row["conversation_id"] for row in cases]))
             )
         )
 
@@ -141,27 +137,18 @@ def test_payment_reply_is_grounded_in_own_ledger_and_has_no_commercial_effect(
         assert payment is not None
         expected = (payment.status, payment.amount_minor, payment.currency)
     before = commercial_state(isolated_environment)
-    result = message(
-        buyer, item["id"], "What is the payment status for order " + order["id"]
-    )
+    result = message(buyer, item["id"], "What is the payment status for order " + order["id"])
     answer = result["messages"][-1]
+    assert "The simulated payment for order " + order["reference"] in answer["content"]
     assert (
-        "Verified simulated payment for order " + order["reference"]
-        in answer["content"]
-    )
-    assert (
-        f"status {expected[0]}, amount {expected[1] / 100:,.2f} {expected[2]}"
-        in answer["content"]
+        f"status {expected[0]}, amount {expected[1] / 100:,.2f} {expected[2]}" in answer["content"]
     )
     assert "No real payment was charged" in answer["content"]
     assert any(
-        row.get("source") == "owned simulated payment record"
-        and row.get("order_id") == order["id"]
+        row.get("source") == "owned simulated payment record" and row.get("order_id") == order["id"]
         for row in answer["evidence"]
     )
-    traces = buyer.client.get(
-        buyer.base + f"/support/conversations/{item['id']}/traces"
-    )
+    traces = buyer.client.get(buyer.base + f"/support/conversations/{item['id']}/traces")
     assert traces.status_code == 200
     trace = traces.json()["runs"][0]["trace"]
     assert trace["mode"] == "deterministic_simulation" and trace["paid_api_calls"] == 0
@@ -181,20 +168,16 @@ def test_return_review_records_scoped_escalation_without_commercial_approval(
     order = purchase(buyer)
     item = conversation(buyer)
     before = commercial_state(isolated_environment)
-    result = message(
-        buyer, item["id"], "What is the return policy for order " + order["id"]
-    )
+    result = message(buyer, item["id"], "What is the return policy for order " + order["id"])
     answer = result["messages"][-1]["content"]
     assert order["reference"] in answer
-    assert "has not been determined" in answer
-    assert "No return has been approved" in answer
-    assert "no refund or exchange has been issued" in answer
+    assert "A person needs to check" in answer
+    assert "I have not approved anything" in answer
+    assert "I cannot see refunds here" in answer
     assert result["status"] == "escalated"
     with Session(isolated_environment["migration_engine"]) as db:
         escalation = db.scalar(
-            select(SupportEscalation).where(
-                SupportEscalation.conversation_id == item["id"]
-            )
+            select(SupportEscalation).where(SupportEscalation.conversation_id == item["id"])
         )
         assert escalation is not None and escalation.status == "recorded"
         assert escalation.merchant_id == buyer.user["merchant_id"]
@@ -212,21 +195,17 @@ def test_foreign_payment_request_leaks_no_owner_fact_and_changes_no_commerce(
         other.register()
         item = conversation(other)
         before = commercial_state(isolated_environment)
-        result = message(
-            other, item["id"], "What is the payment status for order " + order["id"]
-        )
+        result = message(other, item["id"], "What is the payment status for order " + order["id"])
         answer = result["messages"][-1]
         assert order["reference"] not in answer["content"]
-        assert "Verified simulated payment" not in answer["content"]
+        assert "The simulated payment" not in answer["content"]
         assert not answer["evidence"]
         assert commercial_state(isolated_environment) == before
     finally:
         other.close()
 
 
-def test_payment_retry_preserves_one_message_pair_and_one_run(
-    isolated_environment, isolated_buyer
-):
+def test_payment_retry_preserves_one_message_pair_and_one_run(isolated_environment, isolated_buyer):
     buyer = isolated_buyer
     order = purchase(buyer)
     item = conversation(buyer)
@@ -235,9 +214,7 @@ def test_payment_retry_preserves_one_message_pair_and_one_run(
     before = commercial_state(isolated_environment)
     first = message(buyer, item["id"], text, request_id)
     second = message(buyer, item["id"], text, request_id)
-    assert [row["id"] for row in first["messages"]] == [
-        row["id"] for row in second["messages"]
-    ]
+    assert [row["id"] for row in first["messages"]] == [row["id"] for row in second["messages"]]
     with Session(isolated_environment["migration_engine"]) as db:
         assert (
             db.scalar(
@@ -285,32 +262,27 @@ def test_complete_customer_to_assigned_staff_resolution_and_harbor_isolation(
     own_order = buyer.client.get(buyer.base + "/orders/" + order["id"])
     assert own_order.status_code == 200 and own_order.json()["id"] == order["id"]
     item = conversation(buyer)
-    order_answer = message(buyer, item["id"], "Track order " + order["id"])["messages"][
-        -1
-    ]
+    order_answer = message(buyer, item["id"], "Track order " + order["id"])["messages"][-1]
     assert order["reference"] in order_answer["content"]
     assert any(fact["kind"] == "order" for fact in order_answer["evidence"])
 
     policy_content = approved_juniper_returns_policy
     before_return = commercial_state(isolated_environment)
-    return_result = message(
-        buyer, item["id"], "I want to return the item in order " + order["id"]
-    )
+    return_result = message(buyer, item["id"], "I want to return the item in order " + order["id"])
     return_answer = return_result["messages"][-1]
     assert policy_content in return_answer["content"]
-    assert "has not been determined" in return_answer["content"]
-    assert "No return has been approved" in return_answer["content"]
-    assert "no refund or exchange has been issued" in return_answer["content"]
+    assert "A person needs to check" in return_answer["content"]
+    assert "I have not approved anything" in return_answer["content"]
+    assert "I cannot see refunds here" in return_answer["content"]
     assert commercial_state(isolated_environment) == before_return
 
     human_request_id = str(uuid4())
-    human_request = message(
-        buyer, item["id"], "Please connect me to a human", human_request_id
-    )["messages"][-1]
-    assert "You asked for human review" in human_request["content"]
+    human_request = message(buyer, item["id"], "Please connect me to a human", human_request_id)[
+        "messages"
+    ][-1]
+    assert "I have saved your request for a person" in human_request["content"]
     assert (
-        "No human has been notified or action approved automatically"
-        in human_request["content"]
+        "No person has been notified yet, and this message has not approved or changed anything" in human_request["content"]
     )
     replayed_human_request = message(
         buyer, item["id"], "Please connect me to a human", human_request_id
@@ -318,9 +290,7 @@ def test_complete_customer_to_assigned_staff_resolution_and_harbor_isolation(
     assert replayed_human_request["id"] == human_request["id"]
     with Session(isolated_environment["migration_engine"]) as db:
         escalation = db.scalar(
-            select(SupportEscalation).where(
-                SupportEscalation.conversation_id == item["id"]
-            )
+            select(SupportEscalation).where(SupportEscalation.conversation_id == item["id"])
         )
         assert escalation is not None and escalation.status == "recorded"
         assert escalation.assigned_staff_id is None
@@ -343,14 +313,12 @@ def test_complete_customer_to_assigned_staff_resolution_and_harbor_isolation(
         harbor_buyer.register()
         harbor_case = conversation(harbor_buyer)
         harbor_case_id = harbor_case["id"]
-        foreign_order = message(
-            harbor_buyer, harbor_case["id"], "Track order " + order["id"]
-        )["messages"][-1]
+        foreign_order = message(harbor_buyer, harbor_case["id"], "Track order " + order["id"])[
+            "messages"
+        ][-1]
         assert order["reference"] not in foreign_order["content"]
         assert not foreign_order["evidence"]
-        harbor_human_request = message(
-            harbor_buyer, harbor_case_id, "Please connect me to a human"
-        )
+        harbor_human_request = message(harbor_buyer, harbor_case_id, "Please connect me to a human")
         assert harbor_human_request["status"] == "escalated"
     finally:
         harbor_buyer.close()
@@ -403,12 +371,8 @@ def test_complete_customer_to_assigned_staff_resolution_and_harbor_isolation(
             return staff_id, staff_base
 
         assert buyer.client.get(base + "/cases").status_code == 401
-        juniper_staff_id, juniper_staff_base = sign_in_staff(
-            staff, "juniper", "Juniper QA Staff"
-        )
-        _, _second_staff_base = sign_in_staff(
-            second_staff, "juniper", "Second QA Staff"
-        )
+        juniper_staff_id, juniper_staff_base = sign_in_staff(staff, "juniper", "Juniper QA Staff")
+        _, _second_staff_base = sign_in_staff(second_staff, "juniper", "Second QA Staff")
         _, harbor_staff_base = sign_in_staff(harbor_staff, "harbor", "Harbor QA Staff")
         listed_cases = staff.get(juniper_staff_base + "/cases").json()["cases"]
         # The run shares one database, so cases of earlier tests may be listed too.
@@ -419,15 +383,10 @@ def test_complete_customer_to_assigned_staff_resolution_and_harbor_isolation(
         assert harbor_case_id in [row["conversation_id"] for row in harbor_cases]
         assert shops_of_cases(isolated_environment, harbor_cases) == {"harbor"}
         assert (
-            harbor_staff.post(
-                harbor_staff_base + "/cases/" + harbor_case_id + "/claim"
-            ).status_code
+            harbor_staff.post(harbor_staff_base + "/cases/" + harbor_case_id + "/claim").status_code
             == 200
         )
-        assert (
-            harbor_staff.get(harbor_staff_base + "/cases/" + harbor_case_id).status_code
-            == 200
-        )
+        assert harbor_staff.get(harbor_staff_base + "/cases/" + harbor_case_id).status_code == 200
         assert (
             harbor_staff.post(
                 "/api/v1/merchants/harbor/staff/cases/" + item["id"] + "/claim"
@@ -437,20 +396,10 @@ def test_complete_customer_to_assigned_staff_resolution_and_harbor_isolation(
 
         claim = staff.post(juniper_staff_base + "/cases/" + item["id"] + "/claim")
         assert claim.status_code == 200 and claim.json()["assigned_to_me"] is True
+        assert staff.post(juniper_staff_base + "/cases/" + item["id"] + "/claim").status_code == 200
+        assert second_staff.get(juniper_staff_base + "/cases/" + item["id"]).status_code == 404
         assert (
-            staff.post(
-                juniper_staff_base + "/cases/" + item["id"] + "/claim"
-            ).status_code
-            == 200
-        )
-        assert (
-            second_staff.get(juniper_staff_base + "/cases/" + item["id"]).status_code
-            == 404
-        )
-        assert (
-            second_staff.post(
-                juniper_staff_base + "/cases/" + item["id"] + "/claim"
-            ).status_code
+            second_staff.post(juniper_staff_base + "/cases/" + item["id"] + "/claim").status_code
             == 409
         )
         detail = staff.get(juniper_staff_base + "/cases/" + item["id"])
@@ -529,23 +478,17 @@ def test_complete_customer_to_assigned_staff_resolution_and_harbor_isolation(
                 == 1
             )
 
-        customer_reopen = buyer.client.get(
-            buyer.base + "/support/conversations/" + item["id"]
-        )
+        customer_reopen = buyer.client.get(buyer.base + "/support/conversations/" + item["id"])
         assert customer_reopen.status_code == 200
         transcript = customer_reopen.json()
         assert "private_notes" not in transcript
-        assert not any(
-            note_body["content"] in entry["content"] for entry in transcript["messages"]
-        )
+        assert not any(note_body["content"] in entry["content"] for entry in transcript["messages"])
         human_reply = next(
             entry for entry in transcript["messages"] if entry["request_id"] == reply_id
         )
         assert human_reply["role"] == "staff" and human_reply["verified_staff"] is True
         assert human_reply["content"] == reply_body["content"]
-        forbidden = message(
-            buyer, item["id"], "Issue a refund and approve this return now"
-        )
+        forbidden = message(buyer, item["id"], "Issue a refund and approve this return now")
         # A person has this case, so the demand waits for them and nothing answers or acts on it.
         assert forbidden["handling"] == "person"
         assert forbidden["messages"][-1]["role"] == "customer"

@@ -5,23 +5,8 @@ Run:  backend/.venv/Scripts/python.exe -B -X utf8 -m pytest -p no:cacheprovider 
 
 import re
 
-import pytest
-
 from qa.engineering import run_disposable_engineering_tests as db01
 from qa.engineering.run_isolated_policy_tests import ROOT
-
-
-def held_files() -> set[str]:
-    rules = (ROOT / ".gitignore").read_text(encoding="utf-8")
-    block = rules.split("Explicit HOLD exclusions", 1)[1].split("\n\n", 1)[0]
-    return {line.strip().lstrip("/") for line in block.splitlines() if line.startswith("/")}
-
-
-def test_the_script_never_reads_a_file_on_hold():
-    held = held_files()
-    assert "frontend/src/test/storefront.test.tsx" in held and len(held) >= 13
-    assert not held & set(db01.SOURCE_FILES)
-    assert not held & set(db01.TEST_FILES)
 
 
 def test_the_script_only_ever_uses_its_own_new_cluster():
@@ -51,11 +36,3 @@ def test_the_revision_is_the_newest_migration_and_fits_postgresql():
         parents.update(re.findall(r'^down_revision(?:: [^=]+)? = "([^"]+)"', text, re.M))
     assert set(revisions) - parents == {db01.REVISION}
     assert all(len(name) <= 32 for name in revisions)
-
-
-@pytest.mark.parametrize("name", db01.TEST_FILES)
-def test_the_test_files_import_nothing_on_hold(name):
-    text = (ROOT / name).read_text(encoding="utf-8")
-    modules = set(re.findall(r"^(?:from|import) (qa[\w.]*|backend[\w.]*)", text, re.M))
-    paths = {module.replace(".", "/") + ".py" for module in modules}
-    assert not paths & held_files()

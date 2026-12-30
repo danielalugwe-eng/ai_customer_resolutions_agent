@@ -299,8 +299,7 @@ function Header() {
   return (
     <>
       <div className="announcement">
-        A fictional store, a real learning journey. Payments are always
-        simulated.
+        A fictional store. Payments are always simulated.
       </div>
       <header className="site-header">
         <div className="container header-inner">

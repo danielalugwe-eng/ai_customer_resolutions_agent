@@ -266,7 +266,7 @@ try {
   await chat.setViewportSize({ width: 390, height: 844 });
   await chat.getByRole("textbox", { name: "Your message" }).fill("Hello");
   await chat.getByRole("button", { name: "Send message", exact: true }).click();
-  await chat.getByText("I can investigate your orders").last().waitFor();
+  await chat.getByText("I can check your orders").last().waitFor();
   const overflow = await chat.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

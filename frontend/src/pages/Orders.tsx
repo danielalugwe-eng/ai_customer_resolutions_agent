@@ -313,7 +313,6 @@ export function OrderDetailsPage() {
                       />{' '}
                       each
                     </p>
-                    <p className="small muted">SKU: {item.sku}</p>
                     {item.cancelled_at && <p>Cancelled</p>}
                     {item.returned_at && <p>Return approved</p>}
                   </div>

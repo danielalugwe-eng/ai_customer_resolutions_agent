@@ -12,6 +12,7 @@ import {
   withUnsaved,
 } from '../chat';
 import {
+  CopyButton,
   EmptyState,
   ErrorState,
   humanize,
@@ -19,6 +20,8 @@ import {
   PageHeading,
   Skeleton,
 } from '../components';
+import { Icon } from '../icons';
+import type { IconName } from '../icons';
 import { useShop } from '../shop';
 import { ItemCancellation } from './ItemCancellation';
 import { ItemReturn } from './ItemReturn';
@@ -30,10 +33,10 @@ import type {
   SupportMessage,
 } from '../types';
 
-const SUGGESTIONS = [
-  'Where is my order?',
-  'What is the returns policy?',
-  'I want to speak to a human',
+const SUGGESTIONS: { question: string; icon: IconName }[] = [
+  { question: 'Where is my order?', icon: 'box' },
+  { question: 'What is the returns policy?', icon: 'refund' },
+  { question: 'I want to speak to a human', icon: 'staff' },
 ];
 
 // What writes the automated answers. It never claims more than the server reports.
@@ -97,7 +100,10 @@ function Message({
     >
       {message.evidence.length > 0 && (
         <details className="support-evidence">
-          <summary>Evidence for this reply</summary>
+          <summary>
+            <Icon name="shield" />
+            Evidence for this reply
+          </summary>
           <ul>
             {message.evidence.map((item, index) => (
               <li key={`${item.kind}-${item.reference}-${index}`}>
@@ -129,13 +135,9 @@ function Message({
         ) : (
           <ItemReturn orderId={offer.order_id} currency={offer.currency} />
         ))}
-      <small className="muted">
-        {!isUnsaved(message)
-          ? `Message reference: ${message.reference}`
-          : sending
-            ? 'Sending…'
-            : 'Not confirmed yet'}
-      </small>
+      {isUnsaved(message) && (
+        <small>{sending ? 'Sending…' : 'Not confirmed yet'}</small>
+      )}
     </ChatMessage>
   );
 }
@@ -426,16 +428,22 @@ function SupportThread({
               ? 'A colleague of the shop reads and answers here.'
               : WRITES[conversation.execution_mode]}
           </p>
-          <h2>{conversation.reference}</h2>
-          <p className="small muted">{humanize(conversation.status)}</p>
+          <h2 className="sr-only">{conversation.reference}</h2>
         </div>
-        <button className="quiet-button" onClick={refresh} disabled={pending}>
-          Refresh conversation
+        <span className={`case-badge ${conversation.status}`}>
+          {humanize(conversation.status)}
+        </span>
+        <CopyButton text={conversation.reference} label="Copy chat reference" />
+        <button
+          className="chat-icon-button"
+          title="Refresh conversation"
+          onClick={refresh}
+          disabled={pending}
+        >
+          <Icon name="refund" />
+          <span className="sr-only">Refresh conversation</span>
         </button>
       </div>
-      <p className="small muted">
-        Recent messages load in pages of up to {conversation.history_limit}.
-      </p>
       {conversation.has_older_messages && (
         <button
           className="quiet-button"
@@ -497,7 +505,37 @@ function SupportThread({
               )}
             </ol>
           ) : (
-            <p className="muted">What can we help you investigate today?</p>
+            <div className="chat-welcome">
+              <ChatAvatar role="assistant" />
+              <p className="chat-greeting">
+                Hi
+                {user?.display_name
+                  ? ` ${user.display_name.split(' ')[0]}`
+                  : ''}
+                , good to see you.
+              </p>
+              <p className="muted">What can we help you investigate today?</p>
+              <div
+                className="chat-suggestions"
+                role="group"
+                aria-label="Example questions"
+              >
+                {SUGGESTIONS.map(({ question, icon }) => (
+                  <button
+                    type="button"
+                    key={question}
+                    disabled={pending || attempt !== null}
+                    onClick={() => {
+                      setDraft(question);
+                      composer.current?.focus();
+                    }}
+                  >
+                    <Icon name={icon} />
+                    {question}
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
         </ChatLog>
       </div>
@@ -519,44 +557,42 @@ function SupportThread({
           aria-busy={pending}
           onSubmit={send}
         >
-          {messages.length === 0 && (
-            <div
-              className="chat-suggestions"
-              role="group"
-              aria-label="Example questions"
+          <label className="sr-only" htmlFor="support-message">
+            Your message
+          </label>
+          <div className="chat-box">
+            <textarea
+              id="support-message"
+              ref={composer}
+              value={sending ? '' : draft}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && (event.ctrlKey || event.metaKey))
+                  event.currentTarget.form?.requestSubmit();
+              }}
+              rows={1}
+              placeholder="Ask about an order or a policy"
+              maxLength={2000}
+              required
+              readOnly={attempt !== null}
+              disabled={pending}
+              aria-describedby="support-message-help"
+            />
+            <button
+              className="button chat-send"
+              type="submit"
+              disabled={pending || !draft.trim()}
             >
-              {SUGGESTIONS.map((suggestion) => (
-                <button
-                  type="button"
-                  key={suggestion}
-                  disabled={pending || attempt !== null}
-                  onClick={() => {
-                    setDraft(suggestion);
-                    composer.current?.focus();
-                  }}
-                >
-                  {suggestion}
-                </button>
-              ))}
-            </div>
-          )}
-          <label htmlFor="support-message">Your message</label>
-          <textarea
-            id="support-message"
-            ref={composer}
-            value={sending ? '' : draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' && (event.ctrlKey || event.metaKey))
-                event.currentTarget.form?.requestSubmit();
-            }}
-            rows={4}
-            maxLength={2000}
-            required
-            readOnly={attempt !== null}
-            disabled={pending}
-            aria-describedby="support-message-help"
-          />
+              <Icon name="up" />
+              <span className={attempt && !pending ? '' : 'sr-only'}>
+                {pending
+                  ? 'Checking your request…'
+                  : attempt
+                    ? 'Retry same message'
+                    : 'Send message'}
+              </span>
+            </button>
+          </div>
           <p id="support-message-help" className="small muted">
             Use fictional details, up to 2,000 characters. Do not send passwords
             or card numbers. Ctrl and Enter together send the message.
@@ -568,17 +604,6 @@ function SupportThread({
               stays locked until the outcome is known.
             </p>
           )}
-          <button
-            className="button"
-            type="submit"
-            disabled={pending || !draft.trim()}
-          >
-            {pending
-              ? 'Checking your request…'
-              : attempt
-                ? 'Retry same message'
-                : 'Send message'}
-          </button>
         </form>
       )}
     </section>
@@ -689,29 +714,13 @@ function SupportWorkspace() {
   }
 
   return (
-    <section className="container section-space">
+    <section className="container section-space support-page">
       <PageHeading
         eyebrow="A little help, kept in one place"
         title="Customer support."
       >
         <p>Questions and conversation history for {merchant.name}.</p>
       </PageHeading>
-      <div className="support-mode">
-        <Notice>
-          {executionMode === 'deterministic_simulation'
-            ? 'Simulated support: replies follow a deterministic workflow. No live AI model is connected. '
-            : executionMode === 'ollama_local'
-              ? 'Local Ollama is configured to interpret questions. Verified backend records determine the reply; a model may be unavailable. '
-              : executionMode === 'openai_disabled'
-                ? 'Online model inference is disabled. No paid model is connected. '
-                : executionMode === 'openai_mock'
-                  ? 'Test-only model responses are mocked. No live cloud model is connected. '
-                  : 'Finding the configured support mode. '}
-          This chat can investigate orders and approved policies. It can offer
-          to cancel or return one item, and nothing changes until you confirm
-          it. It cannot take payments or send refunds.
-        </Notice>
-      </div>
       {actionError && <ErrorState message={actionError} />}
       <div className="support-layout">
         <aside
@@ -719,7 +728,6 @@ function SupportWorkspace() {
           aria-label="Conversation history"
         >
           <h2>Your conversations</h2>
-          <p className="small muted">Your most recent saved conversations.</p>
           <button
             className="button"
             onClick={start}
@@ -727,6 +735,7 @@ function SupportWorkspace() {
               starting || locked || loadingOlder || conversations === null
             }
           >
+            <Icon name="plus" />
             {starting ? 'Starting…' : 'Start a conversation'}
           </button>
           {error ? (
@@ -752,7 +761,7 @@ function SupportWorkspace() {
                     onClick={() => setConversationId(item.id)}
                     disabled={starting || locked}
                   >
-                    <strong title={item.reference}>{item.reference}</strong>
+                    <span className="sr-only">{item.reference}</span>
                     <span className={`case-badge ${item.status}`}>
                       {humanize(item.status)}
                     </span>
@@ -797,6 +806,22 @@ function SupportWorkspace() {
             <p>Start a conversation to ask about an order or a store policy.</p>
           </EmptyState>
         )}
+      </div>
+      <div className="support-mode">
+        <Notice>
+          {executionMode === 'deterministic_simulation'
+            ? 'Simulated support: replies follow a deterministic workflow. No live AI model is connected. '
+            : executionMode === 'ollama_local'
+              ? 'Local Ollama is configured to interpret questions. Verified backend records determine the reply; a model may be unavailable. '
+              : executionMode === 'openai_disabled'
+                ? 'Online model inference is disabled. No paid model is connected. '
+                : executionMode === 'openai_mock'
+                  ? 'Test-only model responses are mocked. No live cloud model is connected. '
+                  : 'Finding the configured support mode. '}
+          This chat can investigate orders and approved policies. It can offer
+          to cancel or return one item, and nothing changes until you confirm
+          it. It cannot take payments or send refunds.
+        </Notice>
       </div>
     </section>
   );

@@ -88,8 +88,8 @@ def tell_item_cancelled(db: Session, order: Order, item: OrderItem) -> None:
         "item_cancelled",
         item.id,
         "An item was cancelled",
-        f"We cancelled {item.product_name} from order {order.reference}. Its price, {amount},"
-        " will be refunded after the shop team checks it.",
+        f"We cancelled {item.product_name} from order {order.reference}. The shop team checks"
+        f" the refund of its price, {amount}, and sends you a message with the decision.",
         order_id=order.id,
     )
 
@@ -104,8 +104,9 @@ def tell_item_returned(db: Session, order: Order, item: OrderItem) -> None:
         "return_approved",
         item.id,
         "Your return was approved",
-        f"We approved the return of {item.product_name} from order {order.reference}. Its price,"
-        f" {amount}, will be refunded after the shop team checks the item and approves the refund.",
+        f"We approved the return of {item.product_name} from order {order.reference}. The shop"
+        f" team checks the item and the refund of its price, {amount}, and sends you a message with"
+        " the decision.",
         order_id=order.id,
     )
 

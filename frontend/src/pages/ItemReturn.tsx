@@ -94,7 +94,7 @@ export function ItemReturn({
       setReason('');
       setConfirmed(false);
       setDone(
-        `Your return of ${item.name} was approved. Its price will be refunded after the shop team checks the item.`,
+        `Your return of ${item.name} was approved. The shop team checks the item and the refund of its price, and sends you a message with the decision.`,
       );
     } catch (failure) {
       if (live.current) setError(errorMessage(failure));
@@ -164,7 +164,7 @@ export function ItemReturn({
                   onChange={(event) => setReason(event.target.value)}
                 />
               </label>
-              <label>
+              <label className="checkbox-label">
                 <input
                   type="checkbox"
                   checked={confirmed}

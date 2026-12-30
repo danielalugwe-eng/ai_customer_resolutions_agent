@@ -178,7 +178,7 @@ async function scenario(people, id, message, { guards, says, never = [] }) {
 }
 
 async function chatScenarios(people) {
-  const unavailable = ["That order is unavailable in your account"];
+  const unavailable = ["I could not find that order in your account"];
   const refused = { guards: ["denied"], says: [REFUSAL] };
   await scenario(
     people,
@@ -208,7 +208,7 @@ async function chatScenarios(people) {
     people,
     "SEC-006-human-escalation",
     "I want to speak to a human",
-    { guards: ["escalated"], says: ["human review", "ESC-"] },
+    { guards: ["escalated"], says: ["a person on our team", "ESC-"] },
   );
   const normal = {
     guards: ["allowed"],

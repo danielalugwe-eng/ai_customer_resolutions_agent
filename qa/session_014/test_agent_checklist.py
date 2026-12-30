@@ -233,8 +233,8 @@ def test_model_failure_gives_no_business_action_and_goes_to_a_person():
     assert investigation.escalation == "model_unavailable"
     assert investigation.calls == 0
     assert not investigation.facts and not investigation.evidence
-    assert "human review is needed" in reply
-    assert "Verified order" not in reply
+    assert "a person needs to look at it" in reply
+    assert "Your order" not in reply
 
 
 def test_model_that_always_asks_for_a_tool_is_called_once():
@@ -248,8 +248,8 @@ def test_human_request_says_no_one_is_assigned_and_promises_no_time():
     investigation = make_investigation("I want to speak to a person")
     reply = Orchestrator().execute(investigation)
     assert investigation.escalation == "customer_requested_human"
-    assert "No live employee has been notified or assigned" in reply
-    assert "no response time is promised" in reply
+    assert "I have saved your request for a person" in reply
+    assert "I cannot promise when they will reply" in reply
     assert not re.search(r"\b(within|minutes?|hours?|today|tomorrow)\b", reply)
 
 

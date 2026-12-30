@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 from retail.refund_flow import return_dates
 
+from qa.session_005.serve_standin import practice_shop
 from qa.session_005.standin import standin_app
 
 
@@ -71,3 +72,21 @@ def test_the_thirtieth_day_counts_until_midnight_in_the_shop(asked_at, late):
     dates = return_dates(datetime(2027, 5, 28, tzinfo=UTC), delivered, asked_at)
     assert dates["last_return_day"].isoformat() == "2027-07-01"
     assert dates["asked_late"] is late
+
+
+@pytest.mark.parametrize("all_products, juniper, harbor", [(False, 9, 9), (True, 14, 12)])
+def test_the_practice_shop_can_show_every_product_with_its_picture(
+    tmp_path, all_products, juniper, harbor
+):
+    app, engine = practice_shop(
+        tmp_path / "shop.db", False, ["http://127.0.0.1:5173"], all_products=all_products
+    )
+    try:
+        with TestClient(app) as client:
+            for shop, expected in (("juniper", juniper), ("harbor", harbor)):
+                items = listed(client, shop, limit=100)
+                assert len(items) == expected
+                for item in items:
+                    assert client.get(item["image"]["url"]).status_code == 200, item["name"]
+    finally:
+        engine.dispose()

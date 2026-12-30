@@ -144,7 +144,7 @@ def test_no_form_is_offered_when_the_rules_allow_no_item(standin):  # noqa: F811
     reply = chat["messages"][-1]
     assert offers(reply) == []
     assert "has not been delivered yet" in reply["content"]
-    assert "No return has been approved" in reply["content"]
+    assert "I have not approved anything" in reply["content"]
     assert chat["status"] == "escalated"
 
 
@@ -154,7 +154,7 @@ def test_a_refused_return_with_no_order_named_stays_inside_the_tool_limit(standi
     shopper, *_ = placed_order(app, engine)
     _, chat = ask(shopper, "I want to return an item")
     assert chat["status"] == "escalated"
-    assert "Review request" in chat["messages"][-1]["content"]
+    assert "Your reference is ESC-" in chat["messages"][-1]["content"]
 
 
 def test_a_return_with_no_clear_order_goes_to_staff_and_can_go_on(standin):  # noqa: F811
@@ -206,7 +206,7 @@ def test_another_customers_order_is_never_shown(standin):  # noqa: F811
     _, chat = ask(stranger, f"Cancel one item from {order_id}")
     reply = chat["messages"][-1]
     assert offers(reply) == []
-    assert "unavailable in your account" in reply["content"]
+    assert "could not find that order in your account" in reply["content"]
 
 
 def test_the_model_is_not_asked_about_a_one_item_request(standin):  # noqa: F811

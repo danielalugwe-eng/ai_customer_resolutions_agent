@@ -19,7 +19,7 @@ import psycopg
 from psycopg import sql
 from sqlalchemy.engine import URL
 
-ROOT = Path(r"E:\ai_customer_resolutions")
+ROOT = Path(__file__).resolve().parents[2]
 RUN_ID = "a207b953de464d00b09e27e6c650975c"
 RUN = ROOT / "qa/engineering/temporary_runs" / ("wp2_pg_" + RUN_ID)
 PRIVATE = RUN / "private"

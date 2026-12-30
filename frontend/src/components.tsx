@@ -33,8 +33,17 @@ export function humanize(value: string) {
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
+/** What a customer chooses between. A single item and a pair need no count. */
 export function attributesLabel(attributes: Record<string, string | number>) {
   return Object.entries(attributes)
+    .filter(
+      ([name, value]) =>
+        name !== 'sale_unit' &&
+        !(
+          name === 'pieces_per_sale_unit' &&
+          (value === 1 || attributes.sale_unit === 'pair')
+        ),
+    )
     .map(([name, value]) => `${humanize(name)}: ${value}`)
     .join(' · ');
 }
@@ -44,12 +53,15 @@ export function ProductVisual({
   name,
   className = '',
   eager = false,
+  labelled = true,
 }: {
   image: ProductImage;
   name: string;
   className?: string;
   /** For the main picture of a page, which is always in view. */
   eager?: boolean;
+  /** Without a label, the page itself must say that its pictures are AI-generated. */
+  labelled?: boolean;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const reviewCandidate = image.status === 'review_candidate';
@@ -82,7 +94,7 @@ export function ProductVisual({
           loading={eager ? 'eager' : 'lazy'}
           onError={() => setFailedUrl(image.url)}
         />
-        {disclosure}
+        {(labelled || reviewCandidate) && disclosure}
       </div>
     );
   }
@@ -147,7 +159,12 @@ export function ProductCard({
         state={{ preview }}
         className="product-card-link"
       >
-        <MovingProductVisual productId={product.id} image={image} name={name} />
+        <MovingProductVisual
+          productId={product.id}
+          image={image}
+          name={name}
+          labelled={false}
+        />
         <div className="product-card-copy">
           <p className="eyebrow">{humanize(product.category)}</p>
           <h3>{product.name}</h3>
@@ -299,7 +316,7 @@ export function VariantSelector({
               disabled={variant.available_quantity === 0}
             />
             <span>
-              {attributesLabel(variant.attributes) || variant.sku}
+              {attributesLabel(variant.attributes) || 'Standard'}
               {variant.available_quantity === 0 && ' · sold out'}
             </span>
           </label>

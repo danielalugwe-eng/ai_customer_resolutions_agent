@@ -34,6 +34,12 @@ const SIZES = {
   phone: { width: 390, height: 844 },
 };
 const results = [];
+/** Stock codes are for the shop's own records, not for customers. */
+const stockCodes = (page) =>
+  page.evaluate(() =>
+    /\bSKU\b|\b(?:DEMO|ADD)-[A-Z0-9]+-[A-Z0-9-]+/.test(document.body.innerText) ? ["shows a stock code"] : [],
+  );
+
 function check(name, problems) {
   results.push({ name, ok: problems.length === 0, problems });
   if (problems.length) console.log(`FAIL ${name}: ${problems.join("; ")}`);
@@ -132,7 +138,10 @@ try {
         scrollTo(0, 0);
       });
       await page.waitForLoadState("networkidle");
-      check(`${name} ${size}`, await page.evaluate(faults));
+      check(`${name} ${size}`, [
+        ...(await page.evaluate(faults)),
+        ...(name.startsWith("staff") ? [] : await stockCodes(page)),
+      ]);
       await page.screenshot({ path: resolve(evidence, `${name}_${size}.png`), fullPage: true });
     }
     await page.setViewportSize(SIZES.desktop);
@@ -189,7 +198,7 @@ try {
   await go(shopper, "/juniper/orders");
   await look(shopper, "orders");
   await shopper.getByRole("link", { name: /JUNIPER-/ }).first().click();
-  await shopper.waitForLoadState("networkidle");
+  await shopper.getByRole("heading", { level: 1, name: /JUNIPER-/ }).waitFor();
   await look(shopper, "order");
   await go(shopper, "/juniper/account");
   await look(shopper, "account");
@@ -198,6 +207,8 @@ try {
   await go(shopper, "/juniper/support");
   await look(shopper, "support_empty");
   await button(shopper, "Start a conversation").first().click();
+  await shopper.getByText("What can we help you investigate today?").waitFor();
+  await look(shopper, "support_new");
   for (const text of ["Where is my order?", "I want to speak to a human"]) {
     await shopper.getByLabel("Your message").fill(text);
     await button(shopper, "Send message").click();

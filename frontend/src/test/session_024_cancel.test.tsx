@@ -83,8 +83,10 @@ describe('Cancel one item', () => {
       { confirmed: true },
     );
     expect(
-      await screen.findByText(/Harbor Headphones was cancelled/),
+      await screen.findByText(/Harbor Headphones was cancelled.*the decision/),
     ).toBeTruthy();
+    // A Manager can still refuse, so the page must not promise the money.
+    expect(screen.queryByText(/will be refunded/)).toBeNull();
   });
 
   it('shows why an item cannot be cancelled instead of a button', async () => {

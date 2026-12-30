@@ -389,7 +389,7 @@ async function chatScenarios() {
       await shot(panel(buyer), "review_requested");
       const after = await send(buyer, "Where is my order?");
       await shot(panel(buyer), "next_answer");
-      const lines = (text) => text.split("Review request ESC-").length - 1;
+      const lines = (text) => text.split("Your reference is ESC-").length - 1;
       check(
         "Review lines: none, one, none",
         lines(before) === 0 && lines(asked) === 1 && lines(after) === 0,

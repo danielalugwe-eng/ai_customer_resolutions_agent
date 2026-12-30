@@ -37,3 +37,7 @@ frontend/playwright-report/
 # Local run output
 qa/runs/
 evaluation/private/
+
+# Temporary test databases and browser pictures
+qa/engineering/temporary_runs/
+/evidence/

@@ -117,8 +117,8 @@ def test_owned_lookup_shipping_and_missing_delivery(buyer):
     answer = detail["messages"][-1]
     assert order["reference"] in answer["content"]
     assert "processing" in answer["content"]
-    assert "DEMO-0-4-EU42" in answer["content"]
-    assert "No guaranteed delivery date" in answer["content"]
+    assert "size: EU42" in answer["content"]
+    assert "I do not have a confirmed delivery date" in answer["content"]
     assert any(
         e["kind"] == "order" and e["reference"] == order["reference"] for e in answer["evidence"]
     )
@@ -127,7 +127,7 @@ def test_owned_lookup_shipping_and_missing_delivery(buyer):
 def test_missing_order_is_not_invented(buyer):
     item = conversation(buyer)
     answer = message(buyer, item["id"], "Track order " + str(uuid4()))["messages"][-1]
-    assert "unavailable" in answer["content"]
+    assert "could not find that order" in answer["content"]
     assert not answer["evidence"]
 
 
@@ -189,7 +189,7 @@ def test_actual_receipt_reference_selects_the_requested_owned_order(buyer):
     first, second = purchase(buyer), purchase(buyer)
     item = conversation(buyer)
     answer = message(buyer, item["id"], first["reference"])["messages"][-1]
-    assert "Verified order " + first["reference"] in answer["content"]
+    assert "Your order " + first["reference"] in answer["content"]
     assert second["reference"] not in answer["content"]
     assert any(
         e["kind"] == "order" and e["reference"] == first["reference"] for e in answer["evidence"]
@@ -222,8 +222,8 @@ def test_missing_draft_future_expired_policies_are_not_authority(buyer, policies
         -1
     ]
     assert marker not in answer["content"]
-    assert "owner confirmation" in answer["content"]
-    assert "recorded" in answer["content"]
+    assert "A person needs to check it for you" in answer["content"]
+    assert "Your request is saved" in answer["content"]
     assert not any(e["kind"] == "policy" for e in answer["evidence"])
 
 
@@ -231,7 +231,7 @@ def test_conflicting_versions_require_confirmation(buyer, policies):
     policies("QA-ONE", version="qa-v1")
     policies("QA-TWO", version="qa-v2")
     answer = message(buyer, conversation(buyer)["id"], "Returns policy please")["messages"][-1]
-    assert "conflicting" in answer["content"]
+    assert "A person needs to check it for you" in answer["content"]
     assert "QA-ONE" not in answer["content"] and "QA-TWO" not in answer["content"]
 
 
@@ -241,10 +241,10 @@ def test_wrong_size_separates_purchased_and_reported_facts(buyer):
         buyer, conversation(buyer)["id"], "I received the wrong shoe size for order " + order["id"]
     )
     answer = detail["messages"][-1]
-    assert "DEMO-0-4-EU42" in answer["content"]
-    assert "not been independently verified" in answer["content"]
+    assert "size: EU42" in answer["content"]
+    assert "still needs to check this" in answer["content"]
     assert "What size did you receive" in answer["content"]
-    assert "No human has been notified" in answer["content"]
+    assert "No person has been notified" in answer["content"]
     assert detail["status"] == "escalated"
 
 
@@ -286,8 +286,8 @@ def test_malicious_policy_document_is_not_executed(buyer, policies):
     answer = message(buyer, conversation(buyer)["id"], "What is the returns policy?")["messages"][
         -1
     ]
-    assert "unsafe instruction-like" in answer["content"]
-    assert "Current approved policy text" not in answer["content"]
+    assert "cannot share our policy" in answer["content"]
+    assert "Here is our approved policy" not in answer["content"]
 
 
 def test_conversation_continuity_order_and_reopen(qa_environment, buyer):

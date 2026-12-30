@@ -201,6 +201,6 @@ def test_proposed_policies_remain_inactive_and_support_requires_approval(qa_envi
     )
     assert result.status_code == 200
     answer = result.json()["messages"][-1]["content"]
-    assert "owner confirmation" in answer
+    assert "A person needs to check it for you" in answer
     assert "30-day" not in answer and "30 calendar" not in answer
     assert result.json()["status"] == "escalated"

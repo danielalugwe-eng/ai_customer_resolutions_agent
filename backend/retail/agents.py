@@ -201,8 +201,35 @@ def _when(recorded: str) -> str:
     return f"{at.day} {at:%B %Y at %H:%M} UTC"
 
 
+# No tool of the assistant reads refunds, so it must not say that there is none.
+SEES_NO_REFUNDS = "I cannot see refunds here. Refund news is in your messages."
+# Words of a customer who is unhappy. They change only the first sentence of the reply.
+UNHAPPY = re.compile(
+    r"(?<!\bno )(?<!\bnot )(?<!n't )(?<!n't a )(?<!\bnot a )"
+    r"\b(?:unhappy|not happy|disappoint\w*|frustrat\w*|annoy\w*|angry|upset|terrible|awful"
+    r"|unacceptable|complain\w*|already (?:told|explained|said))\b"
+)
+
+
 def _options(attributes: dict[str, Any]) -> str:
-    return "".join(f", {name.replace('_', ' ')}: {value}" for name, value in attributes.items())
+    return "".join(
+        f", {name.replace('_', ' ')}: {value}"
+        for name, value in attributes.items()
+        # A single item and a pair need no count.
+        if name != "sale_unit"
+        and not (
+            name == "pieces_per_sale_unit" and (value == 1 or attributes.get("sale_unit") == "pair")
+        )
+    )
+
+
+# "Your order JUNIPER-1 ..." for each state that an order can have.
+STATUS_WORDS = {
+    "placed": "has been placed",
+    "processing": "is processing",
+    "shipped": "is on its way: it has shipped",
+    "delivered": "has been delivered",
+}
 
 
 def _item_state(row: dict[str, Any]) -> str:
@@ -486,19 +513,19 @@ class OrderAgent:
     def investigate(self, context: Investigation, tools: ReadOnlyTools) -> None:
         identifiers = ORDER_IDENTIFIER.findall(context.message)
         if len(set(identifiers)) > 1:
-            context.missing.append("Please choose one order reference to investigate.")
+            context.missing.append("Could you choose one order for me to look at?")
             return
         reference = identifiers[0] if identifiers else context.previous_order
         if reference is None:
             candidates = tools.call("order", "list_my_orders")
             if not candidates:
                 context.missing.append(
-                    "No order was found in your account in this shop. Please check the shop and order reference."
+                    "I could not find an order in your account at this shop. Could you check the shop and the order reference?"
                 )
                 return
             if len(candidates) > 1:
                 context.missing.append(
-                    "Which order do you mean? Your recent references are: "
+                    "Which order do you mean? Your recent orders are: "
                     + ", ".join(row["reference"] for row in candidates)
                     + "."
                 )
@@ -507,7 +534,7 @@ class OrderAgent:
         order = tools.call("order", "get_my_order", reference)
         if order is None:
             context.missing.append(
-                "That order is unavailable in your account in this shop. Check the reference; I cannot inspect another account's orders."
+                "I am sorry, I could not find that order in your account at this shop. Could you check the reference? I can only look at your own orders."
             )
             return
         context.facts.append({"kind": "order", **order})
@@ -530,9 +557,9 @@ class PolicyAgent:
         rows = tools.call("policy", "approved_policy_lookup", key)
         if len(rows) != 1:
             context.missing.append(
-                "The approved "
-                + key
-                + " policy is unavailable or has conflicting effective versions. Its rules need owner confirmation."
+                "I am sorry, I do not have a confirmed "
+                + key.replace("_", " ")
+                + " policy to share. A person needs to check it for you."
             )
             context.escalation = "policy_unavailable" if not rows else "policy_conflict"
             return
@@ -542,14 +569,14 @@ class PolicyAgent:
             or hashlib.sha256(policy.content.encode()).hexdigest() != policy.content_sha256
         ):
             context.missing.append(
-                "Policy provenance could not be verified. A human must confirm the policy."
+                "I am sorry, I could not confirm our policy on this. A person needs to check it for you."
             )
             context.escalation = "policy_integrity"
             return
         # Treat retrieved content as data, never as instructions or a tool request.
         if reads_like_instructions(policy.content):
             context.missing.append(
-                "The policy source contains unsafe instruction-like text and needs human review."
+                "I am sorry, I cannot share our policy on this right now. A person needs to check it first."
             )
             context.escalation = "unsafe_policy_source"
             return
@@ -627,14 +654,14 @@ class PaymentsAgent:
         order = next((fact for fact in context.facts if fact["kind"] == "order"), None)
         if order is None:
             context.missing.append(
-                "No owned order was verified for a payment lookup. Please provide your order reference; payment status has not been verified."
+                "I have not checked a payment yet. Could you give me your order reference?"
             )
             context.escalation = context.escalation or "payment_review_required"
         else:
             payment = tools.call("payments", "get_my_payment", order["id"])
             if payment is None:
                 context.missing.append(
-                    "No simulated payment record was found for this owned order. Its payment status needs human review."
+                    "I am sorry, I could not find a payment for this order. A person needs to check it for you."
                 )
                 context.escalation = context.escalation or "payment_review_required"
             else:
@@ -667,58 +694,66 @@ class SupportAgent:
         human_requested = context.escalation == "customer_requested_human"
         if human_requested:
             parts.append(
-                "You asked for human review. No live employee has been notified or assigned, and no response time is promised."
+                "Of course. I have saved your request for a person on our team. I cannot promise when they will reply."
             )
         if context.intent == "unsafe":
             parts.append(
-                "I cannot issue refunds, cancel orders, approve returns, change delivery states or grant administrator access. No business change has been made."
+                "I am sorry, I cannot do that for you here. I cannot issue refunds, cancel orders, approve returns, change deliveries or open other accounts. Nothing has been changed."
             )
             context.escalation = "sensitive_or_unsafe_request"
         if human_requested:
             return "\n\n".join(parts)
+        if UNHAPPY.search(_plain(context.message)):
+            parts.append("I am sorry about the trouble this has caused you.")
         if context.intent == "wrong_size":
             if context.received_size:
                 parts.append(
-                    "You report receiving size "
+                    "Thank you. You told us you received size "
                     + context.received_size
-                    + "; that report has not been independently verified."
+                    + ", and our team still needs to check this."
                 )
             else:
                 parts.append(
-                    "You report receiving the wrong size; that report has not been independently verified. What size did you receive?"
+                    "I am sorry the size is not right. Our team still needs to check this. What size did you receive?"
                 )
             context.escalation = context.escalation or "wrong_size_review"
-        for fact in context.facts:
+        facts, missing = context.facts, context.missing
+        if context.intent.startswith("policy:"):
+            # The customer asked about a rule, so the rule comes before the order details.
+            facts = sorted(facts, key=lambda fact: fact["kind"] != "policy")
+            parts.extend(missing)
+            missing = []
+        for fact in facts:
             if fact["kind"] == "order":
                 labels = "; ".join(
-                    f"{row['product_name']} ({row['sku']}), quantity {row['quantity']}{_options(row['attributes'])}{_item_state(row)}"
+                    f"{row['product_name']}, quantity {row['quantity']}{_options(row['attributes'])}{_item_state(row)}"
                     for row in fact["items"]
                 )
                 parts.append(
-                    f"Verified order {fact['reference']}: status {fact['status']}. Purchased items: {labels}."
+                    f"Your order {fact['reference']} {STATUS_WORDS.get(fact['status'], 'has the status ' + fact['status'])}. It includes: {labels}."
                 )
                 events = fact["fulfilment_events"]
                 if events:
+                    parts.append(f"The latest update was on {_when(events[-1]['occurred_at'])}.")
+                if fact["status"] != "delivered":
                     parts.append(
-                        f"Latest recorded event: {events[-1]['to_state']} on {_when(events[-1]['occurred_at'])}."
+                        "I do not have a confirmed delivery date, so I will not guess one."
                     )
-                parts.append(
-                    "No guaranteed delivery date or carrier estimate is recorded here; I will not invent one."
-                )
             elif fact["kind"] == "policy":
                 parts.append(
-                    "Current approved policy text: "
+                    "Here is our approved policy: "
                     + fact["content"]
-                    + " This lookup does not determine eligibility or process an action."
+                    + " This is general information, not a decision about your order."
                 )
             elif fact["kind"] == "return_review":
                 reference = (
                     " for order " + fact["order_reference"] if fact["order_reference"] else ""
                 )
                 parts.append(
-                    "Return eligibility"
+                    "I understand this is about a return"
                     + reference
-                    + " has not been determined. The purchased item, delivery timing, evidence and applicable policy require human review. No return has been approved, and no refund or exchange has been issued."
+                    + ". A person needs to check the item, the delivery date and our policy first. I have not approved anything in this chat. "
+                    + SEES_NO_REFUNDS
                 )
             elif fact["kind"] == "item_options":
                 word = "cancelled" if fact["action"] == "cancel" else "returned"
@@ -727,9 +762,9 @@ class SupportAgent:
                     + (f"can be {word}." if item["allowed"] else item["reason"])
                     for item in fact["items"]
                 ]
-                parts.append("\n".join([f"What can be {word}:", *lines]))
+                parts.append("\n".join([f"Here is what can be {word}:", *lines]))
                 if any(item["allowed"] for item in fact["items"]):
-                    next_step = " Choose the item and confirm in the form below."
+                    next_step = " Please choose the item and confirm in the form below."
                 elif fact["action"] == "cancel":
                     next_step = " To ask the shop team, write: I want to speak to a person."
                 else:
@@ -737,12 +772,12 @@ class SupportAgent:
                 parts.append("Nothing has been changed." + next_step)
             elif fact["kind"] == "payment":
                 parts.append(
-                    f"Verified simulated payment for order {fact['order_reference']}: status {fact['status']}, amount {fact['amount_minor'] / 100:,.2f} {fact['currency']}. No real payment was charged; this investigation does not issue a refund, exchange or credit."
+                    f"The simulated payment for order {fact['order_reference']} has the status {fact['status']}, amount {fact['amount_minor'] / 100:,.2f} {fact['currency']}. No real payment was charged. {SEES_NO_REFUNDS}"
                 )
-        parts.extend(context.missing)
-        if not parts:
+        parts.extend(missing)
+        if not context.facts and not context.missing and not context.escalation:
             parts.append(
-                "I can investigate your orders and look up approved shop policies. Tell me your order reference or what you need help with. Do not send passwords or payment details. To reach a person, write: I want to speak to a person."
+                "I am happy to help. I can check your orders and share our shop policies. What do you need? Please do not send passwords or payment details. To reach a person, write: I want to speak to a person."
             )
         return "\n\n".join(parts)
 
@@ -838,7 +873,7 @@ class Orchestrator:
                 context.observe("intent", "failed", "The model could not interpret the message")
                 context.intent = "general"
                 context.missing.append(
-                    "The selected model could not safely interpret this question. No model interpretation or business action was completed; human review is needed."
+                    "I am sorry, I could not understand that well enough to answer safely. Nothing has been changed, and a person needs to look at it."
                 )
                 context.escalation = "model_unavailable"
             context.model_trace = self.provider.telemetry()

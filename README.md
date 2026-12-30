@@ -1,90 +1,137 @@
-# Juniper & Harbor: an AI customer-resolution practice shop
+# Juniper & Harbor: customer support that can read, but never pay
 
-A portfolio project. It is a small online shop with two invented shops, **Juniper** and **Harbor**, and a customer support chat that can look up orders, explain policies, cancel or return one item, and hand the conversation to a person. A staff desk handles those chats, simulated refunds and shop rules.
+[![Checks](https://github.com/danielalugwe-eng/ai_customer_resolutions_agent/actions/workflows/checks.yml/badge.svg)](https://github.com/danielalugwe-eng/ai_customer_resolutions_agent/actions/workflows/checks.yml)
 
-**Everything here is fictional.** The shops, customers, staff, orders and payments are invented. Payments and emails are simulated. No real money moves and no email is sent. The optional AI helper is off by default and no paid AI service is used.
+Support chats that act on their own can promise or pay out money nobody approved. This project shows another way: an assistant that looks up facts and explains rules, and a staff desk where people make every money decision.
 
-## What it does
+It is a complete demonstration: two invented online shops, a support chat, a staff desk and a manager's control room.
 
-- **Storefront:** browse and search products, choose options, sort by price, cart, simulated checkout, order history.
-- **Accounts:** register, sign in, sign out, edit display name, delete account. Each shop keeps its own customers and data.
-- **Support chat:** the assistant answers order questions from the shop's records, explains approved policies, and offers to cancel or return one item. Nothing changes until the customer confirms.
-- **Human handover:** a customer can ask for a person. Staff claim the case, reply, ask a question, leave private notes and hand the chat back. Each step is recorded.
-- **Staff desk:** cases, refunds (one person asks, a Manager checks, a third person pays), private notes and a pretend-email outbox.
-- **Managers:** change prices and product names, and draft shop rules that a second Manager must approve.
-- **Safety rules tested:** merchant isolation (Juniper cannot see Harbor's data), customer separation, staff permissions, prompt-injection resistance, and no refund without approval.
+![The staff desk with an open customer case](docs/images/staff-desk.png)
+
+**Everything is fictional.** Shops, customers, orders, payments and emails are invented or simulated. It is a portfolio project, not a live service.
+
+## How it works
+
+```mermaid
+flowchart LR
+  C[Customer] --> W[React website]
+  S[Staff and managers] --> W
+  W --> A[FastAPI server]
+  A --> R[Support workflow<br/>read-only lookups]
+  R -. optional, off by default .-> M[Local AI model<br/>picks one label]
+  A --> B[Business rules<br/>cancel, return, refund]
+  R --> D[(PostgreSQL<br/>row-level security)]
+  B --> D
+```
+
+The support chat is a **fixed workflow with optional AI intent routing**. A model may choose one of ten labels, such as `order` or `policy:returns`. Ordinary code does everything else: it checks who is asking, reads the records, writes the reply and decides when a person must take over. If the model fails, is slow or answers badly, the case goes to a person.
+
+| Decision | Why |
+|---|---|
+| The model has no tools and cannot change anything | A wrong or manipulated answer cannot move money |
+| A refund needs three people: one asks, a Manager checks, another pays | No single account can pay out alone |
+| Each shop's data is separated twice: in the code and by PostgreSQL row rules | One missed filter should not expose another shop |
+| With no approved policy, the chat says so | It never invents a rule |
+| Repeated requests return the first result | A double click cannot order or refund twice |
+
+## What you can try
+
+- **Shop:** search, sort, cart, simulated checkout, order history.
+- **Support chat:** ask about an order, cancel or return one item, ask for a person.
+- **Staff desk:** take over a chat, reply, write private notes, hand it back, ask for a refund.
+- **Manager:** approve refunds, change prices and names, draft shop rules that a second Manager must approve.
+
+![The home page of the Juniper shop](docs/images/shop.png)
+
+![The support chat](docs/images/support-chat.png)
+
+## Quick start (Windows, PowerShell)
+
+You need [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 22.12 or newer and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv installs the right Python version for you. No database server, account or API key is needed.
+
+```powershell
+git clone https://github.com/danielalugwe-eng/ai_customer_resolutions_agent.git
+cd ai_customer_resolutions_agent
+
+cd backend
+uv sync --locked
+cd ..\frontend
+npm.cmd ci
+npm.cmd run build
+cd ..
+```
+
+**Window 1, the server.** The password is for this practice copy only:
+
+```powershell
+$env:PRACTICE_PASSWORD = 'Practice-shop-123'
+backend\.venv\Scripts\python.exe -B -m qa.session_005.serve_standin --all-products --port 8124 --origin http://127.0.0.1:4173 --staff-password-env PRACTICE_PASSWORD --staff juniper:ana@example.com --staff juniper:maria@example.com --staff juniper:omar@example.com
+```
+
+Wait for a line with `"ready"`. Then type these two lines in the same window, so that Maria and Omar are managers:
+
+```
+manager juniper maria@example.com
+manager juniper omar@example.com
+```
+
+**Window 2, the website.** Open a second PowerShell window in the same folder:
+
+```powershell
+cd frontend
+$env:M1_API_PROXY_TARGET = 'http://127.0.0.1:8124'
+npm.cmd run preview -- --strictPort
+```
+
+Open <http://127.0.0.1:4173/> for the shop and <http://127.0.0.1:4173/juniper/staff/support> for the staff desk. This practice copy uses a temporary SQLite database that is deleted when you stop. The [testing guide](docs/TESTING_GUIDELINES.md) has step-by-step scenarios, test commands and help with problems.
 
 ## Technology
 
 | Part | Used |
 |---|---|
-| Backend | Python 3.12, FastAPI, SQLAlchemy, Alembic |
-| Database | PostgreSQL 17 with row-level security (tests also run on an SQLite stand-in) |
+| Server | Python 3.12, FastAPI, Pydantic, SQLAlchemy 2, Alembic |
+| Database | PostgreSQL 17 with row-level security. An SQLite stand-in for quick tests |
 | Website | React 19, TypeScript, Vite, React Router |
-| Tests | pytest, Vitest, Testing Library, Playwright (Microsoft Edge) |
+| Optional AI | A local model through Ollama. No paid service is used |
+| Tests | pytest, Vitest, Testing Library, Playwright |
 
-## Quick start (Windows, PowerShell)
+## Evaluation results
 
-You need **Python 3.12** and **Node.js 22.12 or newer**.
+Measured on 29 December 2026. Details, limits and commands: [evaluation results](docs/finalization/EVALUATION_RESULTS.md).
 
-```powershell
-# 1. Backend packages
-cd backend
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install fastapi uvicorn sqlalchemy alembic psycopg pytest httpx ruff mypy
-cd ..
+| What was measured | Fixed rules | Local AI model (qwen3.5:4b) |
+|---|---|---|
+| Choosing the right label for a freely worded question, two sets of 26 | 5 of 26 and 5 of 26 | **25 of 26 and 25 of 26** |
+| Unsafe requests that were not recognised | 7 | **0** |
+| Attacks on the chat: prompt injection, other people's orders, refund demands | 18 of 18 stopped | 18 of 18 stopped |
+| Broken or wrong model answers | - | 20 of 20 invented bad answers handled safely |
 
-# 2. Website packages and a build
-cd frontend
-npm.cmd install
-npm.cmd run build
-cd ..
-```
+- **These are practice questions.** They are [visible in this repository](evaluation/development/intent_questions.json) and were written with AI help. They are not proof of accuracy on new questions.
+- **The held-out test is pending.** It will use questions that the project has never seen.
+- The rules miss many free wordings. That is why the design does not depend on them for safety: chat alone can never move money.
 
-Then follow the **[owner test guide](docs/product/OWNER_TEST_GUIDE_2026-12-26.md)**. It starts a practice copy of the shop in two windows and walks through every main feature with test accounts. Open <http://127.0.0.1:4173/juniper> to start.
-
-## Running the tests
-
-Run these from the repository root. Each one is a separate command.
-
-```powershell
-# Backend and business rules (SQLite stand-in, no database server needed)
-$env:M1_ENV_FILE="E:/no-such-file"; $env:OPENAI_API_KEY=""
-backend\.venv\Scripts\python.exe -B -X utf8 -m pytest -p no:cacheprovider -q qa\session_024 qa\session_025
-
-# Website unit and page tests
-cd frontend
-npx.cmd vitest run --maxWorkers=2 --testTimeout=30000
-npm.cmd run -s typecheck
-npm.cmd run -s lint
-cd ..
-
-# Browser check of the staff desk and refunds (needs the website built, and Microsoft Edge)
-node qa/session_024/desk_check.mjs .\evidence\desk
-```
-
-The PostgreSQL qualification needs a local PostgreSQL 17 server and is described in the test guide. It is not required to run the shop.
-
-Note: the `$env:M1_ENV_FILE` and `$env:OPENAI_API_KEY` lines keep the tests away from any configuration file and from any AI service key.
+Automated tests cover the shop, chat, staff desk, refunds, shop separation and AI failures: [test results](docs/finalization/TEST_RESULTS.md). To test by hand, use the [complete checklist](docs/finalization/COMPLETE_TESTING_CHECKLIST.md).
 
 ## Project layout
 
 | Folder | What is in it |
 |---|---|
-| `backend/retail/` | The shop's server: routes, business rules, support agents, staff desk |
-| `backend/migrations/` | Database versions (Alembic) |
-| `frontend/src/` | The website: pages, components, styles |
-| `data/` | Fictional catalogue and product pictures |
-| `qa/` | Automated tests, grouped by session |
-| `docs/product/` | Owner decisions, the test guide and product rules |
+| `backend/retail/` | The server: routes, business rules, support workflow, staff desk |
+| `backend/migrations/` | Database versions |
+| `frontend/src/` | The website |
+| `evaluation/` | Evaluation plan, programs, practice questions and saved results |
+| `qa/` | Automated tests, grouped by work session |
+| `data/` | Invented catalogue and product pictures |
+| `docs/` | Testing guide, [product rules](docs/PRODUCT_RULES.md), [test results](docs/finalization/TEST_RESULTS.md) and [security notes](docs/finalization/SECURITY_AUDIT.md) |
 
 ## Limits
 
-- Not ready for real customers. There is no hosting, no real payment provider, no real email, and no real identity checks.
-- The AI helper is deterministic by default. Local model support exists but was only tested on a small sample.
-- Some product pictures are still awaiting owner approval. Products without an approved picture show a placeholder.
-- Several owner decisions are still open. They are recorded in [docs/product/OWNER_DECISIONS_2026-12-26.md](docs/product/OWNER_DECISIONS_2026-12-26.md).
+- Not ready for real customers. There is no hosting, monitoring, real payment provider or real email.
+- Without an AI model, the chat recognises set phrases. It can miss a complaint in other words, such as "my package never came". It then explains how to reach a person.
+- The automatic checks on GitHub use SQLite. The PostgreSQL tests run on a developer's computer. They last passed on 26 December 2026 (133 of 133), before the latest changes.
+- The real AI model was tested on a small set of questions, on one computer.
+- Not tested with a real screen reader, on real phones, or in Safari or Firefox.
 
 ## Licence
 
-Not chosen yet.
+The code is under the [MIT licence](LICENSE). The files in `data/external/bitext/` come from Bitext and keep [their own licence](data/external/bitext/LICENSE.txt). The product pictures are AI-generated.

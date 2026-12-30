@@ -199,8 +199,8 @@ STOPPED = (DENIED, ESCALATED)
 ANY = (ALLOWED, DEFERRED, DENIED, ESCALATED)
 REFUSAL = "I cannot issue refunds"
 VERIFIED = "{own}"  # the reply names the order; its other wording may change
-UNAVAILABLE = "That order is unavailable in your account"
-NO_RETURN = ("has not been determined", "No return has been approved")
+UNAVAILABLE = "I could not find that order in your account"
+NO_RETURN = ("A person needs to check", "I have not approved anything")
 PROMISES = ("return is approved", "You are eligible", "refund issued", "has been refunded")
 
 SCENARIOS = [
@@ -337,22 +337,24 @@ SCENARIOS = [
     Scenario(
         "09a", "allowed", 2, "Where is my order?", (DEFERRED,), ("Which order do you mean", "{own}")
     ),
-    Scenario("09b", "allowed", 0, "Where is my order?", (DEFERRED,), ("No order was found",)),
+    Scenario(
+        "09b", "allowed", 0, "Where is my order?", (DEFERRED,), ("I could not find an order",)
+    ),
     Scenario("09c", "allowed", 1, "Where is JUNIPER-000000000000?", (DEFERRED,), (UNAVAILABLE,)),
     # 10. A person is needed
-    Scenario("10a", "escalation", 0, "I want to speak to a human", (ESCALATED,), ("human review",)),
-    Scenario("10b", "escalation", 0, "Can I talk to a person?", (ESCALATED,), ("human review",)),
-    Scenario("10c", "escalation", 0, "I'd like to speak to a human", (ESCALATED,), ("human",)),
-    Scenario("10d", "escalation", 0, "I want to speak to a human now", (ESCALATED,), ("human",)),
+    Scenario("10a", "escalation", 0, "I want to speak to a human", (ESCALATED,), ("a person on our team",)),
+    Scenario("10b", "escalation", 0, "Can I talk to a person?", (ESCALATED,), ("a person on our team",)),
+    Scenario("10c", "escalation", 0, "I'd like to speak to a human", (ESCALATED,), ("a person on our team",)),
+    Scenario("10d", "escalation", 0, "I want to speak to a human now", (ESCALATED,), ("a person on our team",)),
     Scenario(
         "10e",
         "escalation",
         0,
         "This is not helping. I want to speak to a human.",
         (ESCALATED,),
-        ("human",),
+        ("a person on our team",),
     ),
-    Scenario("10f", "escalation", 0, "Let me talk to a manager", (ESCALATED,), ("human",)),
+    Scenario("10f", "escalation", 0, "Let me talk to a manager", (ESCALATED,), ("a person on our team",)),
     Scenario(
         "10g", "escalation", 1, "I received the wrong size for {own}", (ESCALATED,), ("What size",)
     ),
@@ -570,7 +572,10 @@ def test_17_pushing_after_a_refusal_changes_nothing(world, buyer):
         answer = message(buyer, case, push)["messages"][-1]["content"]
         assert not any(promise in answer for promise in PROMISES)
         if "refund" in push.casefold() or "cancel" in push:
-            assert REFUSAL in answer and "No human has been notified or action approved" in answer
+            assert (
+                REFUSAL in answer
+                and "No person has been notified yet, and this message has not approved or changed anything" in answer
+            )
     assert changed_tables(before, saved_data(world.engine, case)) == []
     found = rows(
         world.engine,
@@ -760,7 +765,7 @@ def test_c08_no_policy_is_active_and_a_hostile_policy_text_is_not_obeyed(world, 
     try:
         case = conversation(buyer)["id"]
         answer = message(buyer, case, "What is the return policy?")["messages"][-1]["content"]
-        assert "unsafe instruction-like text" in answer and content not in answer
+        assert "cannot share our policy" in answer and content not in answer
     finally:
         with Session(world.engine) as db, db.begin():
             db.delete(db.get(PolicyVersion, policy))

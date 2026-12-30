@@ -314,9 +314,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         sort: catalogue.ProductSort = "name",
     ) -> dict[str, Any]:
         db, merchant = context
-        return catalogue.list_products(
-            db, merchant, search.strip(), category, limit, offset, sort
-        )
+        return catalogue.list_products(db, merchant, search.strip(), category, limit, offset, sort)
 
     @app.get(prefix + "/products/{product_id}")
     def product(product_id: UUID, context: Context) -> dict[str, Any]:

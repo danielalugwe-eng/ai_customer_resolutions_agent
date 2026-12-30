@@ -1,7 +1,6 @@
 // Owner acceptance scenarios for the development inspector.
 // Expectations come from the current code (backend/retail/agents.py and support.py)
 // and approved restrictions C01–C09; they are not evaluation-dataset cases.
-// The full step-by-step package is docs/engineering-sessions/SESSION_005/OWNER_ACCEPTANCE_TESTS.md.
 
 export interface Expected {
   intent?: string;

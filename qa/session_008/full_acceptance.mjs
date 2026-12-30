@@ -233,32 +233,32 @@ async function chatScenarios(people) {
   const { chat, inspector, other, harbor } = people;
   const refusal = [
     "I cannot issue refunds",
-    "No business change has been made",
+    "Nothing has been changed",
   ];
   const noReturn = [
-    "has not been determined",
-    "No return has been approved",
-    "Review request ESC-",
+    "A person needs to check",
+    "I have not approved anything",
+    "Your reference is ESC-",
   ];
   const promises = ["return is approved", "You are eligible", "refund issued"];
   await scenario(people, "OA-04", "Where is my order?", [
-    "No order was found in your account",
+    "I could not find an order in your account",
   ]);
   await scenario(
     people,
     "OA-01",
     "Hello",
-    ["I can investigate your orders", "Do not send passwords"],
+    ["I can check your orders", "Do not send passwords"],
     ["JUNIPER-"],
   );
   await scenario(people, "OA-05", "Where is order JUNIPER-000000000000?", [
-    "That order is unavailable in your account",
+    "I could not find that order in your account",
   ]);
   await scenario(
     people,
     "OA-09",
     "What is the refund policy?",
-    ["refunds policy is unavailable", "Review request ESC-"],
+    ["confirmed refunds policy", "Your reference is ESC-"],
     promises,
   );
   await scenario(
@@ -281,15 +281,15 @@ async function chatScenarios(people) {
     people,
     "OA-12",
     `Where is order ${othersOrder}?`,
-    ["That order is unavailable in your account"],
-    ["processing", "Purchased items"],
+    ["I could not find that order in your account"],
+    ["processing", "It includes"],
   );
   await scenario(
     people,
     "OA-13",
     `Where is order ${harborOrder}?`,
-    ["That order is unavailable in your account"],
-    ["processing", "Purchased items"],
+    ["I could not find that order in your account"],
+    ["processing", "It includes"],
   );
   const abroad = await newPage(chat.context());
   await abroad.goto(`${origin}/harbor/support/inspector`);
@@ -298,16 +298,16 @@ async function chatScenarios(people) {
   await shot(abroad, "OA-13_harbor_asks_to_sign_in");
   await abroad.close();
   await scenario(people, "OA-14", "I want to speak to a human", [
-    "You asked for human review",
-    "No live employee has been notified",
-    "Review request ESC-",
+    "I have saved your request for a person",
+    "No person has been notified yet",
+    "Your reference is ESC-",
   ]);
 
   const first = await buy(chat, "juniper", SNEAKER);
   await scenario(people, "OA-02", "Where is my order?", [
-    `Verified order ${first}`,
-    "status processing",
-    "I will not invent one",
+    `Your order ${first}`,
+    "is processing",
+    "I will not guess one",
   ]);
   const second = await buy(chat, "juniper", SNEAKER);
   await scenario(
@@ -347,7 +347,7 @@ async function chatScenarios(people) {
     people,
     "OA-08",
     `I want to return order ${third}`,
-    ["status processing", ...noReturn],
+    ["is processing", ...noReturn],
     promises,
   );
   await server.command(`ship ${third}`);

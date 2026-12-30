@@ -81,7 +81,7 @@ export function ItemCancellation({
       setChosen(null);
       setConfirmed(false);
       setDone(
-        `${item.name} was cancelled. Its price will be refunded after the shop team checks it. The rest of your order is unchanged.`,
+        `${item.name} was cancelled. The shop team checks the refund of its price and sends you a message with the decision. The rest of your order is unchanged.`,
       );
     } catch (reason) {
       if (live.current) setError(errorMessage(reason));
@@ -144,7 +144,7 @@ export function ItemCancellation({
                 Only <strong>{chosen.name}</strong> will be cancelled. The rest
                 of order {rules.order_reference} stays as it is.
               </p>
-              <label>
+              <label className="checkbox-label">
                 <input
                   type="checkbox"
                   checked={confirmed}

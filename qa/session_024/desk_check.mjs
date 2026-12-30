@@ -152,7 +152,7 @@ try {
   check("nothing is cancelled before the customer confirms", await button(shopper, "Confirm cancellation").isDisabled());
   await shopper.getByLabel(/I confirm I want to cancel/).check();
   await button(shopper, "Confirm cancellation").click();
-  check("the chat cancels one item after the customer confirms", await seen(shopper.getByText(/was cancelled\. Its price will be refunded/)));
+  check("the chat cancels one item after the customer confirms", await seen(shopper.getByText(/was cancelled\. The shop team checks the refund of its price/)));
 
   // A person takes the chat over.
   await write("I want to speak to a human");

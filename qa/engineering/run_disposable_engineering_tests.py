@@ -212,7 +212,6 @@ SOURCE_FILES = (
     "data/exports/catalogue_18/PRODUCT_VARIANT_IMAGE_MAP.csv",
     "data/manifests/STOREFRONT_IMAGE_REVIEW_2026-11-22.json",
     "data/manifests/STOREFRONT_IMAGE_REVIEW_2026-12-15.json",
-    "PROJECT_MASTER.md",
     *TEST_FILES,
 )
 
@@ -412,6 +411,7 @@ def main() -> int:
     try:
         if sys.argv[1:] not in ([], ["--check"]):
             raise RunBlocked("fixed_runner_accepts_no_overrides")
+        RUN.parent.mkdir(exist_ok=True)
         no_reparse(RUN.parent)
         if os.path.lexists(RUN):
             raise RunBlocked("run_directory_already_exists")

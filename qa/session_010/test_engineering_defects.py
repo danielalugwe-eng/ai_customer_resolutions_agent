@@ -193,7 +193,7 @@ def test_the_time_of_the_model_is_recorded(standin, buyer, use_model):
 def test_a_model_failure_is_still_saved_for_review(buyer, use_model):
     use_model(Model(ModelProviderError("model_unavailable")))
     detail = message(buyer, conversation(buyer)["id"], "Good morning")
-    assert "could not safely interpret" in detail["messages"][-1]["content"]
+    assert "could not understand that well enough" in detail["messages"][-1]["content"]
     assert detail["status"] == "escalated"
 
 

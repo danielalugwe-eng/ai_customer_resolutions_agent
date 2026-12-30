@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 
@@ -85,5 +86,17 @@ def test_source_scope_keeps_exact_new_integration_and_policy_files():
         "qa/engineering/test_pg012_release_steps.py",
         "qa/engineering/test_pg012_refunds.py",
         "qa/engineering/test_pg012_messages.py",
+        "qa/engineering/test_pg012_additions.py",
+        "qa/engineering/test_pg012_item_cancellation.py",
+        "qa/engineering/test_pg012_item_return.py",
+        "qa/engineering/test_pg012_prices.py",
+        "qa/engineering/test_pg012_desk.py",
     )
-    assert runner.REVISION == "0012_customer_messages"
+    assert runner.REVISION == "0018_case_and_policy_desk"
+
+
+def test_the_runner_works_in_the_folder_it_was_copied_to():
+    here = Path(__file__).resolve().parents[2]
+
+    assert runner.ROOT == here
+    assert runner.RUN.is_relative_to(here)
