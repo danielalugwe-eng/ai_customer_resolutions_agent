@@ -427,6 +427,7 @@ html {
   font-size: 0.9rem;
 }
 .storefront:not(.staff-shell) .support-history {
+  position: relative;
   display: block;
 }
 .storefront:not(.staff-shell) .support-history li + li {

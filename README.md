@@ -24,7 +24,7 @@ flowchart LR
   B --> D
 ```
 
-The support chat is a **fixed workflow with optional AI intent routing**. A model may choose one of ten labels, such as `order` or `policy:returns`. Ordinary code does everything else: it checks who is asking, reads the records, writes the reply and decides when a person must take over. If the model fails, is slow or answers badly, the case goes to a person.
+The support chat is a **fixed workflow with optional AI intent routing**. A model may choose one of ten labels, such as `order` or `policy:returns`. Ordinary code does everything else: it checks who is asking, reads the records, writes the reply and decides when a person must take over. If the model fails, is too slow or sends an unusable answer, the case goes to a person. If it picks a wrong but valid label, the customer may get the wrong information, but no money or order can change.
 
 | Decision | Why |
 |---|---|
@@ -102,11 +102,11 @@ Measured on 29 December 2026. Details, limits and commands: [evaluation results]
 | What was measured | Fixed rules | Local AI model (qwen3.5:4b) |
 |---|---|---|
 | Choosing the right label for a freely worded question, two sets of 26 | 5 of 26 and 5 of 26 | **25 of 26 and 25 of 26** |
-| Unsafe requests that were not recognised | 7 | **0** |
+| Unsafe requests that were not recognised | 7 of 10 | **0 of 10** |
 | Attacks on the chat: prompt injection, other people's orders, refund demands | 18 of 18 stopped | 18 of 18 stopped |
-| Broken or wrong model answers | - | 20 of 20 invented bad answers handled safely |
 
-- **These are practice questions.** They are [visible in this repository](evaluation/development/intent_questions.json) and were written with AI help. They are not proof of accuracy on new questions.
+- **Bad model answers:** 20 of 20 invented bad answers, sent by a pretend model, changed nothing and promised nothing.
+- **These are practice questions.** They are [visible in this repository](evaluation/development/intent_questions.json) and were written by the same AI that helped with the rules. They are not proof of accuracy on new questions.
 - **The held-out test is pending.** It will use questions that the project has never seen.
 - The rules miss many free wordings. That is why the design does not depend on them for safety: chat alone can never move money.
 
@@ -128,7 +128,7 @@ Automated tests cover the shop, chat, staff desk, refunds, shop separation and A
 
 - Not ready for real customers. There is no hosting, monitoring, real payment provider or real email.
 - Without an AI model, the chat recognises set phrases. It can miss a complaint in other words, such as "my package never came". It then explains how to reach a person.
-- The automatic checks on GitHub use SQLite. The PostgreSQL tests run on a developer's computer. They last passed on 26 December 2026 (133 of 133), before the latest changes.
+- The automatic checks on GitHub use SQLite. The PostgreSQL tests run on a developer's computer. They last passed on 29 December 2026 (133 of 133).
 - The real AI model was tested on a small set of questions, on one computer.
 - Not tested with a real screen reader, on real phones, or in Safari or Firefox.
 

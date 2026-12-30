@@ -12,10 +12,10 @@ Run on 29 December 2026 on one Windows 11 computer, on the code of this release.
 | Browser: every page at three widths | 70 of 70 checks passed |
 | Browser: slideshow by mouse and keyboard | 20 of 20 checks passed |
 | Browser: staff desk, from customer request to paid refund | 31 of 31 checks passed |
-| Browser: [the manual checklist](COMPLETE_TESTING_CHECKLIST.md), recorded on video | Being recorded |
+| Browser: [the manual checklist](COMPLETE_TESTING_CHECKLIST.md), recorded on video | 33 of 33 items passed |
 | Types and code style, server and website | No errors |
 | Known weaknesses in packages | None found |
-| **PostgreSQL 17** | **Not passed on this version yet.** See below |
+| PostgreSQL 17 | **133 of 133 passed** |
 | AI and chat behaviour | See [evaluation results](EVALUATION_RESULTS.md) |
 
 "Skipped" tests need PostgreSQL or a file kept outside the repository. `qa/session_008` also runs some of the engineering tests, so the first two rows overlap a little.
@@ -40,16 +40,15 @@ Run on 29 December 2026 on one Windows 11 computer, on the code of this release.
 | Money moves without approval | `qa/session_021` and `qa/session_024`; checklist items F2 to F4 |
 | The chat promises or denies a refund wrongly | `qa/session_025/test_support_tone.py`; checklist items D2 to D4 |
 | The AI model fails | 20 broken or wrong answers in the [evaluation](EVALUATION_RESULTS.md#4-when-the-model-fails) |
-| Repeated or simultaneous requests | Repeats on SQLite. Simultaneous locks only on PostgreSQL, see below |
+| Repeated or simultaneous requests | Repeats on SQLite. Simultaneous locks on PostgreSQL, see below |
 
 ## PostgreSQL
 
-| Date | Result |
-|---|---|
-| 26 December 2026 | 133 of 133 passed. The chat wording, some page code, price sorting and the 90-day review of shop rules changed after this run |
-| 29 December 2026 | **Stopped at the 15-minute time limit, no result.** The computer was running other heavy tests at the same time. This is not a pass. The temporary server was stopped and no other database was touched |
+**133 of 133 passed, 0 skipped, on 29 December 2026.** The tests cover row-level security between shops, database locks, the three-person refund, cancel and return, and the release steps. They ran on a temporary database server, which was then stopped. No other database was touched.
 
-So row-level security and database locks are proven for the version of 26 December, and not yet again for this one.
+An earlier try on the same day stopped at the 15-minute time limit without a result, because the computer was running other heavy tests. The full pass is a second run with no other tests running.
+
+After this run, only one line of page style and some documents changed.
 
 ## One failure during testing
 

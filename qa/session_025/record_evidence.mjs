@@ -200,7 +200,7 @@ function captionTools() {
 }
 /** For a cropped picture: no caption, nothing floating, and a chat that shows all its messages. */
 const FOR_CROPS = `
-  #evidence-caption, .chat-jump { display: none !important }
+  #evidence-caption, .chat-jump, .skip-link { display: none !important }
   .site-header, .cart-summary { position: static !important }
   .support-layout, .support-panel, .support-conversation, .chat-log {
     height: auto !important; max-height: none !important; overflow: visible !important }`;
@@ -1028,7 +1028,16 @@ async function screensAndKeyboard(stage) {
           await look(path.replaceAll(/[0-9a-f-]{36}/g, "…"));
         }
       }
-      prove("nothing is cut off", problems.length === 0, problems.length ? problems.slice(0, 8).join(", ") : `${looked} views of ${looked / 3} pages`);
+      // The list of conversations is a row on a phone, and only a longer one shows if it fits.
+      let chat;
+      for (let made = 0; made < 3; made += 1) chat = (await buyer.post("/support/conversations", {})).body;
+      const asked = await buyer.post(`/support/conversations/${chat.id}/messages`, { request_id: randomUUID(), content: "Where is my order?" });
+      assert.equal(asked.body.messages.at(-1).role, "assistant");
+      await stage.go("/juniper/support");
+      await page.locator(".support-messages > li.assistant").waitFor();
+      prove("the support page has three conversations, one with a reply", (await page.locator(".support-history > li").count()) === 3);
+      await look("/juniper/support with three conversations");
+      prove("nothing is cut off", problems.length === 0, problems.length ? problems.slice(0, 8).join(", ") : `${looked} views, each page at three widths`);
       await page.setViewportSize(firstProblem?.viewport ?? { width: 390, height: 800 });
       if (firstProblem) {
         // The pictures of this test show the first page with a problem.
