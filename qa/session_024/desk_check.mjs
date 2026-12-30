@@ -231,7 +231,7 @@ try {
   await manager.reload({ waitUntil: "networkidle" });
   await button(manager, "Open refunds").click();
   await button(manager, /^Pay the refund/).click();
-  check("a third person pays the refund", await seen(manager.getByText(/no real money moved/)));
+  check("a third person pays the refund", await seen(manager.getByText("The refund is paid.")));
   check("no page errors", errors.length === 0);
 } catch (error) {
   check("the run finished", false);

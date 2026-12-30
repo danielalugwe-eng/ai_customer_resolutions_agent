@@ -112,7 +112,7 @@ it.each([
     () => (items[5].image.status = 'withdrawn'),
   ],
   ['it is no longer sold', () => items.splice(5, 1)],
-])('shows the plain header without a product when %s', async (_, change) => {
+])('shows the person without the slideshow when %s', async (_, change) => {
   change();
   render(
     <MemoryRouter initialEntries={['/juniper']}>
@@ -120,23 +120,50 @@ it.each([
     </MemoryRouter>,
   );
   expect(
-    await screen.findByRole('link', { name: 'Explore the collection' }),
+    await screen.findByRole('link', { name: 'Shop the collection' }),
   ).toBeInTheDocument();
   expect(
     screen.queryByRole('region', { name: 'Featured products' }),
   ).toBeNull();
 });
 
-it('keeps the everyday edit to four products, and says once that pictures are AI-generated', async () => {
+it('keeps the everyday edit to four products, and marks only a picture that waits for approval', async () => {
   items[1].image.status = 'review_candidate';
   await openSlider();
   const cards = screen.getAllByRole('article');
   expect(cards).toHaveLength(4);
-  expect(within(cards[0]).queryByText(/AI-generated/)).toBeNull();
-  expect(within(cards[1]).getByText(/AI-generated/)).toHaveTextContent(
-    'Pending approval',
+  expect(within(cards[0]).queryByText('Pending approval')).toBeNull();
+  expect(within(cards[1]).getByText('Pending approval')).toBeVisible();
+});
+
+it('marks the bag in the picture with its price now, and only while it is sold', async () => {
+  items[4] = product(items[4].id, 'Crossbody bag', 3650);
+  await openSlider();
+  expect(
+    screen.getByRole('link', { name: 'Crossbody bag $36.50' }),
+  ).toHaveAttribute('href', `/juniper/products/${items[4].id}`);
+  expect(
+    screen.getByRole('img', { name: /tan crossbody bag/ }),
+  ).toBeInTheDocument();
+});
+
+it('leaves the mark out when the bag is no longer sold', async () => {
+  items.splice(4, 1);
+  render(
+    <MemoryRouter initialEntries={['/juniper']}>
+      <App />
+    </MemoryRouter>,
   );
-  expect(screen.getByRole('contentinfo')).toHaveTextContent(
-    'AI-generated product illustrations',
+  await screen.findAllByRole('article');
+  expect(screen.queryByRole('link', { name: /^Crossbody bag \$/ })).toBeNull();
+});
+
+it('keeps one headline for a screen reader while the text moves, and lets a person stop it', async () => {
+  await openSlider();
+  const pause = screen.getByRole('button', { name: 'Pause the moving text' });
+  await userEvent.click(pause);
+  expect(pause).toHaveAccessibleName('Play the moving text');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(
+    'Made for your kind of day.',
   );
 });

@@ -130,7 +130,7 @@ def provision_staff(engine: Engine, slug: str, email: str, password: str) -> Non
             email=email.strip().lower(),
             kind="staff",
             active=True,
-            display_name=f"Simulation staff ({email.strip().lower().split('@')[0]})",
+            display_name=f"Store staff ({email.strip().lower().split('@')[0]})",
             password_hash=PASSWORDS.hash(password),
         )
         db.add(staff)

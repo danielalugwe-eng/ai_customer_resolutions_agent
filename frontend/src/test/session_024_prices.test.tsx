@@ -23,6 +23,7 @@ const priceRow = {
   id: 'var-1',
   sku: 'JUN-LOW-1',
   product: 'Juniper Lamp',
+  attributes: {},
   product_id: 'prod-1',
   price_minor: 4900,
 };
@@ -61,7 +62,7 @@ async function openWithPrices() {
     />,
   );
   await user.click(screen.getByRole('button', { name: 'Open control room' }));
-  await screen.findByText('Juniper Lamp (JUN-LOW-1)');
+  await screen.findByText('Juniper Lamp');
   return user;
 }
 
@@ -73,12 +74,12 @@ describe('Manager price edits', () => {
 
   it('saves a typed price in cents with the CSRF token and says so after the server confirms', async () => {
     const user = await openWithPrices();
-    await user.type(screen.getByLabelText('New price for JUN-LOW-1'), '55');
+    await user.type(screen.getByLabelText('New price for Juniper Lamp'), '55');
     await user.click(
-      screen.getByRole('button', { name: 'Save price for JUN-LOW-1' }),
+      screen.getByRole('button', { name: 'Save price for Juniper Lamp' }),
     );
     expect(
-      await screen.findByText(/JUN-LOW-1 now costs 55.00 dollars/),
+      await screen.findByText(/Juniper Lamp now costs 55.00 dollars/),
     ).toBeTruthy();
     expect(saveCalls).toHaveLength(1);
     expect(saveCalls[0].url).toBe(
@@ -92,13 +93,16 @@ describe('Manager price edits', () => {
 
   it('refuses an impossible price before sending anything', async () => {
     const user = await openWithPrices();
-    await user.type(screen.getByLabelText('New price for JUN-LOW-1'), '12.345');
+    await user.type(
+      screen.getByLabelText('New price for Juniper Lamp'),
+      '12.345',
+    );
     await user.click(
-      screen.getByRole('button', { name: 'Save price for JUN-LOW-1' }),
+      screen.getByRole('button', { name: 'Save price for Juniper Lamp' }),
     );
     expect(
       await screen.findByText(
-        /Type a price for JUN-LOW-1 between 0 and 10000.00/,
+        /Type a price for Juniper Lamp between 0 and 10000.00/,
       ),
     ).toBeTruthy();
     expect(saveCalls).toHaveLength(0);
@@ -116,9 +120,9 @@ describe('Manager price edits', () => {
         },
         { status: 404 },
       );
-    await user.type(screen.getByLabelText('New price for JUN-LOW-1'), '10');
+    await user.type(screen.getByLabelText('New price for Juniper Lamp'), '10');
     await user.click(
-      screen.getByRole('button', { name: 'Save price for JUN-LOW-1' }),
+      screen.getByRole('button', { name: 'Save price for Juniper Lamp' }),
     );
     expect(
       await screen.findByText('That product option is not in this shop.'),

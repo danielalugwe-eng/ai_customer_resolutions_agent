@@ -47,6 +47,8 @@ try {
     });
     await page.goto(origin + path);
     await page.locator(".slider-picks").waitFor();
+    // The person comes first on the page, so a visitor scrolls to the slideshow.
+    await page.locator(".slider").evaluate((slider) => slider.scrollIntoView({ block: "start", behavior: "instant" }));
     return page;
   }
   await Promise.all([

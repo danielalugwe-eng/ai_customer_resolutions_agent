@@ -1,4 +1,4 @@
-"""Messages from the shop to its customer: the website bell and the pretend email.
+"""Messages from the shop to its customer: the website bell and the email.
 
 One row is both. No email leaves the program: the staff list only shows what would have been sent.
 A row is written in the transaction of the event it tells about, so neither exists without the
@@ -12,6 +12,7 @@ from typing import Any
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
+from retail.catalogue import shop_name
 from retail.models import CustomerMessage, Merchant, Order, OrderItem, RefundRequest, User
 
 PAGE_LIMIT = 50
@@ -73,7 +74,7 @@ def tell_order_moved(db: Session, order: Order) -> None:
         f"order_{order.status}",
         order.id,
         f"Your order {text[0]}",
-        f"Order {order.reference} {text[1]} Delivery is simulated in this shop.",
+        f"Order {order.reference} {text[1]}",
         order.id,
     )
 
@@ -130,8 +131,7 @@ def tell_refund_moved(db: Session, refund: RefundRequest) -> None:
         "paid": (
             "refund_paid",
             "Your refund was paid",
-            f"The shop paid a refund of {amount} for order {order.reference}."
-            " This is a simulation: no real money moved.",
+            f"The shop paid a refund of {amount} for order {order.reference}.",
         ),
     }[refund.state]
     _tell(
@@ -232,7 +232,7 @@ def _masked(email: str) -> str:
 
 
 def outbox(db: Session, merchant: Merchant) -> dict[str, Any]:
-    """The pretend emails of one shop, newest first. Staff see a masked address."""
+    """The emails of one shop, newest first. Staff see a masked address."""
     rows = db.execute(
         select(CustomerMessage, User.display_name, User.email)
         .join(
@@ -252,7 +252,7 @@ def outbox(db: Session, merchant: Merchant) -> dict[str, Any]:
                 "id": message.id,
                 "to_name": name,
                 "to_address": _masked(email),
-                "from_name": merchant.name,
+                "from_name": shop_name(merchant),
                 "subject": message.subject,
                 "body": message.body,
                 "created_at": message.created_at,

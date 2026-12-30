@@ -115,7 +115,7 @@ try {
   await manager.getByLabel(/Evidence you saw/).fill("The order record matches");
   const wide = await manager.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   check("on a phone nothing sticks out sideways", !wide);
-  await manager.locator(".staff-refunds").screenshot({ path: resolve(evidence, "manager_phone.png") });
+  await manager.getByRole("region", { name: "Refunds" }).screenshot({ path: resolve(evidence, "manager_phone.png") });
   await manager.keyboard.press("Tab");
   await manager.keyboard.press("Enter");
   check("the Manager approves with the keyboard only", await seen(manager.getByText(/Another person must pay it/)));
@@ -123,9 +123,9 @@ try {
 
   const ben = await staff("ben");
   await ben.getByRole("button", { name: /^Pay the refund/ }).dblclick();
-  check("a third person pays", await seen(ben.getByText(/no real money moved/)));
-  check("the card says paid", await seen(ben.getByText("Paid (simulation)")));
-  await ben.locator(".staff-refunds").screenshot({ path: resolve(evidence, "paid_desktop.png") });
+  check("a third person pays", await seen(ben.getByText("The refund is paid.")));
+  check("the card says paid", await seen(ben.getByText("Paid", { exact: true })));
+  await ben.getByRole("region", { name: "Refunds" }).screenshot({ path: resolve(evidence, "paid_desktop.png") });
   check("no page errors", errors.length === 0);
 } catch (error) {
   check("the run finished", false);

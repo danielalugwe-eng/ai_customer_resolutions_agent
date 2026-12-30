@@ -93,7 +93,9 @@ describe('Return one item', () => {
       { confirmed: true, reason: 'The lid arrived cracked.' },
     );
     expect(
-      await screen.findByText(/Your return of Glass Jar was approved.*the decision/),
+      await screen.findByText(
+        /Your return of Glass Jar was approved.*the decision/,
+      ),
     ).toBeTruthy();
     // A Manager can still refuse, so the page must not promise the money.
     expect(screen.queryByText(/will be refunded/)).toBeNull();

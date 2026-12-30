@@ -100,7 +100,6 @@ function MerchantSelection() {
         <span className="wordmark">
           J<span className="wordmark-amp">&</span>H
         </span>
-        <span className="demo-pill">Fictional shops · Simulated payments</span>
       </header>
       <main id="main-content" tabIndex={-1} className="selection-main">
         <p className="eyebrow">Two shops. A thoughtful everyday.</p>
@@ -143,10 +142,6 @@ function MerchantSelection() {
             ))}
           </div>
         )}
-        <p className="small muted">
-          A fictional retail demonstration. Accounts, carts and orders stay
-          within their own shop. No real charges.
-        </p>
       </main>
       <footer className="selection-footer">
         Juniper & Harbor <span>Thoughtful choices, from the ground up.</span>
@@ -298,9 +293,6 @@ function Header() {
   }
   return (
     <>
-      <div className="announcement">
-        A fictional store. Payments are always simulated.
-      </div>
       <header className="site-header">
         <div className="container header-inner">
           <Brand />
@@ -358,11 +350,6 @@ function ShopLayout() {
         <main id="main-content" tabIndex={-1}>
           <Outlet />
         </main>
-        <footer className="site-footer">
-          <p className="container small">
-            Fictional demonstration. Payments and emails are simulated.
-          </p>
-        </footer>
       </div>
     );
   return (
@@ -375,24 +362,21 @@ function ShopLayout() {
       <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
-      <section
-        className="values-strip container"
-        aria-label="About this demonstration"
-      >
+      <section className="values-strip container" aria-label="About the shop">
         <div>
           <Icon name="box" />
           <strong>Thoughtfully selected</strong>
-          <p>A small, fictional everyday collection.</p>
+          <p>A small everyday collection.</p>
         </div>
         <div>
           <Icon name="shield" />
-          <strong>Safe to explore</strong>
-          <p>Simulated checkout. No real charges.</p>
+          <strong>Checked with care</strong>
+          <p>Prices and stock are checked before every order.</p>
         </div>
         <div>
           <Icon name="person" />
           <strong>Your own space</strong>
-          <p>Shop-specific accounts and orders.</p>
+          <p>Your account, cart and orders in one place.</p>
         </div>
       </section>
       <footer className="site-footer">
@@ -409,14 +393,6 @@ function ShopLayout() {
             <Link to={`/${slug}/support`}>Customer support</Link>
             <Link to="/">Change shop</Link>
           </nav>
-          <p className="small">
-            Fictional demonstration
-            <br />
-            Payments and fulfilment are simulated.
-            <br />
-            AI-generated product illustrations from the AI Customer Resolution
-            Platform fictional catalogue.
-          </p>
         </div>
       </footer>
     </div>

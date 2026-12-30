@@ -136,10 +136,6 @@ html {
   --header: #6f2e0f;
   --header-light: #c4481a;
 }
-.storefront:not(.staff-shell) > .announcement {
-  background: color-mix(in srgb, var(--header) 72%, black);
-  color: white;
-}
 .storefront:not(.staff-shell) > .site-header {
   border-bottom-color: transparent;
   background: color-mix(in srgb, var(--header) 96%, transparent);
@@ -160,56 +156,6 @@ html {
 }
 
 /* Home page: three of the shop's own products */
-.hero {
-  min-height: 0;
-}
-.hero-art {
-  border-radius: 28px;
-}
-.harbor .hero-art {
-  border-radius: 28px;
-}
-.hero-art > img {
-  position: absolute;
-  object-fit: cover;
-  border: 5px solid #fffefa;
-  border-radius: 22px;
-  box-shadow: 0 14px 34px #1b2f2826;
-}
-.hero-art > img:nth-of-type(1) {
-  width: 52%;
-  height: 66%;
-  left: 7%;
-  top: 8%;
-}
-.hero-art > img:nth-of-type(2) {
-  width: 36%;
-  height: 40%;
-  right: 6%;
-  top: 14%;
-}
-.hero-art > img:nth-of-type(3) {
-  width: 40%;
-  height: 36%;
-  right: 9%;
-  bottom: 9%;
-}
-.hero-art > .image-disclosure {
-  position: absolute;
-  left: 7%;
-  bottom: 9%;
-  padding: 0.3rem 0.7rem;
-  border-radius: 50px;
-}
-.hero-art > .icon {
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  height: 45%;
-  margin: auto;
-  color: var(--green);
-  stroke-width: 0.7;
-}
 
 /* Catalogue and cart */
 .catalogue-toolbar {
@@ -730,19 +676,6 @@ html {
   margin: 0;
   padding: 1.3rem 1.5rem;
   text-align: center;
-}
-.storefront:not(.staff-shell) .support-mode {
-  max-width: 62rem;
-  min-height: 0;
-  margin: 1.2rem auto 0;
-  text-align: center;
-}
-.storefront:not(.staff-shell) .support-mode .notice {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font-size: 0.8rem;
 }
 @media (max-width: 800px) {
   .storefront:not(.staff-shell) .support-layout {

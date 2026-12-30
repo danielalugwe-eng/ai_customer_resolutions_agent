@@ -53,7 +53,14 @@ def overview(
         select(func.count()).select_from(Variant).where(Variant.merchant_id == merchant_id)
     )
     low_stock = db.execute(
-        select(Variant.sku, Inventory.on_hand, Inventory.reserved)
+        select(
+            Variant.sku,
+            Product.name,
+            Variant.attributes,
+            Inventory.on_hand,
+            Inventory.reserved,
+        )
+        .join(Product, Product.id == Variant.product_id)
         .join(Inventory, Inventory.variant_id == Variant.id)
         .where(
             Variant.merchant_id == merchant_id,
@@ -74,8 +81,13 @@ def overview(
         "stock": {
             "low_stock_level": LOW_STOCK_LEVEL,
             "low": [
-                {"sku": sku, "available": on_hand - reserved}
-                for sku, on_hand, reserved in low_stock
+                {
+                    "sku": sku,
+                    "product": name,
+                    "attributes": attributes,
+                    "available": on_hand - reserved,
+                }
+                for sku, name, attributes, on_hand, reserved in low_stock
             ],
         },
         "orders": _counts(
@@ -114,7 +126,14 @@ PRICE_MAX_MINOR = 1_000_000
 def price_list(db: Session, merchant_id: str, actor: Any) -> dict[str, Any]:
     require_manager(actor)
     rows = db.execute(
-        select(Variant.id, Variant.sku, Product.id, Product.name, Variant.price_minor)
+        select(
+            Variant.id,
+            Variant.sku,
+            Product.id,
+            Product.name,
+            Variant.attributes,
+            Variant.price_minor,
+        )
         .join(Product, Product.id == Variant.product_id)
         .where(Variant.merchant_id == merchant_id, Product.merchant_id == merchant_id)
         .order_by(Variant.sku)
@@ -127,9 +146,10 @@ def price_list(db: Session, merchant_id: str, actor: Any) -> dict[str, Any]:
                 "sku": sku,
                 "product_id": product_id,
                 "product": name,
+                "attributes": attributes,
                 "price_minor": price,
             }
-            for variant_id, sku, product_id, name, price in rows
+            for variant_id, sku, product_id, name, attributes, price in rows
         ],
     }
 

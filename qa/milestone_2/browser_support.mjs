@@ -41,7 +41,7 @@ try {
   await page.getByRole('link', { name: 'View cart →', exact: true }).click();
   await page.getByRole('link', { name: /Continue to checkout/ }).click();
   const paid = page.waitForResponse((r) => r.url() === `${base}/checkouts` && r.request().method() === 'POST');
-  await page.getByRole('button', { name: 'Place simulated order', exact: true }).click();
+  await page.getByRole('button', { name: 'Place order', exact: true }).click();
   const response = await paid;
   assert.equal(response.status(), 200);
   const purchase = await response.json();

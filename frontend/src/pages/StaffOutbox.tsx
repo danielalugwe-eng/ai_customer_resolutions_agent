@@ -59,10 +59,10 @@ export function StaffOutbox({
 
   return (
     <section className="staff-refunds" aria-labelledby="staff-outbox-heading">
-      <h2 id="staff-outbox-heading">Pretend emails</h2>
+      <h2 id="staff-outbox-heading">Customer emails</h2>
       <p className="muted">
-        What this shop would have emailed to its customers. No email is really
-        sent. Part of each address is hidden.
+        The emails written for customers. Email delivery is not connected yet.
+        Part of each address is hidden.
       </p>
       <button className="button secondary" disabled={pending} onClick={load}>
         {open ? 'Refresh emails' : 'Open emails'}
@@ -73,7 +73,7 @@ export function StaffOutbox({
         ) : !outbox ? (
           <Skeleton shape="cases" rows={3} label="Finding emails…" />
         ) : outbox.emails.length === 0 ? (
-          <p>This shop has no pretend emails yet.</p>
+          <p>This shop has no emails yet.</p>
         ) : (
           <>
             {outbox.has_more && (

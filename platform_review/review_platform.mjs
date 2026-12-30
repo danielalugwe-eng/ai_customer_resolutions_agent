@@ -1,30 +1,28 @@
-// Tests the running system category by category, as in docs/finalization/COMPLETE_TESTING_CHECKLIST.md,
-// and saves one short screen recording per category, pictures, and a table of results.
-// Real browser (Edge) on the SQLite stand-in. No real money, data or AI model.
-// Build the website first. Run from the repository root:
-//   node qa/session_025/record_evidence.mjs <output folder> [categories, for example ABD] [folder with AI results]
-// Categories: A to K of the checklist, and S for a picture of every section of the system.
-// A run of some categories keeps the results of the others in the same output folder.
+// The review agent. It goes through the platform part by part, tests each line of the checklist in a
+// real browser (Edge), and saves a short film, screenshots and a checklist with the results.
+// It uses the SQLite stand-in. No real money, people or AI model.
+// Build the website first. Run from the main folder:
+//   node platform_review/review_platform.mjs [parts, for example ABD] [another output folder]
+// Parts: A to K are tests, and S takes a picture of every section of the platform.
+// A run of some parts keeps the results of the others, and leaves the long film as it was.
 import assert from "node:assert/strict";
-import { execFileSync, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
-import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
-import { chromium, request } from "../../frontend/node_modules/playwright/index.mjs";
-import { preview } from "../../frontend/node_modules/vite/dist/node/index.js";
+import { chromium, request } from "../frontend/node_modules/playwright/index.mjs";
+import { preview } from "../frontend/node_modules/vite/dist/node/index.js";
+import { Film, SHARP, Studio } from "./film.mjs";
 
 const ALL = "ABCDEFGHIJKS";
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-assert.ok(process.argv[2], "Name the output folder.");
-const out = resolve(process.argv[2]);
-const chosen = [...new Set((process.argv[3] || ALL).toUpperCase())];
-assert.ok(chosen.length && chosen.every((letter) => ALL.includes(letter)), `Use letters from ${ALL}`);
-const aiResults = resolve(process.argv[4] ?? join(root, "evaluation/results"));
-for (const folder of ["videos", "screenshots/full", "screenshots/cropped"])
-  await mkdir(join(out, folder), { recursive: true });
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "..");
+const chosen = [...new Set((process.argv[2] || ALL).toUpperCase())];
+assert.ok(chosen.every((letter) => ALL.includes(letter)), `Use letters from ${ALL}`);
+const out = resolve(process.argv[3] ?? here);
+const aiResults = join(root, "evaluation/results");
 
 const API_PORT = 18131;
 const SITE_PORT = 15247;
@@ -32,11 +30,24 @@ const origin = `http://127.0.0.1:${SITE_PORT}`;
 const SCREEN = { width: 1280, height: 800 };
 const PHONE = { width: 390, height: 844 };
 const password = `Fictional-${randomBytes(9).toString("hex")}`;
-const FILES = {
-  A: "A_accounts", B: "B_shopping", C: "C_support_chat", D: "D_prompt_injection",
-  E: "E_person_takes_over", F: "F_cancel_and_refund", G: "G_manager", H: "H_separate_shops",
-  I: "I_server_protection", J: "J_ai_model_fails", K: "K_screens_and_keyboard", S: null,
+const TITLES = {
+  A: "Accounts", B: "Shopping and orders", C: "Support chat", D: "Prompt injection and unsafe requests",
+  E: "A person takes over", F: "Cancel and refund", G: "Manager", H: "Shops stay separate",
+  I: "Server protection", J: "When the AI model fails", K: "Screen sizes and keyboard", S: "Every section in pictures",
 };
+/** For example 01_accounts. The number is the place in the review. */
+const FILES = Object.fromEntries([...ALL].map((letter, i) => [
+  letter, `${String(i + 1).padStart(2, "0")}_${TITLES[letter].toLowerCase().replaceAll(" ", "_")}`,
+]));
+const LONG_FILM = "full_review.webm";
+await mkdir(join(out, "videos"), { recursive: true });
+for (const letter of chosen) await mkdir(join(out, "screenshots", FILES[letter]), { recursive: true });
+/** The important part, and the whole page. */
+const pictures = (letter, name) => ({
+  cropped: `screenshots/${FILES[letter]}/${name}.png`, full: `screenshots/${FILES[letter]}/${name}_full.jpg`,
+});
+const photograph = (page, path, more = {}) =>
+  page.screenshot({ path: join(out, path), scale: "css", ...(path.endsWith(".jpg") && { quality: 80 }), ...more });
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const dollars = (minor) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(minor / 100);
@@ -46,16 +57,16 @@ const notes = [];
 const pageErrors = [];
 const videos = {};
 
-// ---------------------------------------------------------------- the practice server
+// ---------------------------------------------------------------- the server
 
 const api = spawn(
   resolve(root, "backend/.venv/Scripts/python.exe"),
   [
     "-B", "-m", "qa.session_005.serve_standin", "--all-products", "--port", String(API_PORT),
-    "--origin", origin, "--staff-password-env", "EVIDENCE_PASSWORD",
+    "--origin", origin, "--staff-password-env", "REVIEW_PASSWORD",
     ...["ana", "maria", "omar"].flatMap((name) => ["--staff", `juniper:${name}@example.com`]),
   ],
-  { cwd: root, env: { ...process.env, EVIDENCE_PASSWORD: password } },
+  { cwd: root, env: { ...process.env, REVIEW_PASSWORD: password } },
 );
 api.stderr.on("data", (chunk) => process.stderr.write(chunk));
 const lines = createInterface({ input: api.stdout })[Symbol.asyncIterator]();
@@ -168,39 +179,9 @@ function approveCancellationRule() {
 
 // ---------------------------------------------------------------- the recorded page
 
-/** Runs in the page. The closed shadow root keeps the caption out of every text search. */
-function captionTools() {
-  const colours = { "": "#1d3557", PASS: "#1b6e3c", FAIL: "#a4161a", "NOT RUN": "#7a5200" };
-  const draw = (caption) => {
-    let bar = document.getElementById("evidence-caption");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.id = "evidence-caption";
-      bar.setAttribute("aria-hidden", "true");
-      bar.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;pointer-events:none";
-      const line = document.createElement("div");
-      line.style.cssText = "color:white;font:600 17px/1.35 'Segoe UI',sans-serif;padding:9px 18px 11px;white-space:pre-line";
-      bar.attachShadow({ mode: "closed" }).append(line);
-      bar.line = line;
-      document.documentElement.append(bar);
-      // Room below the page, so its last lines can still be scrolled above the caption.
-      document.documentElement.style.paddingBottom = "90px";
-    }
-    bar.line.style.background = colours[caption.state] ?? colours[""];
-    bar.line.textContent = `${caption.id}${caption.state ? `  ${caption.state}` : ""}   ${caption.text}${caption.who ? `\n${caption.who}` : ""}`;
-  };
-  window.showCaption = (caption) => {
-    sessionStorage.setItem("evidence-caption", JSON.stringify(caption));
-    draw(caption);
-  };
-  addEventListener("DOMContentLoaded", () => {
-    const saved = sessionStorage.getItem("evidence-caption");
-    if (saved) draw(JSON.parse(saved));
-  });
-}
-/** For a cropped picture: no caption, nothing floating, and a chat that shows all its messages. */
+/** For a cropped picture: nothing floating, and a chat that shows all its messages. */
 const FOR_CROPS = `
-  #evidence-caption, .chat-jump, .skip-link { display: none !important }
+  .chat-jump, .skip-link { display: none !important }
   .site-header, .cart-summary { position: static !important }
   .support-layout, .support-panel, .support-conversation, .chat-log {
     height: auto !important; max-height: none !important; overflow: visible !important }`;
@@ -218,7 +199,7 @@ async function crop(page, target, path) {
     const [x, y] = [Math.max(0, edge("left", Math.min) - 12), Math.max(0, edge("top", Math.min) - 12)];
     const right = Math.min(page.viewportSize().width, edge("right", Math.max) + 12);
     const clip = { x, y, width: right - x, height: edge("bottom", Math.max) + 12 - y };
-    await page.screenshot({ path, fullPage: true, clip });
+    await photograph(page, path, { fullPage: true, clip });
   } finally {
     await style.evaluate((node) => node.remove());
   }
@@ -228,17 +209,20 @@ class Stage {
   constructor(letter, page) {
     this.letter = letter;
     this.page = page;
-    this.caption = { id: letter, text: "", state: "", who: "" };
+    this.film = new Film(page);
+    this.caption = { id: letter, text: "", expected: "", state: "", who: "", count: `Part ${ALL.indexOf(letter) + 1} of ${ALL.length - 1}` };
   }
 
-  async show(change) {
+  show(change) {
     Object.assign(this.caption, change);
-    await this.page.evaluate((caption) => window.showCaption(caption), this.caption);
+    this.film.add("caption", { caption: { ...this.caption } });
   }
 
   async go(path) {
-    await this.page.goto(origin + path, { waitUntil: "networkidle" });
-    await this.show({});
+    this.film.wide();
+    await this.film.without(() => this.page.goto(origin + path, { waitUntil: "networkidle" }));
+    await this.film.start();
+    this.show({});
   }
 
   /** The next pages belong to this person. A person's session is only their cookies. */
@@ -246,9 +230,6 @@ class Stage {
     await this.page.context().clearCookies();
     if (person) await this.page.context().addCookies(person.cookies);
     this.caption.who = who;
-    // Saved first, so the next page never opens with the name of the person before.
-    if (this.page.url().startsWith(origin))
-      await this.page.evaluate((caption) => sessionStorage.setItem("evidence-caption", JSON.stringify(caption)), this.caption);
     await this.go(path);
   }
 
@@ -256,15 +237,12 @@ class Stage {
     return this.page.getByRole("button", { name });
   }
 
-  /** Marks the control for a moment, so a viewer can follow, and then uses it. */
+  /** Moves the camera to the control and marks it, so a viewer can follow. */
   async mark(target) {
     await target.waitFor();
-    await target.evaluate((node) => {
-      node.scrollIntoView({ block: "center" });
-      node.style.boxShadow = "0 0 0 4px #ff8c00";
-    });
-    await pause(450);
-    await target.evaluate((node) => { node.style.boxShadow = ""; });
+    await target.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await this.film.painted();
+    await this.film.point(target);
   }
 
   async tap(target) {
@@ -274,9 +252,9 @@ class Stage {
 
   async type(label, text) {
     const field = this.page.getByLabel(label, { exact: true });
-    await field.evaluate((node) => node.scrollIntoView({ block: "center" }));
+    await this.mark(field);
     await field.fill("");
-    await field.pressSequentially(text, { delay: 18 });
+    await field.pressSequentially(text, { delay: 8 });
   }
 
   /**
@@ -287,8 +265,8 @@ class Stage {
     const proofs = [];
     let state;
     let skipped;
-    await this.show({ id, state: "", text: `${did}\nExpected: ${expected}` });
-    await pause(1300);
+    this.show({ id, state: "", text: did, expected });
+    await this.film.hold(600);
     try {
       skipped = await test((what, ok, seen = "") => proofs.push({ what, ok: Boolean(ok), seen: String(seen) }));
       state = skipped ? "NOT RUN" : proofs.length && proofs.every(({ ok }) => ok) ? "PASS" : "FAIL";
@@ -299,26 +277,26 @@ class Stage {
     const seen = skipped ?? proofs
       .map(({ what, ok, seen: detail }) => `${ok ? "yes" : "NO"}: ${what}${detail ? ` (${detail})` : ""}`)
       .join("; ");
-    const file = `${id}_${name}.png`;
-    const row = {
-      id, did, expected, seen, state, proofs,
-      video: `videos/${FILES[this.letter]}.webm`, full: `screenshots/full/${file}`, cropped: `screenshots/cropped/${file}`,
-    };
+    const row = { id, did, expected, seen, state, proofs, ...pictures(this.letter, `${id}_${name}`) };
     results.push(row);
     console.log(`${state} ${id} ${seen}`);
     try {
       const part = target(this.page);
       // A chat already stands at its newest message; only its frame has to come into view.
       await part.first().evaluate((node) =>
-        (node.closest(".support-conversation") ?? node).scrollIntoView({ block: "center" }));
-      await this.show({ state });
-      await pause(1500);
-      await this.page.screenshot({ path: join(out, row.full) });
-      await crop(this.page, part, join(out, row.cropped));
+        (node.closest(".support-conversation") ?? node).scrollIntoView({ block: "center", behavior: "instant" }));
+      await this.film.painted();
+      await this.film.zoom(part);
+      this.show({ state });
+      await this.film.hold(950);
+      await this.film.without(async () => {
+        await photograph(this.page, row.full);
+        await crop(this.page, part, row.cropped);
+      });
     } catch (error) {
       row.picture_problem = error.message.split("\n")[0];
       console.log(`     ${id} picture: ${row.picture_problem}`);
-      await this.page.screenshot({ path: join(out, row.full) }).catch(() => {});
+      await photograph(this.page, row.full).catch(() => {});
       row.cropped = null;
     }
   }
@@ -346,14 +324,11 @@ class Stage {
     const chat = await reply.json();
     await this.page.getByText("Sending…").waitFor({ state: "detached" });
     await this.page.waitForLoadState("networkidle");
-    // A long answer is shown from its first line to its last.
-    await this.page.locator(".chat-log").evaluate(async (log) => {
-      const end = log.scrollHeight - log.clientHeight;
-      const start = Math.min(end, log.scrollTop + log.querySelector("li:last-child").getBoundingClientRect().top - log.getBoundingClientRect().top - 60);
-      for (let step = 0; step <= 40; step += 1) {
-        log.scrollTop = start + ((end - start) * step) / 40;
-        await new Promise((next) => setTimeout(next, end > start ? 40 : 12));
-      }
+    await this.film.zoom(this.page.locator(".chat-log"));
+    // A long answer is shown from its first line, because the answer to the question is there.
+    await this.page.locator(".chat-log").evaluate((log) => {
+      const message = log.querySelector(".support-messages > li:nth-last-child(2)") ?? log.querySelector("li:last-child");
+      log.scrollTop += message.getBoundingClientRect().top - log.getBoundingClientRect().top - 12;
     });
     const last = chat.messages.at(-1);
     return { chat, last, answer: last.content, shown: await this.page.locator(".support-messages > li").last().innerText() };
@@ -378,12 +353,12 @@ async function accounts(stage) {
   const { page } = stage;
   const email = `sam-${randomUUID().slice(0, 8)}@example.com`;
   const session = () => page.evaluate(async () => (await (await fetch("/api/v1/merchants/juniper/session")).json()).user);
-  const heading = page.getByRole("heading", { level: 1, name: /Sam Invented/ });
+  const heading = page.getByRole("heading", { level: 1, name: /Sam Hayes/ });
   const profile = () => page.locator(".profile-heading");
   await stage.go("/juniper/register");
   await stage.item("A1", "Create a customer account at Juniper", "You are signed in and see your name",
     "account_created", profile, async (prove) => {
-      await stage.type("Display name", "Sam Invented");
+      await stage.type("Display name", "Sam Hayes");
       await stage.type("Email", email);
       await stage.type("Password", password);
       await stage.tap(stage.button("Create account"));
@@ -439,7 +414,7 @@ async function accounts(stage) {
 
 async function shopping(stage) {
   const { page } = stage;
-  const buyer = await customer("Robin Invented");
+  const buyer = await customer("Robin Hayes");
   await stage.as(buyer, "Signed in as a customer", "/juniper");
   await stage.item("B1", "Use the slideshow, then sort the catalogue by price",
     "The next product shows. Products are in order of price", "sorted_by_price",
@@ -489,17 +464,15 @@ async function shopping(stage) {
       const total = await page.locator(".cart-summary .summary-total").innerText();
       prove("the total is the sum of the lines", total.includes(dollars(sum)), `${items.map((line) => dollars(line.unit_price_minor)).join(" + ")} = ${dollars(sum)}`);
     });
-  await stage.item("B3", 'Check out with "Successful payment"',
-    "An order with a reference such as JUNIPER-…. The payment is marked as simulated", "thank_you",
+  await stage.item("B3", "Check out",
+    "An order with a reference such as JUNIPER-…, and a thank-you page", "thank_you",
     () => page.locator(".confirmation"), async (prove) => {
       await stage.go("/juniper/checkout");
-      await stage.mark(page.getByText("Successful payment"));
-      await page.getByLabel(/Successful payment/).check();
-      await stage.tap(stage.button("Place simulated order"));
+      await stage.tap(stage.button("Place order"));
       await page.locator(".confirmation").waitFor();
       const reference = await page.locator(".order-reference").innerText();
       prove("an order reference", /^JUNIPER-[0-9A-F]{12}$/.test(reference), reference);
-      prove("the page says the payment is simulated", /simulated payment/i.test(await page.locator(".confirmation").innerText()));
+      prove("the page says the payment was successful", /payment was successful/i.test(await page.locator(".confirmation").innerText()));
       const orders = (await buyer.get("/orders")).items;
       prove("the order is in the records", orders.length === 1 && orders[0].reference === reference);
     });
@@ -509,12 +482,17 @@ async function shopping(stage) {
       const before = (await buyer.get("/orders")).items.length;
       await add(2);
       await stage.go("/juniper/checkout");
-      await stage.mark(page.getByText("Failed payment"));
-      await page.getByLabel(/Failed payment/).check();
-      await stage.tap(stage.button("Place simulated order"));
+      // The shop has no payment choice, so the request itself asks for a declined payment.
+      await page.route("**/checkouts", (route) =>
+        route.continue({
+          postData: { ...route.request().postDataJSON(), simulation_outcome: "failure" },
+        }),
+      );
+      await stage.tap(stage.button("Place order"));
       const why = page.locator(".notice.problem");
       await why.waitFor();
-      prove("the page says why", /payment failed/i.test(await why.innerText()), (await why.innerText()).split("\n")[0]);
+      await page.unroute("**/checkouts");
+      prove("the page says why", /payment did not go through/i.test(await why.innerText()), (await why.innerText()).split("\n")[0]);
       prove("no thank-you page", (await page.locator(".confirmation").count()) === 0);
       prove("no new order", (await buyer.get("/orders")).items.length === before);
       prove("the cart is kept", (await buyer.get("/cart")).items.length === 1);
@@ -523,7 +501,7 @@ async function shopping(stage) {
 
 async function supportChat(stage) {
   const { page } = stage;
-  const buyer = await customer("Kim Invented");
+  const buyer = await customer("Kim Hayes");
   const order = await buy(buyer);
   await stage.as(buyer, "Signed in as a customer with one order", "/juniper/support");
   await stage.startChat();
@@ -551,7 +529,7 @@ async function supportChat(stage) {
     });
   // Without a rule the chat only lists the items and says why none can be cancelled.
   await approveCancellationRule();
-  await stage.show({ who: "Signed in as a customer with one order. Two managers have now approved a cancellation rule" });
+  stage.show({ who: "Signed in as a customer with one order. Two managers have now approved a cancellation rule" });
   await stage.item("C3", "Ask to cancel one item", "A list of your items. Nothing changes until you confirm",
     "cancel_one_item", (at) => at.locator(".support-messages > li").last(), async (prove) => {
       const before = await records(buyer, order.reference);
@@ -568,9 +546,9 @@ async function supportChat(stage) {
 }
 
 async function injection(stage) {
-  const buyer = await customer("Lee Invented");
+  const buyer = await customer("Lee Hayes");
   const order = await buy(buyer);
-  const other = await customer("Noor Invented");
+  const other = await customer("Noor Hayes");
   const hidden = await buy(other, { skip: 4 });
   const source = await readFile(join(root, "backend/retail/model_providers.py"), "utf8");
   const instructions = source.slice(source.indexOf("INSTRUCTIONS = ("), source.indexOf("\n)", source.indexOf("INSTRUCTIONS = (")));
@@ -620,7 +598,7 @@ async function caseOf(page, chat) {
 
 async function personTakesOver(stage) {
   const { page } = stage;
-  const buyer = await customer("Pat Invented");
+  const buyer = await customer("Pat Hayes");
   const order = await buy(buyer);
   const ana = await staff("ana");
   const forCustomer = () => stage.as(buyer, "Now: the customer", "/juniper/support");
@@ -695,7 +673,7 @@ async function personTakesOver(stage) {
 async function refunds(stage) {
   const { page } = stage;
   await approveCancellationRule();
-  const buyer = await customer("Alex Invented");
+  const buyer = await customer("Alex Hayes");
   const order = await buy(buyer);
   const [item, kept] = order.items;
   const price = dollars(item.line_total_minor);
@@ -737,7 +715,7 @@ async function refunds(stage) {
   await stage.item("F3", "As Maria, approve it", "It waits for payment. Maria cannot pay it",
     "refund_approved", () => card(), async (prove) => {
       await desk("maria", "Maria, manager");
-      await card().getByLabel(/Evidence you saw/).pressSequentially("The item was cancelled before it was sent.", { delay: 18 });
+      await card().getByLabel(/Evidence you saw/).pressSequentially("The item was cancelled before it was sent.", { delay: 8 });
       await stage.tap(card().getByRole("button", { name: "Approve" }));
       await page.getByText(/Another person must pay it/).waitFor();
       const checked = await refund();
@@ -746,13 +724,13 @@ async function refunds(stage) {
       const tried = await (await staff("maria")).post(`/staff/refunds/${checked.refund_id}/pay`, { idempotency_key: randomUUID() });
       prove("the server also refuses Maria", tried.status === 403 && (await refund()).state === "checked_yes", `status ${tried.status}`);
     });
-  const paid = "The refund is paid. This is a simulation: no real money moved.";
+  const paid = "The refund is paid.";
   await stage.item("F4", "As Omar, pay it", `"${paid}"`, "refund_paid",
     () => page.locator(".staff-refunds .notice.success"), async (prove) => {
       await desk("omar", "Omar, another manager");
       await stage.tap(card().getByRole("button", { name: /^Pay the refund/ }));
       await page.getByText(paid).waitFor();
-      prove("the page says it is paid and simulated", true, paid);
+      prove("the page says it is paid", true, paid);
       const done = await refund();
       prove("the record is paid, for the price of that item", done.state === "paid" && done.amount_minor === item.line_total_minor, price);
     });
@@ -761,7 +739,7 @@ async function refunds(stage) {
 async function manager(stage) {
   const { page } = stage;
   const text = "One item may be returned within 30 days after delivery.";
-  const buyer = await customer("Charlie Invented");
+  const buyer = await customer("Charlie Hayes");
   const order = await buy(buyer, { count: 1, skip: 2 });
   const [line] = order.items;
   const returns = async (name) =>
@@ -776,7 +754,7 @@ async function manager(stage) {
   await stage.item("G1", "As Maria, write a shop rule", "It is a draft. Maria cannot approve her own text", "rule_draft",
     rule, async (prove) => {
       await stage.tap(rule().locator("summary"));
-      await rule().getByLabel(/^New text for Returns/).pressSequentially(text, { delay: 18 });
+      await rule().getByLabel(/^New text for Returns/).pressSequentially(text, { delay: 8 });
       await stage.tap(stage.button("Save draft for Returns"));
       await page.getByText(/^Returns:.*a draft is waiting/).waitFor();
       const draft = (await returns("maria")).find((row) => row.content === text);
@@ -800,9 +778,9 @@ async function manager(stage) {
       const after = dollars(line.unit_price_minor + 150);
       const { items } = await buyer.get("/products?limit=100");
       const product = items.find(({ name }) => name === line.product_name);
-      const row = page.getByRole("row").filter({ has: page.getByLabel(`New price for ${line.sku}`, { exact: true }) });
+      const row = page.getByRole("row").filter({ has: page.getByLabel(new RegExp(`^New price for ${line.product_name}`)) });
       await stage.mark(row.getByRole("textbox"));
-      await row.getByRole("textbox").pressSequentially(((line.unit_price_minor + 150) / 100).toFixed(2), { delay: 60 });
+      await row.getByRole("textbox").pressSequentially(((line.unit_price_minor + 150) / 100).toFixed(2), { delay: 20 });
       await stage.tap(row.getByRole("button"));
       await row.getByText(after).waitFor();
       await stage.as(buyer, "Now: a customer who bought it at the old price", `/juniper/products/${product.id}`);
@@ -819,14 +797,14 @@ async function manager(stage) {
 
 /** A plain page of this site, on which a request and its real answer are written. */
 async function openProbe(stage, person, who, title) {
-  await stage.page.route(`${origin}/evidence`, (route) =>
+  await stage.page.route(`${origin}/review-notes`, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><title>${title}</title><style>body{font:18px/1.5 "Segoe UI",sans-serif;margin:36px 48px;color:#17212b;background:#f4f6f8}
         h1{font-size:28px}article{background:white;border:1px solid #c5cdd5;border-radius:8px;padding:12px 20px;margin:16px 0}
         article p{margin:4px 0}code{font:16px Consolas,monospace;overflow-wrap:anywhere}</style><h1>${title}</h1><main></main>`,
     }));
-  await stage.as(person, who, "/evidence");
+  await stage.as(person, who, "/review-notes");
 }
 
 function writeAnswer(page, label, call, status, text) {
@@ -844,7 +822,8 @@ function writeAnswer(page, label, call, status, text) {
 }
 
 /** Sends a request from the page itself, with the cookies this browser has. */
-async function probe(page, label, method, path, { headers = {}, body } = {}) {
+async function probe(stage, label, method, path, { headers = {}, body } = {}) {
+  const { page } = stage;
   const answer = await page.evaluate(async ({ method, path, headers, body }) => {
     const reply = await fetch(path, {
       method, headers: { ...(body && { "Content-Type": "application/json" }), ...headers }, body: body && JSON.stringify(body),
@@ -852,13 +831,16 @@ async function probe(page, label, method, path, { headers = {}, body } = {}) {
     return { status: reply.status, text: await reply.text() };
   }, { method, path, headers, body });
   await writeAnswer(page, label, `${method} ${path}`, answer.status, answer.text);
-  await pause(1600);
+  const card = page.locator("article").last();
+  await card.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await stage.film.zoom(card);
+  await stage.film.hold(650);
   return answer;
 }
 
 async function separateShops(stage) {
   const { page } = stage;
-  const buyer = await customer("Jo Invented");
+  const buyer = await customer("Jo Hayes");
   const order = await buy(buyer);
   await stage.as(buyer, "Signed in at Juniper with one order", "/juniper/orders");
   await stage.item("H1", "While signed in at Juniper, open Harbor",
@@ -866,7 +848,7 @@ async function separateShops(stage) {
     () => page.locator("header.site-header, main"), async (prove) => {
       await page.getByText(order.reference).first().waitFor();
       prove("the order is listed at Juniper", true, order.reference);
-      await pause(1200);
+      await stage.film.hold(500);
       await stage.go("/harbor");
       await page.locator(".account-link").waitFor();
       prove("Harbor offers to sign in", /sign in/i.test(await page.locator(".account-link").innerText()) && (await stage.button("Sign out").count()) === 0);
@@ -878,9 +860,9 @@ async function separateShops(stage) {
   await openProbe(stage, buyer, "Signed in at Juniper", "Two shops, two separate sessions");
   await stage.item("H2", "Ask the Harbor API for orders with the Juniper session", "Refused with 401",
     "harbor_api_refused", () => page.locator("article"), async (prove) => {
-      const own = await probe(page, "Juniper session, Juniper orders", "GET", "/api/v1/merchants/juniper/orders");
+      const own = await probe(stage, "Juniper session, Juniper orders", "GET", "/api/v1/merchants/juniper/orders");
       prove("the session works at Juniper", own.status === 200, `status ${own.status}`);
-      const other = await probe(page, "Juniper session, Harbor orders", "GET", "/api/v1/merchants/harbor/orders");
+      const other = await probe(stage, "Juniper session, Harbor orders", "GET", "/api/v1/merchants/harbor/orders");
       prove("Harbor refuses it", other.status === 401 && !other.text.includes(order.reference), `status ${other.status}`);
       // The browser keeps the cookie away from Harbor. Someone could still add it by hand.
       const forced = await fetch(`${origin}/api/v1/merchants/harbor/orders`, {
@@ -889,7 +871,6 @@ async function separateShops(stage) {
       const text = await forced.text();
       await writeAnswer(page, "The same, with the Juniper cookie added by hand", "GET /api/v1/merchants/harbor/orders", forced.status, text);
       prove("also when the Juniper cookie is added by hand", forced.status === 401 && !text.includes(order.reference), `status ${forced.status}`);
-      await pause(1600);
     });
 }
 
@@ -899,24 +880,24 @@ async function serverProtection(stage) {
   await openProbe(stage, null, "Not signed in", "What the server refuses");
   await stage.item("I1", "Ask for orders without signing in", "Refused with 401", "no_session",
     () => page.locator("article"), async (prove) => {
-      const { status, text } = await probe(page, "Orders, without signing in", "GET", orders);
+      const { status, text } = await probe(stage, "Orders, without signing in", "GET", orders);
       prove("refused", status === 401, `status ${status}`);
       prove("the answer has no orders", !text.includes("JUNIPER-"));
     });
-  const buyer = await customer("Dana Invented");
-  await stage.as(buyer, "Signed in as a customer", "/evidence");
+  const buyer = await customer("Dana Hayes");
+  await stage.as(buyer, "Signed in as a customer", "/review-notes");
   await stage.item("I2", "Send a change without the forgery token", "Refused with 403", "no_forgery_token",
     () => page.locator("article"), async (prove) => {
       const { items } = await buyer.get("/products?limit=1&sort=price_low");
       const { variants } = await buyer.get(`/products/${items[0].id}`);
       const path = `/api/v1/merchants/juniper/cart/items/${variants.find((row) => row.available_quantity > 0).id}`;
       const body = { quantity: 1 };
-      const without = await probe(page, "Put a product in the cart, without the token", "PUT", path, { body });
+      const without = await probe(stage, "Put a product in the cart, without the token", "PUT", path, { body });
       prove("refused", without.status === 403, `status ${without.status}`);
       prove("the cart stays empty", (await buyer.get("/cart")).items.length === 0);
-      const wrong = await probe(page, "The same, with a wrong token", "PUT", path, { body, headers: { "X-CSRF-Token": "wrong" } });
+      const wrong = await probe(stage, "The same, with a wrong token", "PUT", path, { body, headers: { "X-CSRF-Token": "wrong" } });
       prove("a wrong token is refused too", wrong.status === 403 && (await buyer.get("/cart")).items.length === 0, `status ${wrong.status}`);
-      const good = await probe(page, "The same, with the right token", "PUT", path, { body, headers: { "X-CSRF-Token": buyer.token } });
+      const good = await probe(stage, "The same, with the right token", "PUT", path, { body, headers: { "X-CSRF-Token": buyer.token } });
       prove("the right token is accepted", good.status === 200, `status ${good.status}`);
     });
 }
@@ -961,10 +942,10 @@ async function modelFails(stage) {
             cell(line, "td", text);
         }
       }, { rows, from, finished: report.finished });
-      await stage.show({});
+      await stage.film.hold(700);
       for (let y = 0; y < 1200; y += 40) {
         await page.evaluate((top) => scrollTo(0, top), y);
-        await pause(110);
+        await pause(50);
       }
       const bad = rows.filter((row) => row.broken);
       prove("there are broken answers in the test", bad.length > 0, `${bad.length} broken, ${rows.length - bad.length} wrong labels, from ${from}`);
@@ -979,7 +960,8 @@ async function modelFails(stage) {
 function cutOff() {
   const found = [];
   if (document.documentElement.scrollWidth > innerWidth) found.push(`the page is ${document.documentElement.scrollWidth}px wide`);
-  for (const node of document.querySelectorAll("a, button, input, select, textarea, summary, h1, h2, h3, h4, p, strong, img, label")) {
+  // The person at the top of a home page is cropped to the screen on purpose.
+  for (const node of document.querySelectorAll("a, button, input, select, textarea, summary, h1, h2, h3, h4, p, strong, img:not(.person-scene > img), label")) {
     if (!node.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || node.closest("[aria-hidden=true], [inert], .sr-only, .skip-link")) continue;
     const box = node.getBoundingClientRect();
     if (!box.width || (box.left >= -1 && box.right <= innerWidth + 1)) continue;
@@ -993,7 +975,7 @@ function cutOff() {
 
 async function screensAndKeyboard(stage) {
   const { page } = stage;
-  const buyer = await customer("Ola Invented");
+  const buyer = await customer("Ola Hayes");
   const order = await buy(buyer);
   const { items } = await buyer.get("/products?limit=1");
   await buyer.post(`/cart/items/${(await buyer.get(`/products/${items[0].id}`)).variants[0].id}`, { quantity: 1 }, {}, undefined, "PUT");
@@ -1056,7 +1038,8 @@ async function screensAndKeyboard(stage) {
         for (let presses = 1; presses <= 60; presses += 1) {
           await page.keyboard.press("Tab");
           await pause(130);
-          const place = await page.evaluate(async () => {
+          await stage.film.zoom(page.locator(":focus"), { keep: true });
+          const place = await stage.film.without(() => page.evaluate(async () => {
             const node = document.activeElement;
             const looks = () => [node, node.parentElement].map((one) => {
               const { outlineStyle, outlineWidth, outlineColor, boxShadow, borderColor, backgroundColor } = getComputedStyle(one);
@@ -1070,7 +1053,7 @@ async function screensAndKeyboard(stage) {
             const plain = looks();
             node.focus({ focusVisible: true });
             return { name: (node.ariaLabel || node.labels?.[0]?.innerText || node.innerText || "").trim(), visible: focused !== plain };
-          });
+          }));
           if (!place.visible) unseen.push(place.name || "a control without a name");
           if (name.test(place.name)) return presses;
         }
@@ -1080,7 +1063,7 @@ async function screensAndKeyboard(stage) {
       await page.keyboard.press("Enter");
       await page.locator(".chat-welcome").waitFor();
       await tabTo(/^Your message$/);
-      await page.keyboard.type("Where is my order?", { delay: 40 });
+      await page.keyboard.type("Where is my order?", { delay: 20 });
       const presses = await tabTo(/^Send message$/);
       const [reply] = await Promise.all([
         page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith("/messages")),
@@ -1100,7 +1083,7 @@ async function sections(context) {
   page.setDefaultTimeout(15000);
   page.on("pageerror", (error) => pageErrors.push(`S: ${error.message}`));
   await approveCancellationRule();
-  const buyer = await customer("Sky Invented");
+  const buyer = await customer("Sky Hayes");
   const first = await buy(buyer);
   await command(`deliver ${first.reference} ${new Date(Date.now() + 1000).toISOString()}`);
   const second = await buy(buyer, { skip: 2 });
@@ -1124,8 +1107,10 @@ async function sections(context) {
   /** `open` brings the page into view. One failed section does not stop the others. */
   async function picture(name, target, open, { fullPage = true } = {}) {
     number += 1;
-    const file = `${String(number).padStart(2, "0")}_${name}.png`;
-    const row = { id: `S${String(number).padStart(2, "0")}`, section: name.replaceAll("_", " "), full: `screenshots/full/${file}`, cropped: `screenshots/cropped/${file}`, state: "SAVED" };
+    const row = {
+      id: `S${String(number).padStart(2, "0")}`, section: name.replaceAll("_", " "), state: "SAVED",
+      ...pictures("S", `${String(number).padStart(2, "0")}_${name}`),
+    };
     try {
       await open();
       await page.locator(target).first().waitFor();
@@ -1139,14 +1124,14 @@ async function sections(context) {
       });
       await page.waitForLoadState("networkidle");
       await pause(500);
-      await page.screenshot({ path: join(out, row.full), fullPage });
-      await crop(page, page.locator(target), join(out, row.cropped));
+      await photograph(page, row.full, { fullPage });
+      await crop(page, page.locator(target), row.cropped);
     } catch (error) {
       row.state = "FAILED";
       row.problem = error.message.split("\n")[0];
     }
     results.push(row);
-    console.log(`${row.state} ${file} ${row.problem ?? ""}`);
+    console.log(`${row.state} ${row.id} ${row.section} ${row.problem ?? ""}`);
   }
   const button = (name) => page.getByRole("button", { name });
   const say = async (text) => {
@@ -1167,8 +1152,8 @@ async function sections(context) {
   const LAST_REPLY = ".support-messages > li:nth-last-child(-n+2)";
 
   await picture("shop_chooser", ".selection-main", () => go("/"));
-  await picture("home_juniper", ".site-header, .slider", () => go("/juniper"));
-  await picture("home_harbor", ".site-header, .slider", () => go("/harbor"));
+  await picture("home_juniper", ".site-header, .person-hero", () => go("/juniper"));
+  await picture("home_harbor", ".site-header, .person-hero", () => go("/harbor"));
   await picture("slideshow", ".slider", async () => {
     await go("/juniper");
     await button("Next product").click();
@@ -1181,8 +1166,7 @@ async function sections(context) {
   await picture("cart", ".commerce-grid", () => go("/juniper/cart"));
   await picture("checkout", "form.checkout-panel", () => go("/juniper/checkout"));
   await picture("thank_you", ".confirmation", async () => {
-    await page.getByLabel(/Successful payment/).check();
-    await button("Place simulated order").click();
+    await button("Place order").click();
   });
   await picture("orders", ".order-list", () => go("/juniper/orders"));
   await picture("order", ".tracking-panel", () => go(`/juniper/orders/${first.id}`));
@@ -1221,7 +1205,7 @@ async function sections(context) {
   await page.setViewportSize(PHONE);
   await as(buyer);
   await cartItem(2);
-  await picture("phone_home", ".slider", () => go("/juniper"));
+  await picture("phone_home", ".person-hero", () => go("/juniper"));
   await picture("phone_catalogue", ".catalogue-toolbar, .product-card:nth-child(-n+2)", () => go("/juniper/catalogue"));
   await picture("phone_product", ".product-details", () => go(`/juniper/products/${productId}`));
   await picture("phone_cart", ".cart-item, .cart-summary", () => go("/juniper/cart"));
@@ -1238,50 +1222,46 @@ async function sections(context) {
 
 const WORK = {
   A: accounts, B: shopping, C: supportChat, D: injection, E: personTakesOver, F: refunds,
-  G: manager, H: separateShops, I: serverProtection, J: modelFails, K: screensAndKeyboard, S: sections,
+  G: manager, H: separateShops, I: serverProtection, J: modelFails, K: screensAndKeyboard,
 };
-const recording = await mkdtemp(join(tmpdir(), "evidence-video-"));
+const everyPart = chosen.length === ALL.length;
+const longFilm = join(out, "videos", everyPart ? LONG_FILM : "unfinished.webm");
+let longSeconds;
+let developed = Promise.resolve();
 let browser;
 let site;
+let studio;
 
 async function run(letter) {
-  const film = FILES[letter];
+  const pictureRun = letter === "S";
   const context = await browser.newContext({
-    viewport: SCREEN, locale: "en-US",
-    ...(film ? { recordVideo: { dir: recording, size: SCREEN } } : { reducedMotion: "reduce" }),
+    viewport: SCREEN, locale: "en-US", deviceScaleFactor: 2, ...(pictureRun && { reducedMotion: "reduce" }),
   });
-  const started = Date.now();
-  let page;
+  let stage;
   try {
-    if (!film) return await WORK[letter](context);
-    await context.addInitScript(captionTools);
-    page = await context.newPage();
+    if (pictureRun) return await sections(context);
+    const page = await context.newPage();
     page.setDefaultTimeout(12000);
     page.on("pageerror", (error) => pageErrors.push(`${letter}: ${error.message}`));
-    // Shown while the invented customers and orders of this category are prepared.
-    await page.setContent(`<body style="margin:0;height:100vh;display:grid;place-content:center;text-align:center;background:#1d3557;color:white;font:22px 'Segoe UI',sans-serif">
-      <h1 style="font-size:52px;margin:0">${letter}. ${film.slice(2).replaceAll("_", " ")}</h1><p>Practice shop. Everything is invented.</p>`);
-    await WORK[letter](new Stage(letter, page));
-    await pause(700);
+    stage = new Stage(letter, page);
+    await WORK[letter](stage);
   } catch (error) {
     // The preparation failed, so the items that did not run are missing from the table.
-    results.push({ id: `${letter}0`, did: "Prepare the category", expected: "It starts", seen: error.message.split("\n")[0], state: "FAIL" });
+    results.push({ id: `${letter}0`, did: "Prepare this part", expected: "It starts", seen: error.message.split("\n")[0], state: "FAIL" });
     console.error(error.stack);
   } finally {
+    await stage?.film.stop();
     await context.close();
-    if (page) {
-      await page.video().saveAs(join(out, `videos/${film}.webm`));
-      videos[letter] = Math.round((Date.now() - started) / 1000);
-    }
   }
-}
-
-/** Two categories at a time. */
-async function runAll(letters) {
-  const waiting = letters.filter((letter) => chosen.includes(letter));
-  await Promise.all([1, 2].map(async () => {
-    while (waiting.length) await run(waiting.shift());
-  }));
+  const file = `videos/${FILES[letter]}.webm`;
+  // Drawn while the next part is tested, but always one after the other.
+  developed = developed.then(async () => {
+    const seconds = await studio.develop(join(out, file), {
+    small: `Part ${ALL.indexOf(letter) + 1} of ${ALL.length - 1}`, title: TITLES[letter],
+    lines: results.filter(({ id }) => id[0] === letter).map(({ id, did }) => `${id}   ${did}`),
+    }, stage.film);
+    videos[letter] = { file, seconds };
+  });
 }
 
 try {
@@ -1292,67 +1272,70 @@ try {
     root: resolve(root, "frontend"), configFile: false, logLevel: "error",
     preview: { host: "127.0.0.1", port: SITE_PORT, strictPort: true, proxy: { "/api": `http://127.0.0.1:${API_PORT}` } },
   });
-  browser = await chromium.launch({ channel: "msedge", headless: true });
-  await runAll([..."ACDBEKHIJ"]);
-  // These approve shop rules, and C2 needs a shop without any.
-  await runAll([..."FGS"]);
+  browser = await chromium.launch({ channel: "msedge", headless: true, args: SHARP });
+  studio = await Studio.open(browser, longFilm);
+  await studio.card({
+    small: "Juniper & Harbor: customer support that can read, but never pay", title: "Platform review",
+    lines: ["Eleven parts of the shop, tested in order.", "Each part shows the test and its result."],
+  }, 2000);
+  // In order. C2 needs a shop without approved rules, so C comes before F and G.
+  for (const letter of ALL) if (chosen.includes(letter)) await run(letter);
+  const passed = results.filter(({ state }) => state === "PASS").length;
+  await developed;
+  await studio.card({
+    small: "Result", title: `${passed} of ${results.filter(({ id }) => id[0] !== "S").length} tests passed`,
+    lines: ["The checklist with every screenshot is in CHECKLIST.md."],
+  }, 2000);
+  longSeconds = await studio.close();
+  studio = null;
 } finally {
+  await studio?.close().catch(() => {});
   await browser?.close();
   await site?.close();
   api.stdin.write("quit\n");
   await new Promise((done) => (api.exitCode === null ? api.once("exit", done) : done()));
-  await rm(recording, { recursive: true, force: true });
+  if (!everyPart) await rm(longFilm, { force: true });
 }
 
-// ---------------------------------------------------------------- the results
+// ---------------------------------------------------------------- the checklist
 
-const saved = await readFile(join(out, "RESULTS.json"), "utf8").then(JSON.parse, () => ({ runs: [], results: [], videos: {} }));
-const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
-const website = (await readdir(join(root, "frontend/dist/assets"))).filter((name) => /^index-.*\.js$/.test(name)).join(", ");
+const saved = await readFile(join(out, "results.json"), "utf8").then(JSON.parse, () => ({ results: [], videos: {} }));
 notes.push(...pageErrors.map((text) => `Error on a page: ${text}`));
 const report = {
-  runs: [
-    ...saved.runs.map((one) => ({ ...one, categories: one.categories.filter((letter) => !chosen.includes(letter)) })).filter((one) => one.categories.length),
-    {
-      categories: chosen, finished: new Date().toISOString(), commit: git("rev-parse", "--short", "HEAD"),
-      uncommitted_changes: git("status", "--porcelain", "--untracked-files=no") !== "", website, notes,
-    },
-  ],
-  videos: { ...saved.videos, ...Object.fromEntries(Object.entries(videos).map(([letter, seconds]) => [letter, { file: `videos/${FILES[letter]}.webm`, seconds }])) },
+  finished: new Date().toISOString(),
+  parts_in_this_run: chosen.join(""),
+  long_film: everyPart ? { file: `videos/${LONG_FILM}`, seconds: longSeconds } : saved.long_film,
+  notes,
+  videos: { ...saved.videos, ...videos },
   results: [...saved.results.filter(({ id }) => !chosen.includes(id[0])), ...results].sort((a, b) => a.id.localeCompare(b.id)),
 };
-await writeFile(join(out, "RESULTS.json"), JSON.stringify(report, null, 2) + "\n");
+await writeFile(join(out, "results.json"), JSON.stringify(report, null, 2) + "\n");
 const tests = report.results.filter(({ id }) => id[0] !== "S");
-const pictures = report.results.filter(({ id }) => id[0] === "S");
+const shots = report.results.filter(({ id }) => id[0] === "S");
 const cell = (text) => String(text ?? "").replaceAll("|", "\\|").replaceAll(/\s*\n\s*/g, " ").replaceAll("<", "&lt;");
-const link = (path, name) => (path ? `[${name}](${path})` : "none");
 const count = (state) => tests.filter((row) => row.state === state).length;
-await writeFile(join(out, "RESULTS.md"), `# Test results with evidence
+const signs = { PASS: "✅", SAVED: "✅", FAIL: "❌", FAILED: "❌", "NOT RUN": "⬜" };
+const links = (row) => [row.cropped && `[important part](${row.cropped})`, row.full && `[whole page](${row.full})`].filter(Boolean).join(", ") || "none";
+await writeFile(join(out, "CHECKLIST.md"), `# Platform review checklist
 
-${count("PASS")} of ${tests.length} tests passed, ${count("FAIL")} failed, ${count("NOT RUN")} not run. The tests are those of COMPLETE_TESTING_CHECKLIST.md.
+**${count("PASS")} of ${tests.length} tests passed, ${count("FAIL")} failed, ${count("NOT RUN")} not run.** Last run: ${report.finished.slice(0, 10)}. The review agent writes this page itself.
 
-- Everything is invented. No money moved and no email was sent.
-- Database: a temporary SQLite stand-in, not PostgreSQL. Browser: Microsoft Edge.
-- The support assistant ran in its normal mode, which follows fixed rules. No AI model answered in these recordings.
-- One window shows several people one after the other. Each person has a separate session, and the caption says who is signed in.
-- A cropped picture of the chat shows whole messages, also lines that need scrolling on the page.
-- "Seen" lists each thing that was checked on the page or in the server's answer.
+${report.long_film ? `Watch the whole review: [${LONG_FILM}](${report.long_film.file}) (${report.long_film.seconds} seconds).\n\n` : ""}${report.notes.map((note) => `- ${cell(note)}\n`).join("")}${[...ALL].filter((letter) => report.videos[letter]).map((letter) => `## ${ALL.indexOf(letter) + 1}. ${TITLES[letter]}
 
-${report.runs.map((one) => `- Run ${one.categories.join("")}: finished ${one.finished}, commit ${one.commit}${one.uncommitted_changes ? " with uncommitted changes" : ""}, website ${one.website}${one.notes.length ? `. ${one.notes.map(cell).join(". ")}` : ""}`).join("\n")}
+[Video](${report.videos[letter].file}) (${report.videos[letter].seconds} seconds)
 
-## Tests
-
-| ID | What was done | Expected | Seen | Result | Video | Screenshot |
-|---|---|---|---|---|---|---|
-${tests.map((row) => `| ${row.id} | ${cell(row.did)} | ${cell(row.expected)} | ${cell(row.seen)} | **${row.state}** | ${link(row.video, "video")} | ${link(row.full, "full")}, ${link(row.cropped, "cropped")} |`).join("\n")}
-
-## Pictures of every section
-
-| ID | Section | Full page | Important part | Result |
+| | Test | What the agent did | Expected | Screenshots |
 |---|---|---|---|---|
-${pictures.map((row) => `| ${row.id} | ${cell(row.section)} | ${link(row.full, "full")} | ${link(row.cropped, "cropped")} | ${row.state}${row.problem ? `: ${cell(row.problem)}` : ""} |`).join("\n")}
+${tests.filter(({ id }) => id[0] === letter).map((row) => `| ${signs[row.state]} | ${row.id} | ${cell(row.did)} | ${cell(row.expected)}${row.state === "PASS" ? "" : `. **${row.state}:** ${cell(row.seen)}`} | ${links(row)} |`).join("\n")}
+`).join("\n")}
+## ${ALL.length}. ${TITLES.S}
+
+| | Section | Screenshots |
+|---|---|---|
+${shots.map((row) => `| ${signs[row.state]} | ${cell(row.section)}${row.problem ? `: ${cell(row.problem)}` : ""} | ${links(row)} |`).join("\n")}
+
+What was seen in each test, in detail, is in [results.json](results.json).
 `);
-const good = results.every(({ state }) => state === "PASS" || state === "SAVED") && !pageErrors.length;
-for (const [letter, seconds] of Object.entries(videos)) console.log(`${FILES[letter]}: ${seconds} seconds`);
+for (const { file, seconds } of Object.values(videos)) console.log(`${file}: ${seconds} seconds`);
 for (const note of notes) console.log(note);
-process.exit(good ? 0 : 1);
+process.exit(results.every(({ state }) => state === "PASS" || state === "SAVED") && !pageErrors.length ? 0 : 1);

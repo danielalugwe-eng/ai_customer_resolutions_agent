@@ -201,7 +201,7 @@ async function addToCart(page, slug) {
 async function buy(page, slug = "juniper") {
   await addToCart(page, slug);
   await page.goto(`${origin}/${slug}/checkout`);
-  await button(page, "Place simulated order").click();
+  await button(page, "Place order").click();
   return (await page.locator(".order-reference").innerText()).trim();
 }
 
@@ -255,7 +255,7 @@ async function staffSignIn(page, name, slug = "juniper") {
   await page.getByLabel("Staff email").fill(`${name}@example.com`);
   await page.getByLabel("Password").fill(password);
   await button(page, "Sign in to staff desk").click();
-  await page.getByText(`Signed in as Simulation staff (${name})`).waitFor();
+  await page.getByText(`Signed in as Store staff (${name})`).waitFor();
 }
 
 async function staffDesk(name, slug = "juniper") {
@@ -688,7 +688,7 @@ async function clockScenario(
         });
         await page.unroute("**/staff/**", block);
         await page
-          .getByText(`Signed in as Simulation staff (${returnsAs})`)
+          .getByText(`Signed in as Store staff (${returnsAs})`)
           .waitFor({ timeout: 75_000 });
         check(
           `${returnsAs} never sees the hidden case or the text`,
@@ -1143,7 +1143,7 @@ async function stateScenarios(buyer) {
       const before = (await orders(buyer)).length;
       await addToCart(buyer, "juniper");
       await buyer.goto(`${origin}/juniper/checkout`);
-      await button(buyer, "Place simulated order").waitFor();
+      await button(buyer, "Place order").waitFor();
       await shot(buyer, "initial");
       let posts = 0;
       await buyer.route("**/checkouts", async (route) => {
@@ -1152,8 +1152,8 @@ async function stateScenarios(buyer) {
         await pause(3000);
         await route.fulfill({ response: answer }).catch(() => {});
       });
-      await button(buyer, "Place simulated order").dblclick();
-      await button(buyer, "Checking your simulated payment…").waitFor();
+      await button(buyer, "Place order").dblclick();
+      await button(buyer, "Placing your order…").waitFor();
       await pause(1000);
       check("The double click sends one request", posts === 1, `${posts}`);
       await shot(buyer, "waiting");
@@ -1199,7 +1199,7 @@ async function stateScenarios(buyer) {
       await tab.getByLabel(/^Quantity for/).fill("3");
       await tab.getByText("Items (3)").waitFor();
       await shot(tab, "tab2_changes_cart");
-      await button(buyer, "Place simulated order").click();
+      await button(buyer, "Place order").click();
       const alert = buyer.getByRole("alert");
       await alert.waitFor();
       await buyer.getByText("Items (3)").waitFor();
@@ -1226,7 +1226,7 @@ async function stateScenarios(buyer) {
     {
       objective: "A customer sees the result of a failed payment",
       preconditions: "Checkout open with one item, 1440 by 900 window",
-      action: "Choose Failed payment and place the order",
+      action: "Place the order while the payment is declined",
       expected: "A message in view without scrolling; no successful order",
       automated_test: "frontend_qa.mjs",
     },
@@ -1234,11 +1234,17 @@ async function stateScenarios(buyer) {
       const before = (await orders(buyer)).length;
       await addToCart(buyer, "juniper");
       await buyer.goto(`${origin}/juniper/checkout`);
-      await buyer.getByRole("radio", { name: /Failed payment/ }).check();
+      // The shop has no payment choice, so the request itself asks for a declined payment.
+      await buyer.route("**/checkouts", (route) =>
+        route.continue({
+          postData: { ...route.request().postDataJSON(), simulation_outcome: "failure" },
+        }),
+      );
       await shot(buyer, "input");
-      await button(buyer, "Place simulated order").click();
-      const message = buyer.getByText(/Simulated payment failed/);
+      await button(buyer, "Place order").click();
+      const message = buyer.getByText(/Your payment did not go through/);
       await message.waitFor();
+      await buyer.unroute("**/checkouts");
       check(
         "The message is in view, without scrolling",
         await inView(buyer, message),
@@ -1639,15 +1645,8 @@ async function keyboardScenarios() {
       await page.getByText("Items (1)").waitFor();
       await tabTo(page, /^Continue to checkout/);
       await enter(page);
-      await page.getByRole("radio", { name: /Successful/ }).waitFor();
-      await tabTo(page, /^Successful payment/);
-      await page.keyboard.press("ArrowDown");
-      const moved = await page
-        .getByRole("radio", { name: /Failed/ })
-        .isChecked();
-      await page.keyboard.press("ArrowUp");
-      check("The arrow keys change the payment choice", moved);
-      await tabTo(page, /^Place simulated order$/, 2);
+      await button(page, "Place order").waitFor();
+      await tabTo(page, /^Place order$/);
       await shot(page, "order_button_focused");
       await enter(page);
       const reference = await page.locator(".order-reference").innerText();
@@ -2026,7 +2025,7 @@ async function reviewScenarios(buyer) {
         await page.setViewportSize({ width, height });
         for (const problem of ["refused", "failed payment"]) {
           await page.goto(`${origin}/juniper/checkout`);
-          const order = button(page, "Place simulated order");
+          const order = button(page, "Place order");
           await order.waitFor();
           if (problem === "refused")
             await page.route("**/checkouts", (route) =>
@@ -2040,8 +2039,14 @@ async function reviewScenarios(buyer) {
                 },
               }),
             );
-          else
-            await page.getByRole("radio", { name: /Failed payment/ }).check();
+          else {
+            // The shop has no payment choice, so the request itself asks for a declined payment.
+            await page.route("**/checkouts", (route) =>
+              route.continue({
+                postData: { ...route.request().postDataJSON(), simulation_outcome: "failure" },
+              }),
+            );
+          }
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.mouse.move(width / 2, height / 2);
           let box = await order.boundingBox();
@@ -2058,7 +2063,7 @@ async function reviewScenarios(buyer) {
             problem === "refused"
               ? page.locator(".error-panel", { hasText: "Your cart changed." })
               : page.locator(".notice", {
-                  hasText: "Simulated payment failed",
+                  hasText: "Your payment did not go through",
                 });
           await message.waitFor();
           const seen = await inView(page, message);
@@ -2524,11 +2529,11 @@ async function stoppedServerScenario() {
       const shopper = await person("juniper", "Shopper");
       await addToCart(shopper, "juniper");
       await shopper.goto(`${origin}/juniper/checkout`);
-      await button(shopper, "Place simulated order").waitFor();
+      await button(shopper, "Place order").waitFor();
       await shot(shopper, "initial");
       await server.stop();
       server = null;
-      await button(shopper, "Place simulated order").click();
+      await button(shopper, "Place order").click();
       await button(shopper, "Retry the same checkout").waitFor();
       const alert = shopper.getByRole("alert");
       check(

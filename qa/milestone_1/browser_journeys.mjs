@@ -66,23 +66,31 @@ async function addAndReview(page, product, size) {
   await page.getByRole('link', { name: /Continue to checkout/ }).waitFor();
   await page.getByRole('link', { name: /Continue to checkout/ }).click();
   await page
-    .getByRole('button', { name: 'Place simulated order', exact: true })
+    .getByRole('button', { name: 'Place order', exact: true })
     .waitFor();
 }
 
 async function pay(page, outcome) {
-  await page
-    .getByRole('radio', {
-      name: outcome === 'failure' ? /Failed payment/ : /Successful payment/,
-    })
-    .check();
+  // The shop has no payment choice, so the request itself asks for a declined payment.
+  if (outcome === 'failure')
+    await page.route(
+      '**/checkouts',
+      (route) =>
+        route.continue({
+          postData: {
+            ...route.request().postDataJSON(),
+            simulation_outcome: 'failure',
+          },
+        }),
+      { times: 1 },
+    );
   const responsePromise = page.waitForResponse(
     (response) =>
       response.url() === `${apiBase}/checkouts` &&
       response.request().method() === 'POST',
   );
   await page
-    .getByRole('button', { name: 'Place simulated order', exact: true })
+    .getByRole('button', { name: 'Place order', exact: true })
     .click();
   const response = await responsePromise;
   return {

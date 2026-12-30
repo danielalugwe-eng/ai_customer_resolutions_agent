@@ -201,12 +201,14 @@ describe('the development inspector page', () => {
     );
   });
 
-  it('marks itself as development-only and explains the simulated mode', async () => {
+  it('marks itself as development-only and explains the mode', async () => {
     showInspector();
     expect(
       await screen.findByText(/Development inspector · test data only/),
     ).toBeInTheDocument();
-    expect(screen.getByText(/no AI model is connected/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/No language model is connected/),
+    ).toBeInTheDocument();
     expect(
       screen.getByText('Model reasoning or chain-of-thought.'),
     ).toBeInTheDocument();

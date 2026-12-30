@@ -1,16 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, api, errorMessage } from '../api';
-import { ErrorState, Notice, Skeleton } from '../components';
+import {
+  attributesLabel,
+  ErrorState,
+  humanize,
+  Notice,
+  Skeleton,
+} from '../components';
 import { useShop } from '../shop';
 import { ManagerNames } from './ManagerNames';
 import { ManagerPolicies } from './ManagerPolicies';
+
+interface Option {
+  sku: string;
+  product: string;
+  attributes: Record<string, string | number>;
+}
 
 interface Overview {
   generated_at: string;
   catalogue: { products: number; variants: number };
   stock: {
     low_stock_level: number;
-    low: { sku: string; available: number }[];
+    low: (Option & { available: number })[];
   };
   orders: Record<string, number>;
   refunds: Record<string, number>;
@@ -18,6 +30,17 @@ interface Overview {
   customer_messages: number;
   ai: { support_model_mode: string; environment: string };
   recent_events: { event: string; target: string; at: string }[];
+}
+
+const ANSWERS: Record<string, string> = {
+  deterministic: 'Written rules',
+  ollama: 'A language model on this computer reads the question',
+  openai: 'An online language model, when it is switched on',
+};
+
+function optionName({ product, attributes }: Option) {
+  const choice = attributesLabel(attributes);
+  return choice ? `${product} (${choice})` : product;
 }
 
 const NOT_A_MANAGER = 'MANAGER_REQUIRED';
@@ -30,11 +53,9 @@ function countLine(label: string, counts: Record<string, number>) {
   return `${label}: ${parts.length ? parts.join(', ') : 'none yet'}`;
 }
 
-interface PriceRow {
+interface PriceRow extends Option {
   id: string;
-  sku: string;
   product_id: string;
-  product: string;
   price_minor: number;
 }
 
@@ -81,7 +102,7 @@ export function StaffManager({
     const cents = parseDollarsToCents(drafts[row.id] ?? '');
     if (cents === null) {
       setPriceNotice(
-        `Type a price for ${row.sku} between 0 and 10000.00 dollars, with at most two decimals.`,
+        `Type a price for ${optionName(row)} between 0 and 10000.00 dollars, with at most two decimals.`,
       );
       return;
     }
@@ -110,7 +131,7 @@ export function StaffManager({
       );
       setDrafts((current) => ({ ...current, [row.id]: '' }));
       setPriceNotice(
-        `${saved.sku} now costs ${(saved.price_minor / 100).toFixed(2)} dollars. The change is in the record list.`,
+        `${optionName(row)} now costs ${(saved.price_minor / 100).toFixed(2)} dollars. The change is in the record list.`,
       );
     } catch (reason) {
       if (!live.current) return;
@@ -190,7 +211,7 @@ export function StaffManager({
                   <ul>
                     {overview.stock.low.map((row) => (
                       <li key={row.sku}>
-                        {row.sku}: {row.available} available
+                        {optionName(row)}: {row.available} available
                       </li>
                     ))}
                   </ul>
@@ -204,10 +225,11 @@ export function StaffManager({
                 <p>Customer messages sent: {overview.customer_messages}</p>
               </li>
               <li>
-                <h3>AI helper</h3>
+                <h3>Support chat</h3>
                 <p>
-                  Mode: {overview.ai.support_model_mode} (
-                  {overview.ai.environment})
+                  Reads messages with:{' '}
+                  {ANSWERS[overview.ai.support_model_mode] ??
+                    overview.ai.support_model_mode}
                 </p>
               </li>
               <li>
@@ -233,14 +255,12 @@ export function StaffManager({
                     <tbody>
                       {prices.variants.map((row) => (
                         <tr key={row.id}>
-                          <td>
-                            {row.product} ({row.sku})
-                          </td>
+                          <td>{optionName(row)}</td>
                           <td>${(row.price_minor / 100).toFixed(2)}</td>
                           <td>
                             <label>
                               <span className="sr-only">
-                                New price for {row.sku}
+                                New price for {optionName(row)}
                               </span>
                               <input
                                 inputMode="decimal"
@@ -260,7 +280,10 @@ export function StaffManager({
                               className="button secondary"
                               onClick={() => savePrice(row)}
                             >
-                              Save price for {row.sku}
+                              Save{' '}
+                              <span className="sr-only">
+                                price for {optionName(row)}
+                              </span>
                             </button>
                           </td>
                         </tr>
@@ -306,8 +329,13 @@ export function StaffManager({
                 ) : (
                   <ul>
                     {overview.recent_events.map((item, index) => (
-                      <li key={`${item.at}-${index}`}>
-                        {item.event} ({item.target}) ·{' '}
+                      <li key={`${item.at}-${index}`} title={item.target}>
+                        {humanize(
+                          item.event
+                            .replace('simulation.', '')
+                            .replace('.', ' '),
+                        )}{' '}
+                        ·{' '}
                         {new Date(item.at).toLocaleString('en-US', {
                           dateStyle: 'medium',
                           timeStyle: 'short',

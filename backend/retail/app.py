@@ -183,7 +183,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
             db_engine.dispose()
 
     app = FastAPI(
-        title="Fictional Retail · Four-agent support demo",
+        title="Juniper & Harbor · Shop and support API",
         version="0.2.0",
         lifespan=lifespan,
         # Without this address the two documentation pages are switched off as well.
@@ -284,7 +284,11 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     @app.get("/api/v1/merchants")
     def merchants(db: Database) -> dict[str, Any]:
         rows = db.scalars(select(Merchant).order_by(Merchant.slug)).all()
-        return {"items": [{"id": row.id, "slug": row.slug, "name": row.name} for row in rows]}
+        return {
+            "items": [
+                {"id": row.id, "slug": row.slug, "name": catalogue.shop_name(row)} for row in rows
+            ]
+        }
 
     prefix = "/api/v1/merchants/{slug}"
 
@@ -788,7 +792,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         actor, _ = protected(request, context, mutation=True, staff=True)
         db, merchant = context
         if config.environment not in {"local", "test"}:
-            raise BusinessError(403, "SIMULATION_DISABLED", "Simulated payment is unavailable.")
+            raise BusinessError(403, "SIMULATION_DISABLED", "This payment option is unavailable.")
         return refund_flow.pay(
             db, merchant.id, actor.id, str(refund_id), str(body.idempotency_key), datetime.now(UTC)
         )

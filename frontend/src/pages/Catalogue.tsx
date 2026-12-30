@@ -24,6 +24,7 @@ import {
   VariantSelector,
 } from '../components';
 import { Icon, ShopMark } from '../icons';
+import { PersonHero } from '../PersonHero';
 import { ProductSlider } from '../ProductSlider';
 import { useShop } from '../shop';
 import { slidesFor } from '../slides';
@@ -60,60 +61,13 @@ export function HomePage() {
     () => slidesFor(slug, products ?? []),
     [slug, products],
   );
-  const pictures = (products ?? [])
-    .flatMap(({ image }) =>
-      image.status === 'available' && image.url ? [image.url] : [],
-    )
-    .slice(0, 3);
   return (
     <>
-      {slides.length === 3 || (!products && !error) ? (
-        <>
-          <h1 className="sr-only">Made for your kind of day.</h1>
-          {products ? (
-            <ProductSlider key={slug} slides={slides} slug={slug} />
-          ) : (
-            <div className="slider waiting" />
-          )}
-        </>
+      <PersonHero slug={slug} products={products ?? []} />
+      {slides.length === 3 ? (
+        <ProductSlider key={slug} slides={slides} slug={slug} />
       ) : (
-        <section className="hero container">
-          <div className="hero-copy">
-            <p className="eyebrow">Good things for everyday living</p>
-            <h1>
-              Made for
-              <br />
-              <em>your kind of day.</em>
-            </h1>
-            <p>
-              Find a little something for your wardrobe, your home, and the
-              moments in between.
-            </p>
-            <Link className="button" to={`/${slug}/catalogue`}>
-              Explore the collection <Icon name="arrow" />
-            </Link>
-            <span className="hero-note">
-              A fictional collection, thoughtfully put together.
-            </span>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <span className="art-ring ring-one" />
-            <span className="art-ring ring-two" />
-            <span className="art-leaf leaf-one" />
-            <span className="art-leaf leaf-two" />
-            <span className="art-line" />
-            {pictures.length === 3 ? (
-              <>
-                {pictures.map((url) => (
-                  <img key={url} src={url} alt="" />
-                ))}
-                <span className="image-disclosure">AI-generated images</span>
-              </>
-            ) : (
-              (products || error) && <ShopMark slug={slug} />
-            )}
-          </div>
-        </section>
+        !products && !error && <div className="slider waiting" />
       )}
       <section className="container collection-section">
         <div className="section-heading">
@@ -153,8 +107,8 @@ export function HomePage() {
           </h2>
         </div>
         <p>
-          Explore the details, choose your option, and try a safe simulated
-          checkout. Your shop keeps your cart and orders in one place.
+          Explore the details, choose your option, and check out when you are
+          ready. Your shop keeps your cart and orders in one place.
         </p>
       </section>
     </>
@@ -500,18 +454,14 @@ function ProductDetails({ product }: { product: Product }) {
           <strong>Sale unit</strong>
           <span>{variant.sale_unit}</span>
         </p>
-        <p>
-          <strong>Checkout</strong>
-          <span>Simulated payments only</span>
-        </p>
       </div>
-      <p className="small muted">
-        {product.image.status === 'review_candidate'
-          ? 'Owner-preview image. Final mapping, visual and usage-rights approval is pending.'
-          : product.image.status === 'available'
-            ? 'AI-generated product photograph for this fictional catalogue.'
-            : 'Product photographs appear after the required visual and usage-rights reviews. This neutral placeholder does not represent the product.'}
-      </p>
+      {product.image.status !== 'available' && (
+        <p className="small muted">
+          {product.image.status === 'review_candidate'
+            ? 'This photograph is waiting for approval.'
+            : 'A photograph of this product is not available yet.'}
+        </p>
+      )}
     </>
   );
 }

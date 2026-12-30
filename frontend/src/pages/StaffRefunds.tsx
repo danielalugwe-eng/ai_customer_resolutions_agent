@@ -62,7 +62,7 @@ const STATES: Record<RefundState, string> = {
   requested: 'Waiting for a Manager',
   checked_yes: 'Approved, waiting for payment',
   rejected: 'Refused',
-  paid: 'Paid (simulation)',
+  paid: 'Paid',
 };
 const CAUSES: Record<Cause, string> = {
   change_of_mind: 'The customer changed their mind',
@@ -382,7 +382,7 @@ function RefundCard({
             send(
               `/${refund.refund_id}/pay`,
               { idempotency_key: payKey },
-              'The refund is paid. This is a simulation: no real money moved.',
+              'The refund is paid.',
             )
           }
         >
@@ -479,9 +479,9 @@ export function StaffRefunds({
     <section className="staff-refunds" aria-labelledby="staff-refunds-heading">
       <h2 id="staff-refunds-heading">Refunds</h2>
       <p className="muted">
-        One person asks, a Manager checks, and a third person pays. Payments
-        here are simulated. Leave out card numbers, passwords and email
-        addresses: the shop hides them, and sometimes the words after them.
+        One person asks, a Manager checks, and a third person pays. Leave out
+        card numbers, passwords and email addresses: the shop hides them, and
+        sometimes the words after them.
       </p>
       {!open ? (
         <button

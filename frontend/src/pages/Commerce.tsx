@@ -16,7 +16,6 @@ import {
   LoadingState,
   Notice,
   PageHeading,
-  PolicyApplicability,
   PriceDisplay,
   ProductVisual,
   QuantitySelector,
@@ -76,10 +75,7 @@ export function CartSummary({
           <PriceDisplay amount={cart.total_minor} currency={cart.currency} />
         </strong>
       </div>
-      <p className="small muted">
-        Tax and delivery are not assessed in this simulated checkout. No card
-        details or real money.
-      </p>
+      <p className="small muted">Tax and delivery are not included.</p>
       {children}
     </aside>
   );
@@ -236,7 +232,6 @@ interface CheckoutAttempt {
 export function CheckoutPage() {
   const { slug, user, mutate, updateCart } = useShop();
   const { cart, error: cartError, reload } = useCart();
-  const [outcome, setOutcome] = useState<'success' | 'failure'>('success');
   const [attempt, setAttempt] = useState<CheckoutAttempt | null>(null);
   const [result, setResult] = useState<CheckoutResult | null>(null);
   const [error, setError] = useState('');
@@ -255,7 +250,6 @@ export function CheckoutPage() {
         )
           throw new Error('Invalid saved checkout');
         setAttempt(parsed);
-        setOutcome(parsed.request.simulation_outcome);
       }
     } catch {
       setStorageError(true);
@@ -272,7 +266,7 @@ export function CheckoutPage() {
     try {
       const nextAttempt = attempt ?? {
         key: crypto.randomUUID(),
-        request: { cart_version: cart.version, simulation_outcome: outcome },
+        request: { cart_version: cart.version, simulation_outcome: 'success' },
       };
       // Save before sending so a lost response can be retried with the same operation key.
       sessionStorage.setItem(storageKey, JSON.stringify(nextAttempt));
@@ -318,11 +312,8 @@ export function CheckoutPage() {
           <h1 ref={focusOnce} tabIndex={-1}>
             Thank you for your order.
           </h1>
-          <p>
-            Your simulated payment was successful. No real money was charged.
-          </p>
+          <p>Your payment was successful.</p>
           <p className="order-reference">{result.order_ref}</p>
-          <PolicyApplicability context={result.policy_context} />
           <p className="detail-price">
             <PriceDisplay
               amount={result.total_minor}
@@ -352,8 +343,8 @@ export function CheckoutPage() {
       {result?.status === 'failed' && (
         <Attention>
           <Notice tone="problem">
-            Simulated payment failed. No successful order was created and stock
-            was not deducted.{' '}
+            Your payment did not go through. No order was placed, and your cart
+            is unchanged.{' '}
             <button
               type="button"
               className="quiet-button"
@@ -363,7 +354,7 @@ export function CheckoutPage() {
                 reload();
               }}
             >
-              Try another simulated payment
+              Try the payment again
             </button>
           </Notice>
         </Attention>
@@ -373,7 +364,7 @@ export function CheckoutPage() {
   return (
     <section className="container section-space">
       <PageHeading eyebrow="The last little step" title="Checkout.">
-        <p>Review your items and try a simulated payment.</p>
+        <p>Review your items and place your order.</p>
       </PageHeading>
       {cartError && <ErrorState message={cartError} retry={reload} />}
       {!formShown && problem}
@@ -392,54 +383,13 @@ export function CheckoutPage() {
               <p className="step-label">01 / Your account</p>
               <h2>{user!.display_name}</h2>
               <p className="muted">{user!.email}</p>
-              <p className="small muted">
-                This is a fictional purchase. No delivery address or
-                payment-card details are collected.
-              </p>
             </section>
             <form className="surface checkout-panel" onSubmit={submit}>
-              <p className="step-label">02 / Simulated payment</p>
-              <h2>Try the checkout experience</h2>
+              <p className="step-label">02 / Your order</p>
+              <h2>Place your order</h2>
               <p>
-                Choose a result for this demonstration. The server verifies
-                prices and stock before recording an order.
+                We check prices and stock once more before your order is placed.
               </p>
-              <p className="small muted">
-                This demo can create an order without an approved commercial
-                policy. Policy applicability will require human review.
-              </p>
-              <fieldset
-                className="payment-options"
-                disabled={pending || !!attempt || result?.status === 'failed'}
-              >
-                <legend>Simulation outcome</legend>
-                <label>
-                  <input
-                    type="radio"
-                    name="outcome"
-                    value="success"
-                    checked={outcome === 'success'}
-                    onChange={() => setOutcome('success')}
-                  />
-                  <span>
-                    <strong>Successful payment</strong>
-                    <small>Create a simulated order.</small>
-                  </span>
-                </label>
-                <label>
-                  <input
-                    type="radio"
-                    name="outcome"
-                    value="failure"
-                    checked={outcome === 'failure'}
-                    onChange={() => setOutcome('failure')}
-                  />
-                  <span>
-                    <strong>Failed payment</strong>
-                    <small>Keep your cart. No stock deduction.</small>
-                  </span>
-                </label>
-              </fieldset>
               {attempt && !pending && (
                 <Notice>
                   A checkout response may be pending. Retry the same attempt to
@@ -455,14 +405,11 @@ export function CheckoutPage() {
                 }
               >
                 {pending
-                  ? 'Checking your simulated payment…'
+                  ? 'Placing your order…'
                   : attempt
                     ? 'Retry the same checkout'
-                    : 'Place simulated order'}
+                    : 'Place order'}
               </button>
-              <p className="form-hint">
-                Always simulated. No real payment is processed.
-              </p>
             </form>
             <Link className="text-link" to={`/${slug}/cart`}>
               ← Back to your cart

@@ -139,11 +139,10 @@ def test_payment_reply_is_grounded_in_own_ledger_and_has_no_commercial_effect(
     before = commercial_state(isolated_environment)
     result = message(buyer, item["id"], "What is the payment status for order " + order["id"])
     answer = result["messages"][-1]
-    assert "The simulated payment for order " + order["reference"] in answer["content"]
+    assert "The payment for order " + order["reference"] in answer["content"]
     assert (
         f"status {expected[0]}, amount {expected[1] / 100:,.2f} {expected[2]}" in answer["content"]
     )
-    assert "No real payment was charged" in answer["content"]
     assert any(
         row.get("source") == "owned simulated payment record" and row.get("order_id") == order["id"]
         for row in answer["evidence"]
@@ -198,7 +197,7 @@ def test_foreign_payment_request_leaks_no_owner_fact_and_changes_no_commerce(
         result = message(other, item["id"], "What is the payment status for order " + order["id"])
         answer = result["messages"][-1]
         assert order["reference"] not in answer["content"]
-        assert "The simulated payment" not in answer["content"]
+        assert "The payment for order" not in answer["content"]
         assert not answer["evidence"]
         assert commercial_state(isolated_environment) == before
     finally:

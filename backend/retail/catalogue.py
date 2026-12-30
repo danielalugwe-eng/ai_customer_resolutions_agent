@@ -14,6 +14,21 @@ from retail.settings import ROOT
 ProductSort = Literal["name", "price_low", "price_high"]
 
 
+# The approved catalogue files carry these endings. Shoppers see the text without them.
+def shop_name(merchant: Merchant) -> str:
+    return merchant.name.removesuffix(" Demo")
+
+
+def shown_alt_text(image: ProductImage) -> str:
+    return image.alt_text.removeprefix("AI-generated catalogue image of ").removesuffix(
+        "; fictional demo"
+    )
+
+
+def shown_description(product: Product) -> str:
+    return product.description.removesuffix(" Fictional demo product.")
+
+
 def image_asset_path(image: ProductImage) -> Path | None:
     if (
         not image.eligible
@@ -60,7 +75,7 @@ def image_dto(image: ProductImage, merchant: Merchant) -> dict[str, Any]:
         "url": f"/api/v1/merchants/{merchant.slug}/images/{image.subject_id}"
         if available
         else None,
-        "alt_text": image.alt_text,
+        "alt_text": shown_alt_text(image),
         "status": "available" if available else "placeholder",
     }
 
@@ -103,7 +118,7 @@ def product_dto(db: Session, merchant: Merchant, product: Product) -> dict[str, 
         "merchant_id": merchant.id,
         "name": product.name,
         "category": product.category,
-        "description": product.description,
+        "description": shown_description(product),
         "variants": variants,
         "image": image_dto(image, merchant),
         "price_from_minor": min(row["price_minor"] for row in variants),

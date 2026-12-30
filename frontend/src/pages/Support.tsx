@@ -29,7 +29,6 @@ import type {
   SupportConversation,
   SupportConversationList,
   SupportConversationSummary,
-  SupportExecutionMode,
   SupportMessage,
 } from '../types';
 
@@ -38,16 +37,6 @@ const SUGGESTIONS: { question: string; icon: IconName }[] = [
   { question: 'What is the returns policy?', icon: 'refund' },
   { question: 'I want to speak to a human', icon: 'staff' },
 ];
-
-// What writes the automated answers. It never claims more than the server reports.
-const WRITES: Record<SupportConversation['execution_mode'], string> = {
-  deterministic_simulation: 'Follows fixed rules. No AI model writes here.',
-  ollama_local:
-    'A local AI model reads your question. The answer comes from shop records.',
-  openai_disabled: 'Follows fixed rules. The online AI model is off.',
-  openai_mock: 'Test only. The AI model is a stand-in.',
-  unrecorded: 'Automated answers.',
-};
 
 // The server names the records it checked. These are the same names in plain words.
 const CHECKED_FIELDS: Record<string, string> = {
@@ -61,7 +50,7 @@ const CHECKED_FIELDS: Record<string, string> = {
 const SOURCES: Record<string, string> = {
   'owned runtime order and purchase snapshots':
     'your order and what you bought',
-  'owned simulated payment record': 'your simulated payment',
+  'owned simulated payment record': 'your payment',
   'shop rules checked for each item': 'the shop rules for each item',
 };
 
@@ -426,7 +415,9 @@ function SupportThread({
           <p className="small muted">
             {withPerson
               ? 'A colleague of the shop reads and answers here.'
-              : WRITES[conversation.execution_mode]}
+              : conversation.execution_mode === 'ollama_local'
+                ? 'An AI model reads your question. The answer comes from our records.'
+                : 'Answers from your orders and our shop policies.'}
           </p>
           <h2 className="sr-only">{conversation.reference}</h2>
         </div>
@@ -470,7 +461,7 @@ function SupportThread({
           <Notice>
             {hasVerifiedStaffReply
               ? 'A verified support staff member has replied. The automated assistant answers new messages here.'
-              : 'Saved for human review. This demonstration does not notify a live support team. Until a person takes over, the automated assistant answers here.'}{' '}
+              : 'Saved for human review. Until a person takes over, the automated assistant answers here.'}{' '}
             A review does not change an order or a refund by itself.
           </Notice>
         )}
@@ -594,8 +585,8 @@ function SupportThread({
             </button>
           </div>
           <p id="support-message-help" className="small muted">
-            Use fictional details, up to 2,000 characters. Do not send passwords
-            or card numbers. Ctrl and Enter together send the message.
+            Up to 2,000 characters. Do not send passwords or card numbers. Ctrl
+            and Enter together send the message.
           </p>
           {attempt && !pending && (
             <p className="small" role="status">
@@ -623,8 +614,6 @@ function SupportWorkspace() {
   const [retry, setRetry] = useState(0);
   const [olderOffset, setOlderOffset] = useState<number | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
-  const [executionMode, setExecutionMode] =
-    useState<SupportExecutionMode | null>(null);
   const activeContext = useRef({ active: true });
 
   useLayoutEffect(() => {
@@ -643,7 +632,6 @@ function SupportWorkspace() {
       .then((result) => {
         if (!active || !context.active) return;
         setConversations(result.conversations);
-        setExecutionMode(result.execution_mode);
         setOlderOffset(result.has_more ? result.offset + result.limit : null);
         setConversationId(
           (current) => current ?? result.conversations[0]?.id ?? null,
@@ -806,22 +794,6 @@ function SupportWorkspace() {
             <p>Start a conversation to ask about an order or a store policy.</p>
           </EmptyState>
         )}
-      </div>
-      <div className="support-mode">
-        <Notice>
-          {executionMode === 'deterministic_simulation'
-            ? 'Simulated support: replies follow a deterministic workflow. No live AI model is connected. '
-            : executionMode === 'ollama_local'
-              ? 'Local Ollama is configured to interpret questions. Verified backend records determine the reply; a model may be unavailable. '
-              : executionMode === 'openai_disabled'
-                ? 'Online model inference is disabled. No paid model is connected. '
-                : executionMode === 'openai_mock'
-                  ? 'Test-only model responses are mocked. No live cloud model is connected. '
-                  : 'Finding the configured support mode. '}
-          This chat can investigate orders and approved policies. It can offer
-          to cancel or return one item, and nothing changes until you confirm
-          it. It cannot take payments or send refunds.
-        </Notice>
       </div>
     </section>
   );

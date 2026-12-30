@@ -234,7 +234,7 @@ def test_staff_accounts_can_be_told_apart(standin):
     provision_staff(engine, "juniper", email, STAFF_PASSWORD)
     with Session(engine) as db:
         shown = db.scalar(select(User.display_name).where(User.email == email))
-    assert shown == f"Simulation staff ({email.split('@')[0]})"
+    assert shown == f"Store staff ({email.split('@')[0]})"
 
 
 def test_scenario_is_attached_to_later_runs_and_validated(buyer):

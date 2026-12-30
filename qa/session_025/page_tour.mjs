@@ -40,6 +40,16 @@ const stockCodes = (page) =>
     /\bSKU\b|\b(?:DEMO|ADD)-[A-Z0-9]+-[A-Z0-9-]+/.test(document.body.innerText) ? ["shows a stock code"] : [],
   );
 
+/** The pages read like a real shop. Pictures and controls have hidden text, so that is read as well. */
+const demoWords = (page) =>
+  page.evaluate(() => {
+    const hidden = [...document.querySelectorAll("[alt], [title], [aria-label], [placeholder]")].flatMap((item) =>
+      ["alt", "title", "aria-label", "placeholder"].map((name) => item.getAttribute(name) ?? ""));
+    const text = [document.title, document.body.innerText, ...hidden].join("\n");
+    return [...new Set(text.match(/[^\n]*(?:\bdemo|demonstration|simulat|fictional|pretend|AI-generated|test data|no real|synthetic|test environment)[^\n]*/gi))]
+      .map((line) => `demo wording: ${line.trim().slice(0, 90)}`);
+  });
+
 function check(name, problems) {
   results.push({ name, ok: problems.length === 0, problems });
   if (problems.length) console.log(`FAIL ${name}: ${problems.join("; ")}`);
@@ -61,7 +71,7 @@ function faults() {
     const box = control.getBoundingClientRect();
     if (!box.width || !control.checkVisibility() || control.closest(".skip-link, [hidden]")) continue;
     const name = control.getAttribute("aria-label") || control.getAttribute("aria-labelledby") ||
-      control.innerText?.trim() || control.labels?.[0]?.innerText.trim();
+      control.innerText?.trim() || control.querySelector("img[alt]")?.alt || control.labels?.[0]?.innerText.trim();
     if (!name) found.push(`control without a name: ${control.outerHTML.slice(0, 80)}`);
     if (control.matches("button, .button, select") && box.height < 24)
       found.push(`${name} is only ${Math.round(box.height)}px high`);
@@ -140,6 +150,7 @@ try {
       await page.waitForLoadState("networkidle");
       check(`${name} ${size}`, [
         ...(await page.evaluate(faults)),
+        ...(await demoWords(page)),
         ...(name.startsWith("staff") ? [] : await stockCodes(page)),
       ]);
       await page.screenshot({ path: resolve(evidence, `${name}_${size}.png`), fullPage: true });
@@ -191,8 +202,7 @@ try {
   await look(shopper, "cart");
   await go(shopper, "/juniper/checkout");
   await look(shopper, "checkout");
-  await shopper.getByLabel(/Successful payment/).check();
-  await button(shopper, "Place simulated order").click();
+  await button(shopper, "Place order").click();
   await shopper.getByText(/Thank you for your order/).waitFor();
   await look(shopper, "thank_you");
   await go(shopper, "/juniper/orders");

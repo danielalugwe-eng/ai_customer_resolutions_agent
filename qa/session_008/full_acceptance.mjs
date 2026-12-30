@@ -135,7 +135,7 @@ async function addToCart(page, slug, productId) {
 async function buy(page, slug, productId) {
   await addToCart(page, slug, productId);
   await page.getByRole("link", { name: /Continue to checkout/ }).click();
-  await button(page, "Place simulated order").click();
+  await button(page, "Place order").click();
   return (await page.locator(".order-reference").innerText()).trim();
 }
 
@@ -226,7 +226,7 @@ async function staffSignIn(page, slug, name) {
   await page.getByLabel("Staff email").fill(`${name}@example.com`);
   await page.getByLabel("Password").fill(password);
   await button(page, "Sign in to staff desk").click();
-  await page.getByText(`Signed in as Simulation staff (${name})`).waitFor();
+  await page.getByText(`Signed in as Store staff (${name})`).waitFor();
 }
 
 async function chatScenarios(people) {
@@ -570,7 +570,7 @@ async function accountChange(desk, escalation) {
   await staffSignIn(tab, "juniper", "desk2");
   await desk.bringToFront();
   await desk.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await desk.getByText("Signed in as Simulation staff (desk2)").waitFor();
+  await desk.getByText("Signed in as Store staff (desk2)").waitFor();
   const page = await desk.content();
   check(
     "OA-17",
@@ -828,9 +828,15 @@ async function accountAndCheckout(guest) {
   check("SHOP-10", "Changing the quantity updates the cart", true);
   await shot(guest, "SHOP-10_cart");
   await guest.getByRole("link", { name: /Continue to checkout/ }).click();
-  await guest.getByRole("radio", { name: /Failed payment/ }).check();
-  await button(guest, "Place simulated order").click();
-  await guest.getByText(/Simulated payment failed/).waitFor();
+  // The shop has no payment choice, so the request itself asks for a declined payment.
+  await guest.route("**/checkouts", (route) =>
+    route.continue({
+      postData: { ...route.request().postDataJSON(), simulation_outcome: "failure" },
+    }),
+  );
+  await button(guest, "Place order").click();
+  await guest.getByText(/Your payment did not go through/).waitFor();
+  await guest.unroute("**/checkouts");
   const none = await ordersOf(guest, "harbor");
   await guest.goto(`${origin}/harbor/cart`);
   await guest.getByText("Items (2)").waitFor();
@@ -841,7 +847,7 @@ async function accountAndCheckout(guest) {
     none,
   );
   await guest.getByRole("link", { name: /Continue to checkout/ }).click();
-  await button(guest, "Place simulated order").dblclick();
+  await button(guest, "Place order").dblclick();
   const reference = (
     await guest.locator(".order-reference").innerText()
   ).trim();

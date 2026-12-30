@@ -84,7 +84,7 @@ async function signIn(page, name) {
   await page.getByLabel("Staff email").fill(`${name}@example.com`);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in to staff desk" }).click();
-  await page.getByText(`Signed in as Simulation staff (${name})`).waitFor();
+  await page.getByText(`Signed in as Store staff (${name})`).waitFor();
 }
 
 // Opens a desk with its own case and unsent text.
@@ -192,7 +192,7 @@ async function outage(item, name, returnsAs) {
     return;
   }
   await item.page
-    .getByText(`Signed in as Simulation staff (${returnsAs})`)
+    .getByText(`Signed in as Store staff (${returnsAs})`)
     .waitFor({ timeout: 10_000 });
   record(
     `${name}: ${returnsAs} never sees the hidden case or text`,

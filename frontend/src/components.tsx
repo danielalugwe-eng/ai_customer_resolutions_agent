@@ -3,13 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from './icons';
 import type { IconName } from './icons';
-import type {
-  OrderPolicyContext,
-  Product,
-  ProductImage,
-  ProductPreview,
-  Variant,
-} from './types';
+import type { Product, ProductImage, ProductPreview, Variant } from './types';
 
 export function PriceDisplay({
   amount,
@@ -53,36 +47,21 @@ export function ProductVisual({
   name,
   className = '',
   eager = false,
-  labelled = true,
 }: {
   image: ProductImage;
   name: string;
   className?: string;
   /** For the main picture of a page, which is always in view. */
   eager?: boolean;
-  /** Without a label, the page itself must say that its pictures are AI-generated. */
-  labelled?: boolean;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const reviewCandidate = image.status === 'review_candidate';
   const displayable = image.status === 'available' || reviewCandidate;
   const unavailable =
     displayable && image.url !== null && image.url === failedUrl;
-  const disclosure = (
-    <span
-      className="image-disclosure"
-      title={
-        reviewCandidate
-          ? 'Owner-preview candidate: mapping, visual and applicable usage-rights approval pending. AI-generated fictional product.'
-          : 'AI-generated illustration from the AI Customer Resolution Platform fictional catalogue'
-      }
-    >
-      {reviewCandidate && (
-        <>
-          <strong>Pending approval</strong> ·{' '}
-        </>
-      )}
-      AI-generated image
+  const pendingLabel = reviewCandidate && (
+    <span className="image-disclosure">
+      <strong>Pending approval</strong>
     </span>
   );
   if (displayable && image.url && !unavailable) {
@@ -94,7 +73,7 @@ export function ProductVisual({
           loading={eager ? 'eager' : 'lazy'}
           onError={() => setFailedUrl(image.url)}
         />
-        {(labelled || reviewCandidate) && disclosure}
+        {pendingLabel}
       </div>
     );
   }
@@ -110,7 +89,7 @@ export function ProductVisual({
       <span>
         {unavailable ? 'Photograph unavailable' : 'Photograph under review'}
       </span>
-      {reviewCandidate && disclosure}
+      {pendingLabel}
     </div>
   );
 }
@@ -159,12 +138,7 @@ export function ProductCard({
         state={{ preview }}
         className="product-card-link"
       >
-        <MovingProductVisual
-          productId={product.id}
-          image={image}
-          name={name}
-          labelled={false}
-        />
+        <MovingProductVisual productId={product.id} image={image} name={name} />
         <div className="product-card-copy">
           <p className="eyebrow">{humanize(product.category)}</p>
           <h3>{product.name}</h3>
@@ -443,30 +417,6 @@ export function Notice({
     <div className={`notice ${tone}`} role="status">
       {children}
     </div>
-  );
-}
-
-export function PolicyApplicability({
-  context,
-}: {
-  context: OrderPolicyContext | null | undefined;
-}) {
-  const unbound =
-    context?.binding_state === 'UNBOUND_DEMO' &&
-    context.policy_bundle_id === null &&
-    context.policy_version === null &&
-    context.policy_content_sha256 === null &&
-    context.human_review_required === true;
-  return (
-    <section className="notice info" aria-label="Order policy applicability">
-      <h2>Order policy applicability</h2>
-      <p>
-        {unbound
-          ? 'This is a simulated purchase. No approved commercial policy was attached to this order.'
-          : 'Policy applicability for this order is not recorded.'}
-      </p>
-      <p>Policy applicability requires human review.</p>
-    </section>
   );
 }
 

@@ -87,7 +87,7 @@ async function buy(page, slug) {
   await button(page, "Add to cart+").or(button(page, "Add to cart")).click();
   await page.getByRole("link", { name: "View cart →" }).click();
   await page.getByRole("link", { name: /Continue to checkout/ }).click();
-  await button(page, "Place simulated order").click();
+  await button(page, "Place order").click();
   return (await page.locator(".order-reference").innerText()).trim();
 }
 
@@ -119,7 +119,7 @@ async function staffSignIn(browser, slug, name) {
   await page.getByLabel("Staff email").fill(`${name}@example.com`);
   await page.getByLabel("Password").fill(password);
   await button(page, "Sign in to staff desk").click();
-  await page.getByText(`Signed in as Simulation staff (${name})`).waitFor();
+  await page.getByText(`Signed in as Store staff (${name})`).waitFor();
   return page;
 }
 

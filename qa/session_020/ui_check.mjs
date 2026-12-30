@@ -311,7 +311,7 @@ async function movement(browser, tag, reducedMotion) {
   else check(`${tag}: the line leaves and the two below glide`, leaving && gliding >= 2 && moving.every((item) => item.ms < 300), JSON.stringify(moving));
 
   await page.getByRole("link", { name: /Continue to checkout/ }).click();
-  const order = page.getByRole("button", { name: "Place simulated order" });
+  const order = page.getByRole("button", { name: "Place order" });
   await order.waitFor();
   // One run ends on a small phone, where the thank-you is taller than the screen.
   if (!still) await page.setViewportSize({ width: 320, height: 568 });

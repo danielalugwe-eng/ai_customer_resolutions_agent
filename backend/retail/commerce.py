@@ -222,7 +222,7 @@ def checkout(
         "total_minor": total,
         "currency": "USD",
         "policy_context": None,
-        "message": "Simulated payment failed. Your cart and stock are unchanged.",
+        "message": "The payment did not go through. Your cart and stock are unchanged.",
     }
     if request.simulation_outcome == "failure":
         db.add(
@@ -326,7 +326,7 @@ def checkout(
             order_id=order.id,
             order_ref=order.reference,
             policy_context=order.policy_context,
-            message="Simulated payment succeeded. Your order is confirmed.",
+            message="Your payment was successful. Your order is confirmed.",
         )
     db.add(
         ActionExecution(

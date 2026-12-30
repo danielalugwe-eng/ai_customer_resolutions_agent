@@ -223,15 +223,15 @@ describe('a checkout problem is shown beside the button that was pressed', () =>
       'Your cart changed.',
     ],
     [
-      'a failed simulated payment',
+      'a declined payment',
       { status: 201, body: { status: 'failed' } },
-      /Simulated payment failed/,
+      /Your payment did not go through/,
     ],
   ])('for %s', async (_case, answer, text) => {
     checkoutAnswer = answer;
     open('/juniper/checkout');
     const button = await screen.findByRole('button', {
-      name: 'Place simulated order',
+      name: 'Place order',
     });
     await userEvent.click(button);
     const message = await screen.findByText(text);

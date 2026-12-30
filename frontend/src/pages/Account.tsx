@@ -83,10 +83,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           Your cart, your choices, your orders. A little space just for you at{' '}
           {merchant.name}.
         </p>
-        <p className="small">
-          This is a fictional demonstration. Please use fictional account
-          details and a password you do not use elsewhere.
-        </p>
       </div>
       <div className="auth-card">
         <h2>{registering ? 'Create your account' : 'Sign in'}</h2>
@@ -134,7 +130,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           </label>
           {registering && (
             <p id="password-hint" className="form-hint">
-              Use 12–128 characters. Never reuse a real password here.
+              Use 12–128 characters, and a password you do not use elsewhere.
             </p>
           )}
           {error && <ErrorState message={error} />}
@@ -165,7 +161,7 @@ const PLACES: { page: string; icon: IconName; title: string; text: string }[] =
       page: 'orders',
       icon: 'box',
       title: 'Your orders',
-      text: 'View purchases and simulated delivery updates.',
+      text: 'View purchases and delivery updates.',
     },
     {
       page: 'cart',
@@ -337,7 +333,7 @@ export function AccountPage() {
           Account deletion anonymizes your account, signs out your sessions,
           clears your cart, and deletes your support conversations, messages,
           escalation records and AI traces. Order and audit records are retained
-          to preserve the fictional business history.
+          to preserve the business history.
         </p>
         <form onSubmit={remove}>
           <label>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00382a" />
+    <meta name="description" content="Short films, screenshots and results of the Juniper & Harbor platform review." />
+    <link rel="icon" href="data:," />
+    <title>Juniper &amp; Harbor · Platform review</title>
+    <style>
+      :root {
+        font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+        color: #253a34;
+        background: #faf9f5;
+        line-height: 1.55;
+        --green: #00382a;
+        --muted: #56635d;
+        --line: #dce0d8;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      .wide { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+      h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.1; margin: 0; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid #d2781e; outline-offset: 3px; }
+      header { background: var(--green); color: white; padding: 4rem 0 9rem; }
+      .brand { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 3rem; }
+      h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); max-width: 14ch; }
+      .lead { max-width: 54ch; font-size: 1.1rem; margin: 1.4rem 0 0; color: #ffffffe0; }
+      video { display: block; width: 100%; height: auto; background: #10231d; border-radius: 14px; }
+      .limits { color: var(--muted); margin-block: 1.6rem 0; }
+      .film { margin-top: -6rem; }
+      .film video { box-shadow: 0 24px 60px #0b1f1847; }
+      nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2.4rem auto 0; }
+      nav a { text-decoration: none; border: 1px solid var(--line); border-radius: 40px; padding: 0.5rem 1rem; font-size: 0.9rem; background: white; }
+      nav a:hover { border-color: var(--green); }
+      section { padding: 4.5rem 0 0; }
+      h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1.6rem; }
+      .part { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.4rem; align-items: start; }
+      ol { list-style: none; margin: 0; padding: 0; }
+      li.test { border-top: 1px solid var(--line); padding: 1rem 0; }
+      li.test:first-child { border-top: 0; padding-top: 0; }
+      .test p { margin: 0; }
+      .test .did { font-weight: 600; }
+      .test .expected { color: var(--muted); font-size: 0.93rem; margin: 0.2rem 0 0.4rem; }
+      .test .row { display: flex; gap: 0.9rem; align-items: center; font-size: 0.85rem; }
+      .state { font-weight: 700; color: #0a6b45; }
+      .state.bad { color: #a3261b; }
+      .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.4rem; }
+      .gallery a { text-decoration: none; font-size: 0.9rem; }
+      .gallery img { display: block; width: 100%; height: 170px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.5rem; background: white; }
+      .gallery a:hover img { border-color: var(--green); }
+      footer { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9rem; }
+      @media (max-width: 820px) {
+        .part { grid-template-columns: 1fr; gap: 1.4rem; }
+        header { padding-top: 2.5rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wide">
+        <p class="brand">Juniper &amp; Harbor</p>
+        <h1>The platform, tested part by part.</h1>
+        <p class="lead" id="lead">Two shops, a support chat and a staff desk, tested in a real browser and filmed.</p>
+      </div>
+    </header>
+    <main>
+      <div class="wide film"><video id="whole" controls muted playsinline preload="metadata" aria-label="The whole review"></video></div>
+      <p class="wide limits">
+        The support chat follows written rules in these films; no AI model answers. The part "When the AI model fails"
+        shows a saved test with prepared bad answers. The browser is Microsoft Edge and the database is SQLite. The shops,
+        people and payments are not real.
+      </p>
+      <p class="wide"><a href="test_evidence.pdf">All test pictures in one PDF</a></p>
+      <nav class="wide" id="parts" aria-label="Parts of the review"></nav>
+      <div class="wide" id="review"></div>
+    </main>
+    <footer>
+      <div class="wide">
+        A portfolio project.
+      </div>
+    </footer>
+    <script type="module">
+      const make = (tag, props = {}, ...inside) => {
+        const item = Object.assign(document.createElement(tag), props);
+        item.append(...inside);
+        return item;
+      };
+      const words = (name) => name.replace(/^\d+_/, "").replaceAll("_", " ").replace(/^./, (first) => first.toUpperCase());
+      const answer = await fetch("results.json");
+      if (!answer.ok) {
+        document.querySelector("#lead").textContent = "The results could not be loaded. Please try again.";
+        throw new Error(`results.json: ${answer.status}`);
+      }
+      const report = await answer.json();
+      const tests = report.results.filter(({ expected }) => expected);
+      const pictures = report.results.filter(({ section }) => section);
+      const passed = tests.filter(({ state }) => state === "PASS").length;
+      document.querySelector("#lead").textContent =
+        `Two shops, a support chat and a staff desk, tested in a real browser and filmed. ${passed} of ${tests.length} tests passed.`;
+      document.querySelector("#whole").src = report.long_film.file;
+
+      const section = (id, title, ...inside) => {
+        document.querySelector("#parts").append(make("a", { href: `#${id}`, textContent: title }));
+        document.querySelector("#review").append(make("section", { id }, make("h2", { textContent: title }), ...inside));
+      };
+      for (const [letter, film] of Object.entries(report.videos)) {
+        const own = tests.filter(({ id }) => id.startsWith(letter));
+        const title = words(film.file.split("/").pop().replace(".webm", "")).replace(/\bai\b/, "AI");
+        const list = make("ol", {}, ...own.map((test) => make("li", { className: "test" },
+          make("p", { className: "did", textContent: test.did }),
+          make("p", { className: "expected", textContent: test.expected }),
+          make("div", { className: "row" },
+            make("span", { className: test.state === "PASS" ? "state" : "state bad", textContent: test.state === "PASS" ? "Passed" : "Not passed" }),
+            ...(test.cropped ? [make("a", { href: test.cropped, textContent: "Screenshot" })] : []),
+            ...(test.full ? [make("a", { href: test.full, textContent: "Whole page" })] : [])))));
+        section(`part-${letter}`, title, make("div", { className: "part" },
+          make("video", { src: `${film.file}#t=2`, controls: true, muted: true, playsInline: true, preload: "metadata", ariaLabel: title }), list));
+      }
+      if (pictures.length)
+        section("pictures", "Every section in pictures", make("div", { className: "gallery" }, ...pictures.map((item) =>
+          make("a", { href: item.full ?? item.cropped }, make("img", { src: item.cropped, alt: "", loading: "lazy" }), words(item.section)))));
+    </script>
+  </body>
+</html>

@@ -269,7 +269,7 @@ describe('the customer’s orders', () => {
 
 describe('the order timeline', () => {
   const stage = (name: string) =>
-    within(screen.getByRole('list', { name: 'Simulated fulfilment progress' }))
+    within(screen.getByRole('list', { name: 'Delivery progress' }))
       .getByText(name)
       .closest('li')!;
 

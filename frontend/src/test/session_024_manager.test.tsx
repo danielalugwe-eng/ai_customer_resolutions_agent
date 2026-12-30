@@ -10,7 +10,17 @@ vi.mock('../shop', () => ({
 const overview = {
   generated_at: '2026-12-25T14:00:00Z',
   catalogue: { products: 14, variants: 14 },
-  stock: { low_stock_level: 5, low: [{ sku: 'JUN-LOW-1', available: 3 }] },
+  stock: {
+    low_stock_level: 5,
+    low: [
+      {
+        sku: 'JUN-LOW-1',
+        product: 'Everyday sneakers',
+        attributes: { size: 'EU42' },
+        available: 3,
+      },
+    ],
+  },
   orders: { processing: 2, shipped: 1 },
   refunds: { requested: 1 },
   support_cases: { open: 2 },
@@ -32,6 +42,7 @@ const prices = {
       id: 'var-1',
       sku: 'JUN-LOW-1',
       product: 'Juniper Lamp',
+      attributes: {},
       product_id: 'prod-1',
       price_minor: 4900,
     },
@@ -68,10 +79,12 @@ describe('Manager control room', () => {
     renderSection();
     await user.click(screen.getByRole('button', { name: 'Open control room' }));
     expect(await screen.findByText(/14 products/)).toBeTruthy();
-    expect(screen.getByText('JUN-LOW-1: 3 available')).toBeTruthy();
+    expect(
+      screen.getByText('Everyday sneakers (Size: EU42): 3 available'),
+    ).toBeTruthy();
     expect(screen.getByText(/Orders: processing: 2, shipped: 1/)).toBeTruthy();
     expect(screen.getByText(/Refunds: requested: 1/)).toBeTruthy();
-    expect(screen.getByText(/staff.manager_granted/)).toBeTruthy();
+    expect(screen.getByText(/Staff Manager Granted/)).toBeTruthy();
   });
 
   it('tells a staff member who is not the Manager why the page is closed', async () => {

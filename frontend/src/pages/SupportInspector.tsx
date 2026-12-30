@@ -17,10 +17,10 @@ type Verdicts = Record<
 const POLL_MS = 1500;
 const MODES: Record<string, string> = {
   deterministic_simulation:
-    'Rule-based simulation: no AI model is connected, so no model name or token use exists to show.',
-  ollama_local: 'Local Ollama model interprets the message.',
-  openai_disabled: 'Online model inference is disabled.',
-  openai_mock: 'Test-only mocked model responses (not a real model).',
+    'Written rules read the message. No language model is connected.',
+  ollama_local: 'A language model on this computer reads the message.',
+  openai_disabled: 'Written rules read the message. The online model is off.',
+  openai_mock: 'Prepared model replies, for tests.',
 };
 const STAGES: Record<string, string> = {
   message: 'Message',

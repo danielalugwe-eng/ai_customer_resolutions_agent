@@ -10,7 +10,6 @@ import {
   humanize,
   LoadingState,
   PageHeading,
-  PolicyApplicability,
   PriceDisplay,
   ProductVisual,
 } from '../components';
@@ -73,10 +72,7 @@ export function OrdersPage() {
   return (
     <section className="container section-space">
       <PageHeading eyebrow="Your shop history" title="Your orders.">
-        <p>
-          Everyday finds, from checkout to your door. All fulfilment here is
-          simulated.
-        </p>
+        <p>Everyday finds, from checkout to your door.</p>
       </PageHeading>
       {error && !orders ? (
         <ErrorState
@@ -156,10 +152,7 @@ export function OrdersPage() {
         </div>
       ) : (
         <EmptyState title="The start of a good collection.">
-          <p>
-            Your first order will appear here after a successful simulated
-            checkout.
-          </p>
+          <p>Your first order will appear here after checkout.</p>
           <Link className="button" to={`/${slug}/catalogue`}>
             Explore the collection
           </Link>
@@ -213,12 +206,11 @@ export function OrderDetailsPage() {
         <>
           <PageHeading eyebrow="Your order" title={order.reference}>
             <p>
-              Placed {new Date(order.created_at).toLocaleString()} · Simulated
-              payment: {humanize(order.payment_status)}
+              Placed {new Date(order.created_at).toLocaleString()} · Payment:{' '}
+              {humanize(order.payment_status)}
             </p>
             <CopyButton text={order.reference} label="Copy reference" />
           </PageHeading>
-          <PolicyApplicability context={order.policy_context} />
           <section className="surface tracking-panel">
             <div className="section-heading">
               <h2>On its way, one step at a time.</h2>
@@ -229,10 +221,7 @@ export function OrderDetailsPage() {
                 Refresh status
               </button>
             </div>
-            <ol
-              className="tracking-stages"
-              aria-label="Simulated fulfilment progress"
-            >
+            <ol className="tracking-stages" aria-label="Delivery progress">
               {stages.map((status, index) => {
                 const time = recordedAt(status);
                 return (
@@ -260,12 +249,9 @@ export function OrderDetailsPage() {
                 );
               })}
             </ol>
-            <p className="small muted">
-              Fulfilment is simulated. Customers cannot advance order states.
-            </p>
             {order.fulfilment_events.length > 0 && (
               <details>
-                <summary>View simulated tracking history</summary>
+                <summary>View tracking history</summary>
                 <ul className="event-list">
                   {order.fulfilment_events.map((event, index) => (
                     <li key={`${event.occurred_at}-${index}`}>
@@ -329,7 +315,7 @@ export function OrderDetailsPage() {
               <h2>Payment summary</h2>
               <div className="summary-row">
                 <span>Payment</span>
-                <span>Simulated · {humanize(order.payment_status)}</span>
+                <span>{humanize(order.payment_status)}</span>
               </div>
               <div className="summary-row">
                 <span>Product subtotal</span>
@@ -348,8 +334,8 @@ export function OrderDetailsPage() {
                 </strong>
               </div>
               <p className="small muted">
-                Tax and delivery are not assessed in this simulated checkout. No
-                real charge. Purchase prices remain attached to this order.
+                Tax and delivery are not included. These are the prices on the
+                day you ordered.
               </p>
             </aside>
           </div>

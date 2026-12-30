@@ -91,7 +91,7 @@ async function staffSignIn(page, name) {
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in to staff desk" }).click();
   await page
-    .getByText(new RegExp(`Signed in as Simulation staff \\(${name}\\)`))
+    .getByText(new RegExp(`Signed in as Store staff \\(${name}\\)`))
     .waitFor();
 }
 
@@ -185,7 +185,7 @@ try {
     .click();
   await desk.getByRole("alert").waitFor();
   const mixed =
-    (await desk.getByText("Signed in as Simulation staff (desk1)").count()) &&
+    (await desk.getByText("Signed in as Store staff (desk1)").count()) &&
     (await heading.count());
   record(
     "F2a",
@@ -195,7 +195,7 @@ try {
   );
   await desk.unroute("**/staff/session");
   await desk
-    .getByText("Signed in as Simulation staff (desk2)")
+    .getByText("Signed in as Store staff (desk2)")
     .waitFor({ timeout: 8000 });
   record(
     "F2b",

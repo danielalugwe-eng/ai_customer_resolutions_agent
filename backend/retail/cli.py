@@ -260,7 +260,7 @@ def main() -> None:
                     email=email,
                     kind="staff",
                     active=True,
-                    display_name="Simulation staff",
+                    display_name="Store staff",
                     password_hash=PASSWORDS.hash(password),
                 )
                 db.add(operator)

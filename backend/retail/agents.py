@@ -772,7 +772,7 @@ class SupportAgent:
                 parts.append("Nothing has been changed." + next_step)
             elif fact["kind"] == "payment":
                 parts.append(
-                    f"The simulated payment for order {fact['order_reference']} has the status {fact['status']}, amount {fact['amount_minor'] / 100:,.2f} {fact['currency']}. No real payment was charged. {SEES_NO_REFUNDS}"
+                    f"The payment for order {fact['order_reference']} has the status {fact['status']}, amount {fact['amount_minor'] / 100:,.2f} {fact['currency']}. {SEES_NO_REFUNDS}"
                 )
         parts.extend(missing)
         if not context.facts and not context.missing and not context.escalation:

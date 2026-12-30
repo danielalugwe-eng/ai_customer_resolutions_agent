@@ -346,7 +346,6 @@ export function ProductSlider({
           </div>
           <p className="slider-notes">
             <Link to={`/${slug}/catalogue`}>Explore the collection</Link>
-            <span>AI-generated images</span>
           </p>
           <div
             className="slider-picks"

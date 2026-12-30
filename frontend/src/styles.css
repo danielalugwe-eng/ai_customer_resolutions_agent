@@ -271,14 +271,6 @@ button:disabled {
   top: 1rem;
 }
 
-.announcement {
-  background: var(--green);
-  color: #f2f4e9;
-  text-align: center;
-  font-size: 0.75rem;
-  letter-spacing: 0.035em;
-  padding: 0.6rem 1.2rem;
-}
 .site-header {
   background: var(--cream);
   border-bottom: 1px solid var(--line);
@@ -348,89 +340,6 @@ button:disabled {
 .logout {
   font-size: 0.75rem;
   color: var(--muted);
-}
-.hero {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  padding-top: 3rem;
-  padding-bottom: 4.5rem;
-  align-items: stretch;
-  min-height: 550px;
-}
-.hero-copy {
-  padding: 3rem 2rem 2rem 0;
-}
-.hero h1 {
-  font-size: clamp(3.1rem, 4.8vw, 4.8rem);
-  margin-bottom: 1.4rem;
-}
-.hero-copy > p:not(.eyebrow) {
-  max-width: 350px;
-  color: #617067;
-  font-size: 0.95rem;
-  margin-bottom: 2rem;
-}
-.hero-note {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 1.1rem;
-}
-.hero-art {
-  position: relative;
-  overflow: hidden;
-  min-height: 430px;
-  background: #e6ebdc;
-  border-radius: 44% 44% 2px 2px;
-  isolation: isolate;
-}
-.art-ring {
-  border: 1px solid #a6b99c;
-  border-radius: 50%;
-  display: block;
-  width: 370px;
-  height: 370px;
-  position: absolute;
-  z-index: -1;
-}
-.ring-one {
-  left: -140px;
-  top: 110px;
-}
-.ring-two {
-  right: -240px;
-  top: -100px;
-  width: 450px;
-  height: 450px;
-}
-.art-leaf {
-  position: absolute;
-  display: block;
-  border-radius: 100% 0;
-  transform: rotate(-15deg);
-  background: #c1cfae;
-}
-.leaf-one {
-  width: 200px;
-  height: 120px;
-  right: -75px;
-  bottom: 45px;
-}
-.leaf-two {
-  width: 130px;
-  height: 75px;
-  right: -25px;
-  bottom: 165px;
-  transform: rotate(-65deg);
-}
-.art-line {
-  position: absolute;
-  height: 220px;
-  width: 1px;
-  background: #80916d;
-  right: 38px;
-  bottom: 0;
-  transform: rotate(-15deg);
 }
 .collection-section {
   padding-bottom: 5rem;
@@ -952,32 +861,6 @@ button:disabled {
   color: var(--muted);
   margin-bottom: 1rem;
 }
-.payment-options {
-  margin: 1.6rem 0;
-}
-.payment-options label {
-  display: flex;
-  flex-direction: row;
-  gap: 0.8rem;
-  align-items: flex-start;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  margin-bottom: 0.6rem;
-  border-radius: var(--radius);
-}
-.payment-options label:has(input:checked) {
-  border-color: var(--green);
-  background: #f1f4eb;
-}
-.payment-options input {
-  margin-top: 0.25rem;
-}
-.payment-options small {
-  display: block;
-  font-weight: 400;
-  margin-top: 0.4rem;
-  color: var(--muted);
-}
 .checkout-lines {
   padding: 0 1rem;
 }
@@ -1293,13 +1176,6 @@ button:disabled {
   font-style: italic;
   padding: 0 0.3rem;
 }
-.demo-pill {
-  border: 1px solid #bdc8b7;
-  border-radius: 30px;
-  padding: 0.55rem 1rem;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
 .selection-main {
   max-width: 1050px;
   margin: 0 auto;
@@ -1392,24 +1268,8 @@ button:disabled {
   background: var(--cream);
   color: #44362b;
 }
-.harbor .hero-art {
-  background: #f8dfc2;
-  border-radius: 2px 45% 2px 2px;
-}
-.harbor .art-leaf {
-  background: #edc191;
-}
-.harbor .art-ring {
-  border-color: #c68f5c;
-}
 .harbor .placeholder {
   background: linear-gradient(135deg, #fff5e8, #f2dec7);
-}
-
-@media (min-width: 1500px) {
-  .hero {
-    padding-top: 4rem;
-  }
 }
 @media (max-width: 1100px) {
   .container {
@@ -1424,12 +1284,6 @@ button:disabled {
   }
   .product-grid {
     gap: 1.2rem;
-  }
-  .hero h1 {
-    font-size: 3.7rem;
-  }
-  .hero-art {
-    min-height: 400px;
   }
   .product-detail-grid {
     gap: 2.5rem;
@@ -1486,32 +1340,6 @@ button:disabled {
   }
   .header-actions {
     margin-left: auto;
-    font-size: 0.8rem;
-  }
-  .hero {
-    padding-top: 1.8rem;
-    padding-bottom: 3.5rem;
-    min-height: auto;
-  }
-  .hero-copy {
-    padding-top: 1.5rem;
-    padding-right: 1.5rem;
-  }
-  .hero h1 {
-    font-size: 2.9rem;
-  }
-  .hero-copy > p:not(.eyebrow) {
-    font-size: 0.85rem;
-  }
-  .hero-art {
-    min-height: 360px;
-  }
-  .hero .eyebrow {
-    font-size: 0.75rem;
-  }
-  .hero .button {
-    gap: 1rem;
-    padding: 0.9rem 1.2rem;
     font-size: 0.8rem;
   }
   .product-grid {
@@ -1625,11 +1453,6 @@ button:disabled {
 }
 
 @media (max-width: 560px) {
-  .announcement {
-    font-size: 0.75rem;
-    padding: 0.6rem 0.8rem;
-    line-height: 1.6;
-  }
   .header-inner nav {
     gap: 2rem;
   }
@@ -1644,27 +1467,6 @@ button:disabled {
     font-size: 1.45rem;
   }
   .brand small {
-    font-size: 0.75rem;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 1.5rem;
-  }
-  .hero-copy {
-    padding: 1rem 0.5rem 2rem;
-  }
-  .hero h1 {
-    font-size: 3.3rem;
-  }
-  .hero-copy > p:not(.eyebrow) {
-    max-width: 300px;
-  }
-  .hero-art {
-    min-height: 330px;
-    margin: 0 0.5rem;
-    border-radius: 44% 44% 2px 2px;
-  }
-  .hero-note {
     font-size: 0.75rem;
   }
   .section-heading {
@@ -1886,10 +1688,6 @@ button:disabled {
   }
   .selection-header {
     min-height: 90px;
-  }
-  .selection-header .demo-pill {
-    font-size: 0.75rem;
-    padding: 0.45rem 0.65rem;
   }
   .wordmark {
     font-size: 1.9rem;
@@ -2611,10 +2409,6 @@ button:disabled {
   min-height: 44rem;
   align-content: start;
 }
-/* Room for the longest support mode text, which is known only after loading. */
-.support-mode {
-  min-height: 6.4rem;
-}
 /* One height, so the message box does not move when a reply or a notice arrives. */
 .support-conversation {
   display: flex;
@@ -2728,11 +2522,6 @@ button:disabled {
 @keyframes skeleton-pulse {
   50% {
     opacity: 0.45;
-  }
-}
-@media (max-width: 560px) {
-  .support-mode {
-    min-height: 12rem;
   }
 }
 @media (max-width: 800px) {
@@ -2904,7 +2693,7 @@ h3 {
   overflow-wrap: anywhere;
 }
 
-/* Messages: the bell, the customer's list and the staff list of pretend emails */
+/* Messages: the bell, the customer's list and the staff list of emails */
 .message-count {
   min-width: 1.5em;
   padding: 0.1rem 0.4rem;

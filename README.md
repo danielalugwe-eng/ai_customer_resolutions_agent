@@ -34,6 +34,8 @@ The support chat is a **fixed workflow with optional AI intent routing**. A mode
 | With no approved policy, the chat says so | It never invents a rule |
 | Repeated requests return the first result | A double click cannot order or refund twice |
 
+**See it working:** a review agent tests every part in order and films it. Watch the [short films and the checklist](platform_review/README.md), or read [all evidence in one PDF](platform_review/test_evidence.pdf).
+
 ## What you can try
 
 - **Shop:** search, sort, cart, simulated checkout, order history.
@@ -120,6 +122,7 @@ Automated tests cover the shop, chat, staff desk, refunds, shop separation and A
 | `backend/migrations/` | Database versions |
 | `frontend/src/` | The website |
 | `evaluation/` | Evaluation plan, programs, practice questions and saved results |
+| `platform_review/` | The review agent, its films, screenshots and checklist |
 | `qa/` | Automated tests, grouped by work session |
 | `data/` | Invented catalogue and product pictures |
 | `docs/` | Testing guide, [product rules](docs/PRODUCT_RULES.md), [test results](docs/finalization/TEST_RESULTS.md) and [security notes](docs/finalization/SECURITY_AUDIT.md) |

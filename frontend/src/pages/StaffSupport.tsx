@@ -837,9 +837,7 @@ function StaffDesk({
                 onSend={(...message) => sendCaseMessage(active.id, ...message)}
               />
               <Notice>
-                Sending a staff reply records a real staff-authored message in
-                this synthetic test environment. It does not approve returns,
-                refunds or other financial actions.
+                A reply does not approve returns, refunds or other payments.
               </Notice>
             </>
           ) : opening ? (

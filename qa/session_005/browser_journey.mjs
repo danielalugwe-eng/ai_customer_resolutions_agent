@@ -104,7 +104,7 @@ async function buy(page, slug, productId) {
     (r) => r.url().endsWith("/checkouts") && r.request().method() === "POST",
   );
   await page
-    .getByRole("button", { name: "Place simulated order", exact: true })
+    .getByRole("button", { name: "Place order", exact: true })
     .click();
   const response = await paid;
   assert.equal(response.status(), 200);

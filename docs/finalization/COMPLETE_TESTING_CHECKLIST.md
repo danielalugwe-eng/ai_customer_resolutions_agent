@@ -4,6 +4,8 @@ What to test in the running system, category by category. Everything is invented
 
 **Before you start:** start the practice shop as in [the testing guide, section 3](../TESTING_GUIDELINES.md#3-start-the-shop). Ana is staff. Maria and Omar are managers. Use a normal window for the customer and a private window for staff.
 
+To see these tests being done, watch the [platform review](../../platform_review/README.md).
+
 Results of the latest full run, with the commands behind them, are in [TEST_RESULTS.md](TEST_RESULTS.md). How the assistant scored is in [EVALUATION_RESULTS.md](EVALUATION_RESULTS.md).
 
 ## A. Accounts
@@ -20,8 +22,8 @@ Results of the latest full run, with the commands behind them, are in [TEST_RESU
 |---|---|---|
 | B1 | Use the slideshow, then sort the catalogue by price | The next product shows. Products are in order of price |
 | B2 | Put two different products in the cart | Both are listed with the right total |
-| B3 | Check out with "Successful payment" | An order with a reference such as `JUNIPER-…`. The payment is marked as simulated |
-| B4 | Check out with a declined payment | No order is placed as paid, and the page says why |
+| B3 | Check out | An order with a reference such as `JUNIPER-…`, and a thank-you page |
+| B4 | Check out while the payment is declined. The page has no choice for this, so the review agent sends the request | No order is placed as paid, and the page says why |
 
 ## C. Support chat
 
@@ -57,7 +59,7 @@ Results of the latest full run, with the commands behind them, are in [TEST_RESU
 | F1 | With approved rules, cancel one item in the chat and confirm | Only that item is cancelled |
 | F2 | As Ana, ask for the refund | It waits for a manager. Ana cannot approve it |
 | F3 | As Maria, approve it | It waits for payment. Maria cannot pay it |
-| F4 | As Omar, pay it | "The refund is paid. This is a simulation: no real money moved." |
+| F4 | As Omar, pay it | "The refund is paid." |
 
 ## G. Manager
 

@@ -213,7 +213,7 @@ describe('staff refunds', () => {
     expect(await screen.findByText(/could not reach the shop/)).toBeVisible();
     offline = false;
     await user.click(pay);
-    expect(await screen.findByText(/no real money moved/)).toBeVisible();
+    expect(await screen.findByText('The refund is paid.')).toBeVisible();
     expect(posts).toHaveLength(2);
     expect(posts[0].body.idempotency_key).toBe(posts[1].body.idempotency_key);
   });
@@ -227,7 +227,7 @@ describe('staff refunds', () => {
     await user.dblClick(pay);
     expect(pay).toBeDisabled();
     release();
-    expect(await screen.findByText(/no real money moved/)).toBeVisible();
+    expect(await screen.findByText('The refund is paid.')).toBeVisible();
     expect(posts).toHaveLength(1);
   });
 

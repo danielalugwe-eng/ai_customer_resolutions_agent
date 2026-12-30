@@ -1,4 +1,4 @@
-"""Customer messages and pretend emails over HTTP, on the SQLite stand-in.
+"""Customer messages and emails over HTTP, on the SQLite stand-in.
 
 SQLite has no row locks, column rights or row rules. Those are in
 qa/engineering/test_pg012_messages.py.
@@ -140,7 +140,7 @@ def test_a_refund_is_told_when_approved_and_when_paid(shop):
     assert [payer.pay(refund_id, key).status_code for _ in range(2)] == [200, 200]
     paid, approved = inbox(shopper)
     assert (approved["kind"], paid["kind"]) == ("refund_approved", "refund_paid")
-    assert "$12.34" in approved["body"] and "no real money moved" in paid["body"]
+    assert "$12.34" in approved["body"] and "paid a refund of $12.34" in paid["body"]
     # What staff wrote for each other stays with them.
     assert "cracked lid" not in str(inbox(shopper)) and "damaged" not in str(inbox(shopper))
 

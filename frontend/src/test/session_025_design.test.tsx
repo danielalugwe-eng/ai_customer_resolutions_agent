@@ -88,7 +88,7 @@ describe('the options of a product', () => {
 
 describe('the initials beside a name', () => {
   it.each([
-    ['Simulation staff (ana)', 'SA'],
+    ['Store staff (ana)', 'SA'],
     ['Élodie', 'É'],
     ['Sam Lee Invented', 'SI'],
     ['Sam (  )', 'S'],

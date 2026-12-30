@@ -151,7 +151,7 @@ describe('the messages page', () => {
   });
 });
 
-describe('the staff list of pretend emails', () => {
+describe('the staff list of customer emails', () => {
   const ended = vi.fn();
   let answer: () => Response;
   let same: boolean;
@@ -188,10 +188,12 @@ describe('the staff list of pretend emails', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open emails' }));
   }
 
-  it('shows them and says that none is really sent', async () => {
+  it('shows them and says that delivery is not connected', async () => {
     await openEmails();
     expect(await screen.findByText(/a\*\*\*@example.com/)).toBeVisible();
-    expect(screen.getByText(/No email is really sent/)).toBeVisible();
+    expect(
+      screen.getByText(/Email delivery is not connected yet/),
+    ).toBeVisible();
   });
 
   it('hides them when somebody else may be signed in', async () => {
